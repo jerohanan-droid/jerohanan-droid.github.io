@@ -247,6 +247,19 @@ footer a{color:var(--muted)}
 .phone-num a{font-family:var(--f-display);font-size:22px;font-weight:800;text-decoration:none;font-variant-numeric:tabular-nums;unicode-bidi:isolate}
 .phone-actions{display:flex;gap:8px;flex-wrap:wrap}
 
+.work-head{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center;margin-bottom:44px}
+.work-orbit{width:min(340px,100%)}
+@media (max-width:860px){.work-head{grid-template-columns:1fr}.work-orbit{width:min(280px,80%)}}
+.sites-stack{position:relative;display:block;width:min(500px,100%);aspect-ratio:1/.9;margin-inline:auto}
+.ss-card{position:absolute;width:74%;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#0a1026;box-shadow:0 30px 60px -25px #000;transition:transform .5s ease}
+.ss-card img{display:block;width:100%;height:auto}
+.ss-card .demo-bar{padding:7px 10px}.ss-card .demo-bar span{font-size:10px}
+.ss-card.c1{top:0;left:0;transform:rotate(-6deg)}
+.ss-card.c2{top:14%;right:0;transform:rotate(5deg)}
+.ss-card.c3{bottom:2%;left:12%;transform:rotate(-1deg);z-index:2;box-shadow:0 40px 80px -25px #000,0 0 0 1px color-mix(in srgb,var(--cyan) 40%,transparent)}
+.sites-stack:hover .c1{transform:rotate(-9deg) translate(-8px,-6px)}.sites-stack:hover .c2{transform:rotate(8deg) translate(8px,-4px)}.sites-stack:hover .c3{transform:rotate(0) translateY(-6px)}
+.ss-badge{position:absolute;z-index:3;bottom:-2%;right:2%;background:var(--live);color:#04140b;font-weight:800;font-size:14px;padding:9px 16px;border-radius:999px;box-shadow:0 10px 30px -10px var(--live);transform:rotate(-3deg)}
+@media (max-width:860px){.sites-stack{width:min(380px,100%);margin-top:10px}}
 .demos-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
 .demo-card{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none;color:var(--fg);transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
 .demo-card:hover{transform:translateY(-4px);border-color:var(--cyan);box-shadow:0 18px 40px -22px color-mix(in srgb,var(--cyan) 60%,transparent)}
@@ -724,8 +737,8 @@ footer a{color:var(--muted)}
       <div><b>H&amp;G</b><span>PRODUCTIONS</span></div>
     </a>
     <ul>
-      <li><a href="#he-work">עבודות</a></li>
       <li><a href="#he-websites">אתרים</a></li>
+      <li><a href="#he-work">עבודות</a></li>
       <li><a href="#he-services">שירותים</a></li>
       <li><a href="#he-process">תהליך</a></li>
       <li><a href="#he-google-play">Google Play</a></li>
@@ -738,21 +751,121 @@ footer a{color:var(--muted)}
 <header class="hero" id="he-top">
   <div class="wrap">
     <div>
-      <p class="eyebrow">אפליקציות · משחקים · תוכנה · אתרים</p>
-      <h1>אנחנו בונים. אנחנו בודקים. <span class="grad-text">ומעלים ל-Google Play.</span></h1>
-      <p class="lede">H&amp;G Productions הופכת את הרעיון שלכם לאפליקציית אנדרואיד, משחק מובייל, תוכנה ייעודית או אתר שעובדים באמת, ונשארת איתכם עד שמשתמשים אמיתיים מורידים אותם. עיצוב, פיתוח, בדיקות, דף בחנות והשקה, הכול אצל צוות אחד.</p>
+      <p class="eyebrow">אתרים · אפליקציות · תוכנה לעסקים</p>
+      <h1>אתר מקצועי לעסק שלכם. <span class="grad-text">משלמים רק אם אהבתם.</span></h1>
+      <p class="lede">אנחנו מעצבים ובונים לעסקים אתרים ואפליקציות שנראים מעולה, עובדים מצוין בטלפון ומביאים פניות. אתם רואים את האתר מוכן לפני שמשלמים שקל, ומשלמים רק אם אהבתם את התוצאה. בלי מקדמה ובלי התחייבות.</p>
       <div class="hero-ctas">
-        <a class="btn btn-primary" href="#he-contact">ספרו לנו על הרעיון</a>
-        <a class="btn btn-ghost" href="#he-work">לעבודות שלנו</a>
+        <a class="btn btn-primary" href="#he-contact">לשיחת ייעוץ חינם</a>
+        <a class="btn btn-ghost" href="#he-websites">לאתרים שבנינו</a>
       </div>
       <div class="proof">
-        <div><b>8</b><span>משחקים באוויר ב-Google Play</span></div>
-        <div><b>10</b><span>משחקים שבנינו מהרעיון ועד החנות</span></div>
-        <div><b>3</b><span>עם מולטיפלייר אונליין</span></div>
-        <div><b><bdi dir="ltr">6+</bdi></b><span>תוכנות וכלי AI ייעודיים</span></div>
+        <div><b>0₪</b><span>מקדמה. משלמים רק אם אהבתם</span></div>
+        <div><b>6</b><span>אתרים לדוגמה לגלישה חופשית</span></div>
+        <div><b>100%</b><span>מותאם לטלפון ולמחשב</span></div>
+        <div><b>8</b><span>אפליקציות שלנו באוויר ב-Google Play</span></div>
       </div>
     </div>
-    <div class="orbit" aria-hidden="true">
+    <a class="sites-stack" href="#he-websites" aria-label="לאתרים לדוגמה שבנינו">
+      <div class="ss-card c1"><div class="demo-bar"><i></i><i></i><i></i><span>hngproduction.com/demos/law</span></div><img src="demos/thumbs/law.webp" alt="" width="800" height="500"></div>
+      <div class="ss-card c2"><div class="demo-bar"><i></i><i></i><i></i><span>hngproduction.com/demos/beauty</span></div><img src="demos/thumbs/beauty.webp" alt="" width="800" height="500"></div>
+      <div class="ss-card c3"><div class="demo-bar"><i></i><i></i><i></i><span>hngproduction.com/demos/cafe</span></div><img src="demos/thumbs/cafe.webp" alt="" width="800" height="500"></div>
+      <span class="ss-badge">✓ בלי מקדמה, בלי התחייבות</span>
+    </a>
+  </div>
+</header>
+
+<section id="he-websites" style="border-top:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">אתרים לדוגמה</p>
+      <h2>כל עסק מקבל אתר משלו</h2>
+      <p class="lede">שישה אתרים שבנינו לעסקים מתחומים שונים, כל אחד עם עיצוב, מבנה וכלים אחרים. לחצו על כל אחד כדי לגלוש בו, לנסות את הטפסים ואת הכלים, ולראות איך הוא נראה בטלפון.</p>
+    </div>
+    <div class="demos-grid">
+      <a class="demo-card" href="demos/cafe/" target="_blank" rel="noopener">
+        <div class="demo-bar"><i></i><i></i><i></i><span>hngproduction.com/demos/cafe</span></div>
+        <div class="demo-shot"><img src="demos/thumbs/cafe.webp" alt="צילום מסך של קפה "גרעין"" width="800" height="500" loading="lazy"></div>
+        <div class="demo-body">
+          <p class="kind">בית קפה שכונתי</p>
+          <h3>קפה "גרעין"</h3>
+          <p>עיצוב חם ומאויר, תפריט גיר עם לשוניות לפי קטגוריה וטופס הזמנת שולחן.</p>
+          <div class="tags"><span>תפריט בלשוניות</span><span>הזמנת שולחן</span><span>גלריה נגללת</span></div>
+          <span class="demo-go">לצפייה באתר החי ←</span>
+        </div>
+      </a>
+      <a class="demo-card" href="demos/beauty/" target="_blank" rel="noopener">
+        <div class="demo-bar"><i></i><i></i><i></i><span>hngproduction.com/demos/beauty</span></div>
+        <div class="demo-shot"><img src="demos/thumbs/beauty.webp" alt="צילום מסך של סטודיו "נוגה"" width="800" height="500" loading="lazy"></div>
+        <div class="demo-body">
+          <p class="kind">סטודיו ליופי</p>
+          <h3>סטודיו "נוגה"</h3>
+          <p>מראה יוקרתי עם סליידר לפני/אחרי, מחירון בסגנון ספא וקביעת תור בשלושה צעדים.</p>
+          <div class="tags"><span>סליידר לפני/אחרי</span><span>קביעת תור בשלבים</span><span>מחירון</span></div>
+          <span class="demo-go">לצפייה באתר החי ←</span>
+        </div>
+      </a>
+      <a class="demo-card" href="demos/dental/" target="_blank" rel="noopener">
+        <div class="demo-bar"><i></i><i></i><i></i><span>hngproduction.com/demos/dental</span></div>
+        <div class="demo-shot"><img src="demos/thumbs/dental.webp" alt="צילום מסך של מרפאת שיניים "חיוך"" width="800" height="500" loading="lazy"></div>
+        <div class="demo-body">
+          <p class="kind">מרפאת שיניים</p>
+          <h3>מרפאת שיניים "חיוך"</h3>
+          <p>אתר נקי שמשדר אמון, עם קביעת תור אונליין ושעות פנויות כבר בראש העמוד.</p>
+          <div class="tags"><span>קביעת תור אונליין</span><span>טיפולים בלשוניות</span><span>פרופילי רופאים</span></div>
+          <span class="demo-go">לצפייה באתר החי ←</span>
+        </div>
+      </a>
+      <a class="demo-card" href="demos/renovations/" target="_blank" rel="noopener">
+        <div class="demo-bar"><i></i><i></i><i></i><span>hngproduction.com/demos/renovations</span></div>
+        <div class="demo-shot"><img src="demos/thumbs/renovations.webp" alt="צילום מסך של "בונה בית" שיפוצים" width="800" height="500" loading="lazy"></div>
+        <div class="demo-body">
+          <p class="kind">קבלן שיפוצים</p>
+          <h3>"בונה בית" שיפוצים</h3>
+          <p>עיצוב נועז עם מחשבון מחיר חי, סליידר מטבח לפני/אחרי ופרויקטים עם סינון.</p>
+          <div class="tags"><span>מחשבון מחיר</span><span>לפני/אחרי</span><span>סינון פרויקטים</span></div>
+          <span class="demo-go">לצפייה באתר החי ←</span>
+        </div>
+      </a>
+      <a class="demo-card" href="demos/law/" target="_blank" rel="noopener">
+        <div class="demo-bar"><i></i><i></i><i></i><span>hngproduction.com/demos/law</span></div>
+        <div class="demo-shot"><img src="demos/thumbs/law.webp" alt="צילום מסך של משרד עו"ד כהן-לוי" width="800" height="500" loading="lazy"></div>
+        <div class="demo-body">
+          <p class="kind">משרד עורכי דין</p>
+          <h3>משרד עו"ד כהן-לוי</h3>
+          <p>עיצוב קלאסי בכחול וזהב, תחומי עיסוק שנפתחים בלחיצה, פרופילי שותפים ומאמרים.</p>
+          <div class="tags"><span>תחומי עיסוק</span><span>מאמרים</span><span>טופס ייעוץ</span></div>
+          <span class="demo-go">לצפייה באתר החי ←</span>
+        </div>
+      </a>
+      <a class="demo-card" href="demos/yoga/" target="_blank" rel="noopener">
+        <div class="demo-bar"><i></i><i></i><i></i><span>hngproduction.com/demos/yoga</span></div>
+        <div class="demo-shot"><img src="demos/thumbs/yoga.webp" alt="צילום מסך של סטודיו "תנועה"" width="800" height="500" loading="lazy"></div>
+        <div class="demo-body">
+          <p class="kind">סטודיו ליוגה</p>
+          <h3>סטודיו "תנועה"</h3>
+          <p>עיצוב רך ואורגני עם מערכת שעות לפי יום, מחירון חודשי/שנתי והרשמה לשיעור ניסיון.</p>
+          <div class="tags"><span>מערכת שעות</span><span>מחירון מתחלף</span><span>שיעור ניסיון</span></div>
+          <span class="demo-go">לצפייה באתר החי ←</span>
+        </div>
+      </a>
+    </div>
+    <div class="demos-cta">
+      <p>רוצים אתר כזה לעסק שלכם? <b>משלמים רק אם אהבתם</b>, בלי התחייבות.</p>
+      <a class="btn btn-ghost" href="#he-contact">לשיחת ייעוץ חינם</a>
+    </div>
+    <p style="margin-top:14px;font-size:13px;color:var(--muted)">העסקים והפרטים באתרים לדוגמה בדויים.</p>
+  </div>
+</section>
+
+<section id="he-work" style="border-top:1px solid var(--line)">
+  <div class="wrap">
+    <div class="work-head">
+    <div class="sec-head" style="margin-bottom:0">
+      <p class="eyebrow">תיק עבודות · באוויר ב-Google Play</p>
+      <h2>שמונה משחקים, באוויר וזמינים להורדה עכשיו</h2>
+      <p class="lede">כל אחד מהם עבר את הבדיקה הסגורה של Google, אושר לפרודקשן ויצא עם פרסומות, הסכמת פרטיות ובקשת דירוג מובנית. לחצו והתקינו.</p>
+    </div>
+      <div class="orbit work-orbit" aria-hidden="true">
       <div class="ring">
         <img src="img/icon-skystack.webp" alt="" style="left:41.5%;top:-8.5%">
         <img src="img/icon-gembreaker.webp" alt="" style="left:77%;top:6%">
@@ -763,17 +876,8 @@ footer a{color:var(--muted)}
         <img src="img/icon-citywatch.webp" alt="" style="left:-8.5%;top:41.5%">
         <img src="img/icon-islanddash.webp" alt="" style="left:6%;top:6%">
       </div>
-      <div class="core"><img src="img/mark.webp" alt="הלוגו של H&amp;G Productions" width="520" height="504"></div>
+      <div class="core"><img src="img/mark.webp" alt="" width="520" height="504"></div>
     </div>
-  </div>
-</header>
-
-<section id="he-work">
-  <div class="wrap">
-    <div class="sec-head">
-      <p class="eyebrow">תיק עבודות · באוויר ב-Google Play</p>
-      <h2>שמונה משחקים, באוויר וזמינים להורדה עכשיו</h2>
-      <p class="lede">כל אחד מהם עבר את הבדיקה הסגורה של Google, אושר לפרודקשן ויצא עם פרסומות, הסכמת פרטיות ובקשת דירוג מובנית. לחצו והתקינו.</p>
     </div>
 
     <div class="shelf">
@@ -865,89 +969,6 @@ footer a{color:var(--muted)}
         </div>
       </article>
     </div>
-  </div>
-</section>
-
-<section id="he-websites" style="border-top:1px solid var(--line)">
-  <div class="wrap">
-    <div class="sec-head">
-      <p class="eyebrow">אתרים לדוגמה</p>
-      <h2>כל עסק מקבל אתר משלו</h2>
-      <p class="lede">שישה אתרים שבנינו לעסקים מתחומים שונים, כל אחד עם עיצוב, מבנה וכלים אחרים. לחצו על כל אחד כדי לגלוש בו, לנסות את הטפסים ואת הכלים, ולראות איך הוא נראה בטלפון.</p>
-    </div>
-    <div class="demos-grid">
-      <a class="demo-card" href="demos/cafe/" target="_blank" rel="noopener">
-        <div class="demo-bar"><i></i><i></i><i></i><span>hngproduction.com/demos/cafe</span></div>
-        <div class="demo-shot"><img src="demos/thumbs/cafe.webp" alt="צילום מסך של קפה "גרעין"" width="800" height="500" loading="lazy"></div>
-        <div class="demo-body">
-          <p class="kind">בית קפה שכונתי</p>
-          <h3>קפה "גרעין"</h3>
-          <p>עיצוב חם ומאויר, תפריט גיר עם לשוניות לפי קטגוריה וטופס הזמנת שולחן.</p>
-          <div class="tags"><span>תפריט בלשוניות</span><span>הזמנת שולחן</span><span>גלריה נגללת</span></div>
-          <span class="demo-go">לצפייה באתר החי ←</span>
-        </div>
-      </a>
-      <a class="demo-card" href="demos/beauty/" target="_blank" rel="noopener">
-        <div class="demo-bar"><i></i><i></i><i></i><span>hngproduction.com/demos/beauty</span></div>
-        <div class="demo-shot"><img src="demos/thumbs/beauty.webp" alt="צילום מסך של סטודיו "נוגה"" width="800" height="500" loading="lazy"></div>
-        <div class="demo-body">
-          <p class="kind">סטודיו ליופי</p>
-          <h3>סטודיו "נוגה"</h3>
-          <p>מראה יוקרתי עם סליידר לפני/אחרי, מחירון בסגנון ספא וקביעת תור בשלושה צעדים.</p>
-          <div class="tags"><span>סליידר לפני/אחרי</span><span>קביעת תור בשלבים</span><span>מחירון</span></div>
-          <span class="demo-go">לצפייה באתר החי ←</span>
-        </div>
-      </a>
-      <a class="demo-card" href="demos/dental/" target="_blank" rel="noopener">
-        <div class="demo-bar"><i></i><i></i><i></i><span>hngproduction.com/demos/dental</span></div>
-        <div class="demo-shot"><img src="demos/thumbs/dental.webp" alt="צילום מסך של מרפאת שיניים "חיוך"" width="800" height="500" loading="lazy"></div>
-        <div class="demo-body">
-          <p class="kind">מרפאת שיניים</p>
-          <h3>מרפאת שיניים "חיוך"</h3>
-          <p>אתר נקי שמשדר אמון, עם קביעת תור אונליין ושעות פנויות כבר בראש העמוד.</p>
-          <div class="tags"><span>קביעת תור אונליין</span><span>טיפולים בלשוניות</span><span>פרופילי רופאים</span></div>
-          <span class="demo-go">לצפייה באתר החי ←</span>
-        </div>
-      </a>
-      <a class="demo-card" href="demos/renovations/" target="_blank" rel="noopener">
-        <div class="demo-bar"><i></i><i></i><i></i><span>hngproduction.com/demos/renovations</span></div>
-        <div class="demo-shot"><img src="demos/thumbs/renovations.webp" alt="צילום מסך של "בונה בית" שיפוצים" width="800" height="500" loading="lazy"></div>
-        <div class="demo-body">
-          <p class="kind">קבלן שיפוצים</p>
-          <h3>"בונה בית" שיפוצים</h3>
-          <p>עיצוב נועז עם מחשבון מחיר חי, סליידר מטבח לפני/אחרי ופרויקטים עם סינון.</p>
-          <div class="tags"><span>מחשבון מחיר</span><span>לפני/אחרי</span><span>סינון פרויקטים</span></div>
-          <span class="demo-go">לצפייה באתר החי ←</span>
-        </div>
-      </a>
-      <a class="demo-card" href="demos/law/" target="_blank" rel="noopener">
-        <div class="demo-bar"><i></i><i></i><i></i><span>hngproduction.com/demos/law</span></div>
-        <div class="demo-shot"><img src="demos/thumbs/law.webp" alt="צילום מסך של משרד עו"ד כהן-לוי" width="800" height="500" loading="lazy"></div>
-        <div class="demo-body">
-          <p class="kind">משרד עורכי דין</p>
-          <h3>משרד עו"ד כהן-לוי</h3>
-          <p>עיצוב קלאסי בכחול וזהב, תחומי עיסוק שנפתחים בלחיצה, פרופילי שותפים ומאמרים.</p>
-          <div class="tags"><span>תחומי עיסוק</span><span>מאמרים</span><span>טופס ייעוץ</span></div>
-          <span class="demo-go">לצפייה באתר החי ←</span>
-        </div>
-      </a>
-      <a class="demo-card" href="demos/yoga/" target="_blank" rel="noopener">
-        <div class="demo-bar"><i></i><i></i><i></i><span>hngproduction.com/demos/yoga</span></div>
-        <div class="demo-shot"><img src="demos/thumbs/yoga.webp" alt="צילום מסך של סטודיו "תנועה"" width="800" height="500" loading="lazy"></div>
-        <div class="demo-body">
-          <p class="kind">סטודיו ליוגה</p>
-          <h3>סטודיו "תנועה"</h3>
-          <p>עיצוב רך ואורגני עם מערכת שעות לפי יום, מחירון חודשי/שנתי והרשמה לשיעור ניסיון.</p>
-          <div class="tags"><span>מערכת שעות</span><span>מחירון מתחלף</span><span>שיעור ניסיון</span></div>
-          <span class="demo-go">לצפייה באתר החי ←</span>
-        </div>
-      </a>
-    </div>
-    <div class="demos-cta">
-      <p>רוצים אתר כזה לעסק שלכם? <b>משלמים רק אם אהבתם</b>, בלי התחייבות.</p>
-      <a class="btn btn-ghost" href="#he-contact">לשיחת ייעוץ חינם</a>
-    </div>
-    <p style="margin-top:14px;font-size:13px;color:var(--muted)">העסקים והפרטים באתרים לדוגמה בדויים.</p>
   </div>
 </section>
 
