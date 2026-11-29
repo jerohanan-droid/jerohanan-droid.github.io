@@ -246,6 +246,27 @@ footer a{color:var(--muted)}
 .phone-num span{font-size:13px;color:var(--muted);font-weight:600}
 .phone-num a{font-family:var(--f-display);font-size:22px;font-weight:800;text-decoration:none;font-variant-numeric:tabular-nums;unicode-bidi:isolate}
 .phone-actions{display:flex;gap:8px;flex-wrap:wrap}
+
+.demos-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.demo-card{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none;color:var(--fg);transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+.demo-card:hover{transform:translateY(-4px);border-color:var(--cyan);box-shadow:0 18px 40px -22px color-mix(in srgb,var(--cyan) 60%,transparent)}
+.demo-bar{display:flex;align-items:center;gap:6px;padding:9px 12px;background:#0a1026;border-bottom:1px solid var(--line)}
+.demo-bar i{width:9px;height:9px;border-radius:50%;background:#2a3463}.demo-bar i:nth-child(1){background:#ff5f57}.demo-bar i:nth-child(2){background:#febc2e}.demo-bar i:nth-child(3){background:#28c840}
+.demo-bar span{margin-inline-start:8px;flex:1;background:var(--bg);border-radius:6px;padding:3px 10px;font-family:var(--f-mono);font-size:11.5px;color:var(--muted);direction:ltr;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.demo-shot{aspect-ratio:16/10;overflow:hidden;background:#0a1026}
+.demo-shot img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;transition:transform .6s ease}
+.demo-card:hover .demo-shot img{transform:scale(1.04)}
+.demo-body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.demo-body .kind{font-family:var(--f-mono);font-size:12px;color:var(--cyan);letter-spacing:.08em;text-transform:uppercase}
+.demo-body h3{font-size:19px}
+.demo-body p{color:var(--muted);font-size:15px;margin:0}
+.demo-body .tags{margin-top:4px}
+.demo-go{margin-top:auto;padding-top:10px;font-weight:700;font-size:14.5px;color:var(--cyan)}
+.demos-cta{margin-top:30px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;background:linear-gradient(120deg,color-mix(in srgb,var(--cyan) 10%,var(--panel)),var(--panel) 60%);border:1px solid var(--line);border-radius:18px;padding:22px 24px}
+.demos-cta p{margin:0;font-size:16.5px}.demos-cta b{color:var(--live)}
+#he-websites .demo-body .kind{font-family:var(--f-body);letter-spacing:0;font-weight:700;font-size:13.5px}
+@media (max-width:980px){.demos-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:600px){.demos-grid{grid-template-columns:1fr}}
 </style>
 </head><body>
 
@@ -258,6 +279,7 @@ footer a{color:var(--muted)}
     </a>
     <ul>
       <li><a href="#work">Work</a></li>
+      <li><a href="#websites">Websites</a></li>
       <li><a href="#services">Services</a></li>
       <li><a href="#process">Process</a></li>
       <li><a href="#google-play">Google Play</a></li>
@@ -473,6 +495,89 @@ footer a{color:var(--muted)}
   </div>
 </section>
 
+<section id="websites">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Portfolio · Website demos</p>
+      <h2>Every business gets its own website</h2>
+      <p class="lede">Six sites we built for six different kinds of businesses, each with its own design, layout and tools. Open any of them to browse, try the forms and calculators, and see how it looks on your phone.</p>
+    </div>
+    <div class="demos-grid">
+      <a class="demo-card" href="demos/cafe/" target="_blank" rel="noopener">
+        <div class="demo-bar"><i></i><i></i><i></i><span>hngproduction.com/demos/cafe</span></div>
+        <div class="demo-shot"><img src="demos/thumbs/cafe.webp" alt="Screenshot of the Garin Café demo website" width="800" height="500" loading="lazy"></div>
+        <div class="demo-body">
+          <p class="kind">Neighborhood café</p>
+          <h3>Garin Café</h3>
+          <p>Warm, illustrated look with a chalkboard menu you can browse by category and a table-booking form.</p>
+          <div class="tags"><span>Tabbed menu</span><span>Table booking</span><span>Photo strip</span></div>
+          <span class="demo-go">View live demo →</span>
+        </div>
+      </a>
+      <a class="demo-card" href="demos/beauty/" target="_blank" rel="noopener">
+        <div class="demo-bar"><i></i><i></i><i></i><span>hngproduction.com/demos/beauty</span></div>
+        <div class="demo-shot"><img src="demos/thumbs/beauty.webp" alt="Screenshot of the Noga Beauty Studio demo website" width="800" height="500" loading="lazy"></div>
+        <div class="demo-body">
+          <p class="kind">Beauty studio</p>
+          <h3>Noga Beauty Studio</h3>
+          <p>Elegant, luxury feel with a before/after slider, a spa-style price list and 3-step appointment booking.</p>
+          <div class="tags"><span>Before/after slider</span><span>Step booking</span><span>Price list</span></div>
+          <span class="demo-go">View live demo →</span>
+        </div>
+      </a>
+      <a class="demo-card" href="demos/dental/" target="_blank" rel="noopener">
+        <div class="demo-bar"><i></i><i></i><i></i><span>hngproduction.com/demos/dental</span></div>
+        <div class="demo-shot"><img src="demos/thumbs/dental.webp" alt="Screenshot of the Smile Dental Clinic demo website" width="800" height="500" loading="lazy"></div>
+        <div class="demo-body">
+          <p class="kind">Dental clinic</p>
+          <h3>Smile Dental Clinic</h3>
+          <p>Clean, trustworthy clinic site with online booking and live time slots right in the hero.</p>
+          <div class="tags"><span>Online booking</span><span>Treatment tabs</span><span>Doctor profiles</span></div>
+          <span class="demo-go">View live demo →</span>
+        </div>
+      </a>
+      <a class="demo-card" href="demos/renovations/" target="_blank" rel="noopener">
+        <div class="demo-bar"><i></i><i></i><i></i><span>hngproduction.com/demos/renovations</span></div>
+        <div class="demo-shot"><img src="demos/thumbs/renovations.webp" alt="Screenshot of the Boneh Bayit Renovations demo website" width="800" height="500" loading="lazy"></div>
+        <div class="demo-body">
+          <p class="kind">Renovation contractor</p>
+          <h3>Boneh Bayit Renovations</h3>
+          <p>Bold, industrial design with a live price calculator, a before/after kitchen slider and filterable projects.</p>
+          <div class="tags"><span>Price calculator</span><span>Before/after</span><span>Project filter</span></div>
+          <span class="demo-go">View live demo →</span>
+        </div>
+      </a>
+      <a class="demo-card" href="demos/law/" target="_blank" rel="noopener">
+        <div class="demo-bar"><i></i><i></i><i></i><span>hngproduction.com/demos/law</span></div>
+        <div class="demo-shot"><img src="demos/thumbs/law.webp" alt="Screenshot of the Cohen-Levi Law Firm demo website" width="800" height="500" loading="lazy"></div>
+        <div class="demo-body">
+          <p class="kind">Law firm</p>
+          <h3>Cohen-Levi Law Firm</h3>
+          <p>Classic navy-and-gold editorial layout with expandable practice areas, partner profiles and articles.</p>
+          <div class="tags"><span>Practice areas</span><span>Articles</span><span>Consultation form</span></div>
+          <span class="demo-go">View live demo →</span>
+        </div>
+      </a>
+      <a class="demo-card" href="demos/yoga/" target="_blank" rel="noopener">
+        <div class="demo-bar"><i></i><i></i><i></i><span>hngproduction.com/demos/yoga</span></div>
+        <div class="demo-shot"><img src="demos/thumbs/yoga.webp" alt="Screenshot of the Tnua Yoga Studio demo website" width="800" height="500" loading="lazy"></div>
+        <div class="demo-body">
+          <p class="kind">Yoga studio</p>
+          <h3>Tnua Yoga Studio</h3>
+          <p>Soft, organic design with a day-by-day class schedule, monthly/yearly pricing toggle and trial sign-up.</p>
+          <div class="tags"><span>Class schedule</span><span>Pricing toggle</span><span>Trial sign-up</span></div>
+          <span class="demo-go">View live demo →</span>
+        </div>
+      </a>
+    </div>
+    <div class="demos-cta">
+      <p>Want a site like this for your business? <b>You only pay if you love it</b>, no obligation.</p>
+      <a class="btn btn-ghost" href="#contact">Book a free consultation</a>
+    </div>
+    <p style="margin-top:14px;font-size:13px;color:var(--muted)">The businesses and details in these demo sites are fictional. Demo sites are in Hebrew.</p>
+  </div>
+</section>
+
 <section id="services">
   <div class="wrap">
     <div class="sec-head">
@@ -620,6 +725,7 @@ footer a{color:var(--muted)}
     </a>
     <ul>
       <li><a href="#he-work">עבודות</a></li>
+      <li><a href="#he-websites">אתרים</a></li>
       <li><a href="#he-services">שירותים</a></li>
       <li><a href="#he-process">תהליך</a></li>
       <li><a href="#he-google-play">Google Play</a></li>
@@ -832,6 +938,89 @@ footer a{color:var(--muted)}
         <div class="tags"><span>Kotlin</span><span>Accessibility service</span><span>Overlay UI</span></div>
       </article>
     </div>
+  </div>
+</section>
+
+<section id="he-websites">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">אתרים לדוגמה</p>
+      <h2>כל עסק מקבל אתר משלו</h2>
+      <p class="lede">שישה אתרים שבנינו לעסקים מתחומים שונים, כל אחד עם עיצוב, מבנה וכלים אחרים. לחצו על כל אחד כדי לגלוש בו, לנסות את הטפסים ואת הכלים, ולראות איך הוא נראה בטלפון.</p>
+    </div>
+    <div class="demos-grid">
+      <a class="demo-card" href="demos/cafe/" target="_blank" rel="noopener">
+        <div class="demo-bar"><i></i><i></i><i></i><span>hngproduction.com/demos/cafe</span></div>
+        <div class="demo-shot"><img src="demos/thumbs/cafe.webp" alt="צילום מסך של קפה "גרעין"" width="800" height="500" loading="lazy"></div>
+        <div class="demo-body">
+          <p class="kind">בית קפה שכונתי</p>
+          <h3>קפה "גרעין"</h3>
+          <p>עיצוב חם ומאויר, תפריט גיר עם לשוניות לפי קטגוריה וטופס הזמנת שולחן.</p>
+          <div class="tags"><span>תפריט בלשוניות</span><span>הזמנת שולחן</span><span>גלריה נגללת</span></div>
+          <span class="demo-go">לצפייה באתר החי ←</span>
+        </div>
+      </a>
+      <a class="demo-card" href="demos/beauty/" target="_blank" rel="noopener">
+        <div class="demo-bar"><i></i><i></i><i></i><span>hngproduction.com/demos/beauty</span></div>
+        <div class="demo-shot"><img src="demos/thumbs/beauty.webp" alt="צילום מסך של סטודיו "נוגה"" width="800" height="500" loading="lazy"></div>
+        <div class="demo-body">
+          <p class="kind">סטודיו ליופי</p>
+          <h3>סטודיו "נוגה"</h3>
+          <p>מראה יוקרתי עם סליידר לפני/אחרי, מחירון בסגנון ספא וקביעת תור בשלושה צעדים.</p>
+          <div class="tags"><span>סליידר לפני/אחרי</span><span>קביעת תור בשלבים</span><span>מחירון</span></div>
+          <span class="demo-go">לצפייה באתר החי ←</span>
+        </div>
+      </a>
+      <a class="demo-card" href="demos/dental/" target="_blank" rel="noopener">
+        <div class="demo-bar"><i></i><i></i><i></i><span>hngproduction.com/demos/dental</span></div>
+        <div class="demo-shot"><img src="demos/thumbs/dental.webp" alt="צילום מסך של מרפאת שיניים "חיוך"" width="800" height="500" loading="lazy"></div>
+        <div class="demo-body">
+          <p class="kind">מרפאת שיניים</p>
+          <h3>מרפאת שיניים "חיוך"</h3>
+          <p>אתר נקי שמשדר אמון, עם קביעת תור אונליין ושעות פנויות כבר בראש העמוד.</p>
+          <div class="tags"><span>קביעת תור אונליין</span><span>טיפולים בלשוניות</span><span>פרופילי רופאים</span></div>
+          <span class="demo-go">לצפייה באתר החי ←</span>
+        </div>
+      </a>
+      <a class="demo-card" href="demos/renovations/" target="_blank" rel="noopener">
+        <div class="demo-bar"><i></i><i></i><i></i><span>hngproduction.com/demos/renovations</span></div>
+        <div class="demo-shot"><img src="demos/thumbs/renovations.webp" alt="צילום מסך של "בונה בית" שיפוצים" width="800" height="500" loading="lazy"></div>
+        <div class="demo-body">
+          <p class="kind">קבלן שיפוצים</p>
+          <h3>"בונה בית" שיפוצים</h3>
+          <p>עיצוב נועז עם מחשבון מחיר חי, סליידר מטבח לפני/אחרי ופרויקטים עם סינון.</p>
+          <div class="tags"><span>מחשבון מחיר</span><span>לפני/אחרי</span><span>סינון פרויקטים</span></div>
+          <span class="demo-go">לצפייה באתר החי ←</span>
+        </div>
+      </a>
+      <a class="demo-card" href="demos/law/" target="_blank" rel="noopener">
+        <div class="demo-bar"><i></i><i></i><i></i><span>hngproduction.com/demos/law</span></div>
+        <div class="demo-shot"><img src="demos/thumbs/law.webp" alt="צילום מסך של משרד עו"ד כהן-לוי" width="800" height="500" loading="lazy"></div>
+        <div class="demo-body">
+          <p class="kind">משרד עורכי דין</p>
+          <h3>משרד עו"ד כהן-לוי</h3>
+          <p>עיצוב קלאסי בכחול וזהב, תחומי עיסוק שנפתחים בלחיצה, פרופילי שותפים ומאמרים.</p>
+          <div class="tags"><span>תחומי עיסוק</span><span>מאמרים</span><span>טופס ייעוץ</span></div>
+          <span class="demo-go">לצפייה באתר החי ←</span>
+        </div>
+      </a>
+      <a class="demo-card" href="demos/yoga/" target="_blank" rel="noopener">
+        <div class="demo-bar"><i></i><i></i><i></i><span>hngproduction.com/demos/yoga</span></div>
+        <div class="demo-shot"><img src="demos/thumbs/yoga.webp" alt="צילום מסך של סטודיו "תנועה"" width="800" height="500" loading="lazy"></div>
+        <div class="demo-body">
+          <p class="kind">סטודיו ליוגה</p>
+          <h3>סטודיו "תנועה"</h3>
+          <p>עיצוב רך ואורגני עם מערכת שעות לפי יום, מחירון חודשי/שנתי והרשמה לשיעור ניסיון.</p>
+          <div class="tags"><span>מערכת שעות</span><span>מחירון מתחלף</span><span>שיעור ניסיון</span></div>
+          <span class="demo-go">לצפייה באתר החי ←</span>
+        </div>
+      </a>
+    </div>
+    <div class="demos-cta">
+      <p>רוצים אתר כזה לעסק שלכם? <b>משלמים רק אם אהבתם</b>, בלי התחייבות.</p>
+      <a class="btn btn-ghost" href="#he-contact">לשיחת ייעוץ חינם</a>
+    </div>
+    <p style="margin-top:14px;font-size:13px;color:var(--muted)">העסקים והפרטים באתרים לדוגמה בדויים.</p>
   </div>
 </section>
 
