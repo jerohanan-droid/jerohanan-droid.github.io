@@ -284,7 +284,13 @@ footer a{color:var(--muted)}
 @media (max-width:600px){.demos-grid{grid-template-columns:1fr}}
 </style>
 <style>
-.pr-hero{padding-block:72px 40px;position:relative;overflow:hidden}
+.svc-toggle-wrap{display:flex;justify-content:center;padding-top:30px;position:relative;z-index:2}
+.svc-toggle{display:inline-flex;gap:4px;padding:5px;border-radius:999px;background:var(--panel);border:1px solid var(--line);box-shadow:0 10px 30px -18px #000}
+.svc-toggle button{border:0;background:transparent;color:var(--muted);font:700 15.5px var(--f-body);padding:11px 22px;border-radius:999px;cursor:pointer;transition:background .2s,color .2s;white-space:nowrap}
+.svc-toggle button:hover{color:var(--fg)}
+.svc-toggle button[aria-pressed="true"]{background:var(--grad);color:#050816}
+@media (max-width:420px){.svc-toggle button{padding:10px 14px;font-size:14.5px}}
+.pr-hero{padding-block:44px 40px;position:relative;overflow:hidden}
 .pr-hero::before{content:"";position:absolute;inset:-30% -10% auto 40%;height:600px;background:radial-gradient(closest-side,color-mix(in srgb,var(--violet) 28%,transparent),transparent 70%);pointer-events:none}
 .pr-hero .wrap{position:relative}
 .pr-hero h1{font-size:clamp(36px,5.4vw,62px);font-weight:800;margin-top:14px}
@@ -305,8 +311,8 @@ footer a{color:var(--muted)}
 .side-card ul{margin:0;padding-inline-start:20px;display:grid;gap:8px;color:var(--fg);font-size:15.5px}
 .side-card ul li::marker{color:var(--violet)}
 .side-card .hint{margin-top:auto;background:var(--bg);border:1px dashed var(--line);border-radius:14px;padding:14px 16px;color:var(--muted);font-size:15px}
-.steps5{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:14px;counter-reset:st}
-.steps5 li{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:22px 18px;position:relative}
+.steps5{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;counter-reset:st}
+.steps5 li{min-width:0;display:block;background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:22px 18px;position:relative}
 .steps5 li .n{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-weight:800;color:#050816;background:var(--grad);margin-bottom:12px}
 .steps5 li.pay .n{background:var(--live)}
 .steps5 h3{font-size:17px}.steps5 p{color:var(--muted);font-size:14.5px;margin:6px 0 0}
@@ -320,6 +326,8 @@ footer a{color:var(--muted)}
 .after .tag{display:inline-block;margin-bottom:12px;font-size:13px;font-weight:700;border-radius:999px;padding:3px 12px;background:color-mix(in srgb,var(--cyan) 14%,transparent);color:var(--cyan)}
 .terms{list-style:none;margin:0;padding:0;display:grid;gap:12px;max-width:900px}
 .terms li{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px 18px;font-size:15.5px}
+.terms li::before,.terms li::after,.steps5 li::before,.steps5 li::after,.incl li::after{content:none!important;display:none!important}
+.terms li>span{grid-column:1;order:0;width:auto}.terms li>div{grid-column:2;order:0;min-width:0}
 .terms li span{font-family:var(--f-mono);color:var(--cyan);font-weight:700}
 .faq2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .faq2 details{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
@@ -333,7 +341,10 @@ footer a{color:var(--muted)}
 .cta-box .acts{display:flex;gap:12px;flex-wrap:wrap}
 .btn-wa{background:#25d366;color:#04140b}.btn-wa:hover{transform:translateY(-1px)}
 .small-print{font-size:13px;color:var(--muted);margin-top:14px}
-[lang="he"] .price-card .kind,[lang="he"] .terms li span{font-family:var(--f-body);letter-spacing:0}
+[lang="he"] .price-card .kind,[lang="he"] .terms li>span{grid-column:1;order:0;width:auto}.terms li>div{grid-column:2;order:0;min-width:0}
+.terms li span{font-family:var(--f-body);letter-spacing:0}
+[lang="he"] .price-card .kind,[lang="he"] .terms li>span{font-family:var(--f-body)!important;letter-spacing:0!important;font-weight:700}
+[lang="he"] .price-card .kind{font-size:13.5px}
 @media (max-width:980px){.pr-main{grid-template-columns:1fr}.steps5{grid-template-columns:1fr 1fr}.after{grid-template-columns:1fr}.faq2{grid-template-columns:1fr}}
 @media (max-width:560px){.incl{grid-template-columns:1fr}.steps5{grid-template-columns:1fr}.price-card,.side-card{padding:24px}}
 </style></head><body>
@@ -348,14 +359,14 @@ footer a{color:var(--muted)}
       <li><a href="index.html#work">Work</a></li>
       <li><a href="index.html#websites">Websites</a></li>
       <li><a href="index.html#services">Services</a></li>
-      <li><a href="pricing.html#en" aria-current="page">Pricing</a></li>
+      <li><a href="pricing.html#en">Pricing</a></li>
       <li><a href="index.html#google-play">Google Play</a></li>
     </ul>
     <a class="nav-phone nav-wa" href="https://wa.me/972526552657" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp: +972 52-655-2657"><svg class="wa-ico" viewBox="0 0 24 24" aria-hidden="true"><path class="wa-b" d="M12 2.3a9.7 9.7 0 0 0-8.4 14.6L2.3 21.7l4.9-1.3A9.7 9.7 0 1 0 12 2.3z"/><path class="wa-p" d="M8.6 7.2c.2-.4.4-.4.7-.4h.5c.2 0 .4 0 .6.5l.7 1.7c.1.2.1.4 0 .6l-.4.6c-.1.2-.2.3 0 .6.6 1 1.4 1.8 2.4 2.4.3.2.5.1.6 0l.6-.7c.2-.2.4-.2.6-.1l1.7.8c.2.1.4.2.4.4 0 .5-.1 1.2-.6 1.6-.5.4-1.2.7-2 .6-1.6-.3-3.4-1.3-4.7-2.7-1.2-1.3-2.1-2.9-2.2-4.2 0-.6.2-1.2.5-1.7z"/></svg><span dir="ltr">+972 52-655-2657</span></a><div class="lang" role="group" aria-label="Language / שפה"><button type="button" data-lang="en" aria-pressed="false" lang="en"><svg viewBox="0 0 190 100" aria-hidden="true"><rect width="190" height="100" fill="#b22234"/><rect y="7.69" width="190" height="7.69" fill="#fff"/><rect y="23.08" width="190" height="7.69" fill="#fff"/><rect y="38.46" width="190" height="7.69" fill="#fff"/><rect y="53.85" width="190" height="7.69" fill="#fff"/><rect y="69.23" width="190" height="7.69" fill="#fff"/><rect y="84.62" width="190" height="7.69" fill="#fff"/><rect width="76" height="53.85" fill="#3c3b6e"/><circle cx="8" cy="7" r="2.4" fill="#fff"/><circle cx="20" cy="7" r="2.4" fill="#fff"/><circle cx="32" cy="7" r="2.4" fill="#fff"/><circle cx="44" cy="7" r="2.4" fill="#fff"/><circle cx="56" cy="7" r="2.4" fill="#fff"/><circle cx="68" cy="7" r="2.4" fill="#fff"/><circle cx="8" cy="17" r="2.4" fill="#fff"/><circle cx="20" cy="17" r="2.4" fill="#fff"/><circle cx="32" cy="17" r="2.4" fill="#fff"/><circle cx="44" cy="17" r="2.4" fill="#fff"/><circle cx="56" cy="17" r="2.4" fill="#fff"/><circle cx="68" cy="17" r="2.4" fill="#fff"/><circle cx="8" cy="27" r="2.4" fill="#fff"/><circle cx="20" cy="27" r="2.4" fill="#fff"/><circle cx="32" cy="27" r="2.4" fill="#fff"/><circle cx="44" cy="27" r="2.4" fill="#fff"/><circle cx="56" cy="27" r="2.4" fill="#fff"/><circle cx="68" cy="27" r="2.4" fill="#fff"/><circle cx="8" cy="37" r="2.4" fill="#fff"/><circle cx="20" cy="37" r="2.4" fill="#fff"/><circle cx="32" cy="37" r="2.4" fill="#fff"/><circle cx="44" cy="37" r="2.4" fill="#fff"/><circle cx="56" cy="37" r="2.4" fill="#fff"/><circle cx="68" cy="37" r="2.4" fill="#fff"/><circle cx="8" cy="47" r="2.4" fill="#fff"/><circle cx="20" cy="47" r="2.4" fill="#fff"/><circle cx="32" cy="47" r="2.4" fill="#fff"/><circle cx="44" cy="47" r="2.4" fill="#fff"/><circle cx="56" cy="47" r="2.4" fill="#fff"/><circle cx="68" cy="47" r="2.4" fill="#fff"/></svg>EN</button><button type="button" data-lang="he" aria-pressed="false" lang="he"><svg viewBox="0 0 220 160" aria-hidden="true"><rect width="220" height="160" fill="#fff"/><rect y="15" width="220" height="25" fill="#0038b8"/><rect y="120" width="220" height="25" fill="#0038b8"/><path d="M110 46 140 98H80Z M110 114 80 62h60Z" fill="none" stroke="#0038b8" stroke-width="6" stroke-linejoin="miter"/></svg>עברית</button></div>
     <a class="btn btn-primary" href="index.html#contact">Start a project</a>
   </div>
 </nav>
-<main>
+<main><div class="svc-toggle-wrap"><div class="svc-toggle" role="group" aria-label="Choose a service"><button type="button" data-svc="web" aria-pressed="true">💻 Websites</button><button type="button" data-svc="apps" aria-pressed="false">📱 Apps & games</button></div></div><div class="svcpane" data-svc="web">
 <header class="pr-hero" id="top">
   <div class="wrap">
     <p class="eyebrow">Pricing & terms</p>
@@ -411,6 +422,64 @@ footer a{color:var(--muted)}
     <p class="small-print">Prices and terms on this page are current and subject to the written quote you receive.</p>
   </div>
 </section>
+</div>
+<div class="svcpane" data-svc="apps" hidden>
+<header class="pr-hero" id="apps-top">
+  <div class="wrap">
+    <p class="eyebrow">Pricing & terms · Apps & games</p>
+    <h1>Your own app or game.<br><span class="grad-text">From idea to Google Play.</span></h1>
+    <p class="lede">Android app and game development, from ₪4,999. We start with a free consultation and a free first design, and you pay in stages, only after you see real progress.</p>
+  </div>
+</header>
+<section style="padding-top:20px">
+  <div class="wrap">
+    <div class="pr-main">
+      <div class="price-card">
+        <p class="kind">Android app or game</p>
+        <div class="price"><small>From</small><b>₪4,999</b></div>
+        <p>A simple Android app or game. Bigger projects are priced in the consultation, based on what you want to build.</p>
+        <ul class="incl"><li>Free first design before you pay</li><li>UI design, screens and app icon</li><li>Full Android development</li><li>Testing on real devices</li><li>Help through Google closed testing</li><li>Store listing, screenshots and privacy policy</li><li>Publishing on your own Google Play account</li><li>30 days of free bug fixes</li></ul>
+        <a class="btn btn-primary" style="display:inline-flex" href="https://wa.me/972526552657?text=Hi%2C%20I%20saw%20your%20pricing%20page%20and%20would%20like%20a%20free%20consultation%20about%20an%20app%20or%20game" target="_blank" rel="noopener">Book a free consultation</a>
+      </div>
+      <div class="side-card">
+        <h3>What affects the price?</h3>
+        <ul><li>Number of screens and features</li><li>User sign-up, server and database</li><li>Payments and in-app purchases</li><li>Ads, notifications and online multiplayer</li><li>Graphics and animation level in games</li></ul>
+        <p class="hint">💡 Tell us your idea and get a first design and a written quote. We only start if it works for you.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="band" id="apps-payment">
+  <div class="wrap">
+    <div class="sec-head"><p class="eyebrow">How payment works</p><h2>Pay in stages, only when you see progress</h2></div>
+    <ol class="steps5"><li class=""><div class="n">1</div><h3>Consultation & first design</h3><p>A call, a first design and a written quote. Free.</p></li><li class="pay"><div class="n">2</div><h3>Love the design?</h3><p>Approve it and development starts.</p><span class="amt">30%</span></li><li class="pay"><div class="n">3</div><h3>Working test version</h3><p>Install it on your phone and try it yourself.</p><span class="amt">40%</span></li><li class=""><div class="n">4</div><h3>Polish & testing</h3><p>We fine-tune together and pass Google closed testing.</p></li><li class="pay"><div class="n">5</div><h3>Live on Google Play</h3><p>Your app goes live on your own account.</p><span class="amt">30%</span></li></ol>
+    <div class="nolove"><span class="ic">🤝</span><div><b>And if you don't love the design?</b><p>The first design is free. If it isn't right for you, we simply don't continue, and you pay nothing.</p></div></div>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="sec-head"><p class="eyebrow">After launch</p><h2>What does it cost after that?</h2></div>
+    <div class="after"><div><span class="tag">Yours</span><b>Google Play account</b><p>Your app is published on your own developer account and belongs to you. Google charges a one-time $25 fee to open it. We help you set it up.</p></div><div><span class="tag">30 days</span><b>Bug fixes</b><p>Found a bug in the first 30 days after launch? We fix it for free.</p></div><div><span class="tag">As needed</span><b>Updates & new features</b><p>Want a new level, screen or feature? You get a quote upfront and pay only for what you ask for.</p></div></div>
+  </div>
+</section>
+<section class="band">
+  <div class="wrap">
+    <div class="sec-head"><p class="eyebrow">Terms in short</p><h2>Everything is clear, including the small print</h2></div>
+    <ol class="terms"><li><span>01</span><div>The final price, scope and timeline are set in a written quote before any work starts.</div></li><li><span>02</span><div>The amount of revisions is agreed in the consultation based on the project size, and written into the quote.</div></li><li><span>03</span><div>Changes that expand the work, like new screens or features, are priced separately and only with your approval.</div></li><li><span>04</span><div>Payment in stages: 30% on design approval, 40% at a working test version and 30% at Google Play release.</div></li><li><span>05</span><div>The app is published on your Google Play account. Third-party costs, if needed (like a server or database), are paid directly by you and listed upfront.</div></li><li><span>06</span><div>Once paid in full, the app and its source code belong to you.</div></li></ol>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="sec-head"><p class="eyebrow">FAQ</p><h2>Questions we hear a lot</h2></div>
+    <div class="faq2"><details><summary>iPhone too?</summary><p>We specialise in Android and Google Play. If you also need iPhone, let's talk about it in the consultation.</p></details><details><summary>How long does it take?</summary><p>It depends on the size of the app. The timeline is set upfront and written into the quote.</p></details><details><summary>Why should the account be in my name?</summary><p>So the app is fully yours: the ratings, downloads and revenue. We guide you through opening the account.</p></details><details><summary>Can I make money from the app?</summary><p>Yes. Ads or in-app purchases can be built in. Our own games on Google Play run with ads.</p></details></div>
+    <div class="cta-box" style="margin-top:40px">
+      <div><h2>Got an idea for an app?</h2><p>Send us a WhatsApp message and we'll set up a free consultation and first design.</p></div>
+      <div class="acts"><a class="btn btn-wa" href="https://wa.me/972526552657?text=Hi%2C%20I%20saw%20your%20pricing%20page%20and%20would%20like%20a%20free%20consultation%20about%20an%20app%20or%20game" target="_blank" rel="noopener">WhatsApp ↗</a><a class="btn btn-ghost" href="index.html#work">See our games</a></div>
+    </div>
+    <p class="small-print">Prices and terms on this page are current and subject to the written quote you receive.</p>
+  </div>
+</section>
+</div>
 </main>
 <footer>
   <div class="wrap">
@@ -430,14 +499,14 @@ footer a{color:var(--muted)}
       <li><a href="index.html#he-websites">אתרים</a></li>
       <li><a href="index.html#he-work">עבודות</a></li>
       <li><a href="index.html#he-services">שירותים</a></li>
-      <li><a href="pricing.html#he" aria-current="page">מחירים</a></li>
+      <li><a href="pricing.html#he">מחירים</a></li>
       <li><a href="index.html#he-google-play">Google Play</a></li>
     </ul>
     <a class="nav-phone nav-wa" href="https://wa.me/972526552657" target="_blank" rel="noopener" aria-label="שלחו לנו הודעה בוואטסאפ: +972 52-655-2657"><svg class="wa-ico" viewBox="0 0 24 24" aria-hidden="true"><path class="wa-b" d="M12 2.3a9.7 9.7 0 0 0-8.4 14.6L2.3 21.7l4.9-1.3A9.7 9.7 0 1 0 12 2.3z"/><path class="wa-p" d="M8.6 7.2c.2-.4.4-.4.7-.4h.5c.2 0 .4 0 .6.5l.7 1.7c.1.2.1.4 0 .6l-.4.6c-.1.2-.2.3 0 .6.6 1 1.4 1.8 2.4 2.4.3.2.5.1.6 0l.6-.7c.2-.2.4-.2.6-.1l1.7.8c.2.1.4.2.4.4 0 .5-.1 1.2-.6 1.6-.5.4-1.2.7-2 .6-1.6-.3-3.4-1.3-4.7-2.7-1.2-1.3-2.1-2.9-2.2-4.2 0-.6.2-1.2.5-1.7z"/></svg><span dir="ltr">+972 52-655-2657</span></a><div class="lang" role="group" aria-label="Language / שפה"><button type="button" data-lang="en" aria-pressed="false" lang="en"><svg viewBox="0 0 190 100" aria-hidden="true"><rect width="190" height="100" fill="#b22234"/><rect y="7.69" width="190" height="7.69" fill="#fff"/><rect y="23.08" width="190" height="7.69" fill="#fff"/><rect y="38.46" width="190" height="7.69" fill="#fff"/><rect y="53.85" width="190" height="7.69" fill="#fff"/><rect y="69.23" width="190" height="7.69" fill="#fff"/><rect y="84.62" width="190" height="7.69" fill="#fff"/><rect width="76" height="53.85" fill="#3c3b6e"/><circle cx="8" cy="7" r="2.4" fill="#fff"/><circle cx="20" cy="7" r="2.4" fill="#fff"/><circle cx="32" cy="7" r="2.4" fill="#fff"/><circle cx="44" cy="7" r="2.4" fill="#fff"/><circle cx="56" cy="7" r="2.4" fill="#fff"/><circle cx="68" cy="7" r="2.4" fill="#fff"/><circle cx="8" cy="17" r="2.4" fill="#fff"/><circle cx="20" cy="17" r="2.4" fill="#fff"/><circle cx="32" cy="17" r="2.4" fill="#fff"/><circle cx="44" cy="17" r="2.4" fill="#fff"/><circle cx="56" cy="17" r="2.4" fill="#fff"/><circle cx="68" cy="17" r="2.4" fill="#fff"/><circle cx="8" cy="27" r="2.4" fill="#fff"/><circle cx="20" cy="27" r="2.4" fill="#fff"/><circle cx="32" cy="27" r="2.4" fill="#fff"/><circle cx="44" cy="27" r="2.4" fill="#fff"/><circle cx="56" cy="27" r="2.4" fill="#fff"/><circle cx="68" cy="27" r="2.4" fill="#fff"/><circle cx="8" cy="37" r="2.4" fill="#fff"/><circle cx="20" cy="37" r="2.4" fill="#fff"/><circle cx="32" cy="37" r="2.4" fill="#fff"/><circle cx="44" cy="37" r="2.4" fill="#fff"/><circle cx="56" cy="37" r="2.4" fill="#fff"/><circle cx="68" cy="37" r="2.4" fill="#fff"/><circle cx="8" cy="47" r="2.4" fill="#fff"/><circle cx="20" cy="47" r="2.4" fill="#fff"/><circle cx="32" cy="47" r="2.4" fill="#fff"/><circle cx="44" cy="47" r="2.4" fill="#fff"/><circle cx="56" cy="47" r="2.4" fill="#fff"/><circle cx="68" cy="47" r="2.4" fill="#fff"/></svg>EN</button><button type="button" data-lang="he" aria-pressed="false" lang="he"><svg viewBox="0 0 220 160" aria-hidden="true"><rect width="220" height="160" fill="#fff"/><rect y="15" width="220" height="25" fill="#0038b8"/><rect y="120" width="220" height="25" fill="#0038b8"/><path d="M110 46 140 98H80Z M110 114 80 62h60Z" fill="none" stroke="#0038b8" stroke-width="6" stroke-linejoin="miter"/></svg>עברית</button></div>
     <a class="btn btn-primary" href="index.html#he-contact">מתחילים פרויקט</a>
   </div>
 </nav>
-<main>
+<main><div class="svc-toggle-wrap"><div class="svc-toggle" role="group" aria-label="בחירת שירות"><button type="button" data-svc="web" aria-pressed="true">💻 אתרים</button><button type="button" data-svc="apps" aria-pressed="false">📱 אפליקציות ומשחקים</button></div></div><div class="svcpane" data-svc="web">
 <header class="pr-hero" id="he-top">
   <div class="wrap">
     <p class="eyebrow">מחירים ותנאים</p>
@@ -493,6 +562,64 @@ footer a{color:var(--muted)}
     <p class="small-print">המחירים והתנאים בעמוד זה נכונים להיום וכפופים להצעת המחיר הכתובה שתקבלו.</p>
   </div>
 </section>
+</div>
+<div class="svcpane" data-svc="apps" hidden>
+<header class="pr-hero" id="he-apps-top">
+  <div class="wrap">
+    <p class="eyebrow">מחירים ותנאים · אפליקציות ומשחקים</p>
+    <h1>אפליקציה או משחק משלכם.<br><span class="grad-text">מהרעיון ועד Google Play.</span></h1>
+    <p class="lede">פיתוח אפליקציות ומשחקים לאנדרואיד, החל מ-₪4,999. מתחילים בשיחת ייעוץ ובעיצוב ראשוני בחינם, ומשלמים בשלבים, רק אחרי שרואים התקדמות אמיתית.</p>
+  </div>
+</header>
+<section style="padding-top:20px">
+  <div class="wrap">
+    <div class="pr-main">
+      <div class="price-card">
+        <p class="kind">אפליקציה או משחק לאנדרואיד</p>
+        <div class="price"><small>החל מ-</small><b>₪4,999</b></div>
+        <p>אפליקציה או משחק פשוט לאנדרואיד. פרויקט גדול יותר מתומחר בשיחת הייעוץ, לפי מה שאתם רוצים לבנות.</p>
+        <ul class="incl"><li>עיצוב ראשוני בחינם, לפני שמשלמים</li><li>עיצוב ממשק, מסכים ואייקון</li><li>פיתוח מלא לאנדרואיד</li><li>בדיקות על מכשירים אמיתיים</li><li>ליווי הבדיקה הסגורה של Google</li><li>דף חנות, צילומי מסך ומדיניות פרטיות</li><li>העלאה ל-Google Play בחשבון שלכם</li><li>30 יום של תיקוני באגים בחינם</li></ul>
+        <a class="btn btn-primary" style="display:inline-flex" href="https://wa.me/972526552657?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%A8%D7%90%D7%99%D7%AA%D7%99%20%D7%90%D7%AA%20%D7%A2%D7%9E%D7%95%D7%93%20%D7%94%D7%9E%D7%97%D7%99%D7%A8%D7%99%D7%9D%20%D7%91%D7%90%D7%AA%D7%A8%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%99%D7%97%D7%AA%20%D7%99%D7%99%D7%A2%D7%95%D7%A5%20%D7%A2%D7%9C%20%D7%90%D7%A4%D7%9C%D7%99%D7%A7%D7%A6%D7%99%D7%94%20%D7%90%D7%95%20%D7%9E%D7%A9%D7%97%D7%A7" target="_blank" rel="noopener">לשיחת ייעוץ חינם</a>
+      </div>
+      <div class="side-card">
+        <h3>מה משפיע על המחיר?</h3>
+        <ul><li>מספר המסכים והתכונות באפליקציה</li><li>הרשמה והתחברות משתמשים, שרת ומסד נתונים</li><li>תשלומים ורכישות בתוך האפליקציה</li><li>פרסומות, התראות ומשחק אונליין</li><li>רמת הגרפיקה והאנימציות במשחק</li></ul>
+        <p class="hint">💡 מספרים לנו על הרעיון, ומקבלים עיצוב ראשוני והצעת מחיר בכתב. רק אם זה מתאים לכם, מתחילים לעבוד.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="band" id="he-apps-payment">
+  <div class="wrap">
+    <div class="sec-head"><p class="eyebrow">איך התשלום עובד</p><h2>משלמים בשלבים, רק כשרואים התקדמות</h2></div>
+    <ol class="steps5"><li class=""><div class="n">1</div><h3>ייעוץ ועיצוב ראשוני</h3><p>שיחת ייעוץ, עיצוב ראשוני והצעת מחיר בכתב. בחינם.</p></li><li class="pay"><div class="n">2</div><h3>אהבתם את העיצוב?</h3><p>מאשרים ומתחילים לפתח.</p><span class="amt">30%</span></li><li class="pay"><div class="n">3</div><h3>גרסת בדיקה עובדת</h3><p>מתקינים בטלפון ובודקים בעצמכם.</p><span class="amt">40%</span></li><li class=""><div class="n">4</div><h3>תיקונים ובדיקות</h3><p>מלטשים יחד ועוברים את הבדיקה הסגורה של Google.</p></li><li class="pay"><div class="n">5</div><h3>עולים ל-Google Play</h3><p>האפליקציה באוויר, בחשבון שלכם.</p><span class="amt">30%</span></li></ol>
+    <div class="nolove"><span class="ic">🤝</span><div><b>ואם לא אהבתם את העיצוב?</b><p>העיצוב הראשוני בחינם. אם הוא לא מתאים לכם, פשוט לא ממשיכים, ולא משלמים כלום.</p></div></div>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="sec-head"><p class="eyebrow">אחרי שהאפליקציה באוויר</p><h2>מה עולה לכם אחר כך?</h2></div>
+    <div class="after"><div><span class="tag">שלכם</span><b>חשבון Google Play</b><p>האפליקציה עולה לחשבון המפתחים שלכם ושייכת לכם. Google גובה תשלום חד-פעמי של 25$ לפתיחת החשבון. נעזור לכם לפתוח ולהגדיר אותו.</p></div><div><span class="tag">30 יום</span><b>תיקוני באגים</b><p>מצאתם באג ב-30 הימים הראשונים אחרי העלייה לאוויר? מתקנים בחינם.</p></div><div><span class="tag">לפי הצורך</span><b>עדכונים ותכונות חדשות</b><p>רוצים להוסיף שלב, מסך או תכונה? מקבלים הצעת מחיר מראש, ומשלמים רק על מה שביקשתם.</p></div></div>
+  </div>
+</section>
+<section class="band">
+  <div class="wrap">
+    <div class="sec-head"><p class="eyebrow">התנאים בקצרה</p><h2>הכול שקוף, גם האותיות הקטנות</h2></div>
+    <ol class="terms"><li><span>01</span><div>המחיר הסופי, תכולת העבודה ולוח הזמנים נקבעים בהצעת מחיר בכתב, לפני שמתחילים.</div></li><li><span>02</span><div>היקף התיקונים נקבע בשיחת הייעוץ לפי גודל הפרויקט, ונכתב בהצעת המחיר.</div></li><li><span>03</span><div>שינויים שמרחיבים את העבודה, כמו מסכים או תכונות חדשות, יתומחרו בנפרד ורק באישורכם.</div></li><li><span>04</span><div>התשלום בשלבים: 30% באישור העיצוב, 40% בגרסת בדיקה עובדת ו-30% בעלייה ל-Google Play.</div></li><li><span>05</span><div>האפליקציה עולה לחשבון Google Play שלכם. עלויות של שירותים חיצוניים, אם נדרשים (כמו שרת או מסד נתונים), משולמות ישירות על ידכם ויפורטו מראש.</div></li><li><span>06</span><div>לאחר תשלום מלא, האפליקציה וקוד המקור שייכים לכם.</div></li></ol>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="sec-head"><p class="eyebrow">שאלות נפוצות</p><h2>שאלות שאנחנו שומעים הרבה</h2></div>
+    <div class="faq2"><details><summary>גם לאייפון?</summary><p>אנחנו מתמחים באנדרואיד ו-Google Play. אם אתם צריכים גם אייפון, נדבר על זה בשיחת הייעוץ.</p></details><details><summary>כמה זמן זה לוקח?</summary><p>תלוי בגודל האפליקציה. לוח הזמנים נקבע מראש ונכתב בהצעת המחיר.</p></details><details><summary>למה החשבון צריך להיות על שמי?</summary><p>כדי שהאפליקציה תהיה שלכם לגמרי: הדירוגים, ההורדות וההכנסות. אנחנו מלווים אתכם בפתיחת החשבון.</p></details><details><summary>אפשר להרוויח מהאפליקציה?</summary><p>כן. אפשר לשלב פרסומות או רכישות בתוך האפליקציה. המשחקים שלנו ב-Google Play עובדים עם פרסומות.</p></details></div>
+    <div class="cta-box" style="margin-top:40px">
+      <div><h2>יש לכם רעיון לאפליקציה?</h2><p>שלחו הודעה בוואטסאפ ונקבע שיחת ייעוץ ועיצוב ראשוני בחינם.</p></div>
+      <div class="acts"><a class="btn btn-wa" href="https://wa.me/972526552657?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%A8%D7%90%D7%99%D7%AA%D7%99%20%D7%90%D7%AA%20%D7%A2%D7%9E%D7%95%D7%93%20%D7%94%D7%9E%D7%97%D7%99%D7%A8%D7%99%D7%9D%20%D7%91%D7%90%D7%AA%D7%A8%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%99%D7%97%D7%AA%20%D7%99%D7%99%D7%A2%D7%95%D7%A5%20%D7%A2%D7%9C%20%D7%90%D7%A4%D7%9C%D7%99%D7%A7%D7%A6%D7%99%D7%94%20%D7%90%D7%95%20%D7%9E%D7%A9%D7%97%D7%A7" target="_blank" rel="noopener">WhatsApp ↗</a><a class="btn btn-ghost" href="index.html#he-work">למשחקים שלנו</a></div>
+    </div>
+    <p class="small-print">המחירים והתנאים בעמוד זה נכונים להיום וכפופים להצעת המחיר הכתובה שתקבלו.</p>
+  </div>
+</section>
+</div>
 </main>
 <footer>
   <div class="wrap">
@@ -513,10 +640,16 @@ footer a{color:var(--muted)}
     try{localStorage.setItem('hg-lang',l);}catch(e){}
     if(push){try{history.replaceState(null,'','#'+l);}catch(e){}}
   }
-  function fromHash(){var h=(location.hash||'').slice(1);if(h==='he'||h.indexOf('he-')===0)return 'he';if(h==='en')return 'en';return null;}
+  function fromHash(){var h=(location.hash||'').slice(1);if(h==='he'||h.indexOf('he-')===0)return 'he';if(h==='en'||h.indexOf('en-')===0)return 'en';return null;}
   var start=fromHash();
   if(!start){try{start=localStorage.getItem('hg-lang');}catch(e){}}
   if(!start){var tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'';}catch(e){}var nl=(navigator.language||'').toLowerCase();start=(tz==='Asia/Jerusalem'||tz==='Asia/Tel_Aviv'||nl.indexOf('he')===0||nl.indexOf('iw')===0)?'he':'en';}
+  function setSvc(v){
+    document.querySelectorAll('.svcpane').forEach(function(d){d.hidden=(d.dataset.svc!==v);});
+    document.querySelectorAll('.svc-toggle button').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.svc===v));});
+  }
+  document.querySelectorAll('.svc-toggle button').forEach(function(b){b.addEventListener('click',function(){var l=document.documentElement.lang==='he'?'he':'en';setSvc(b.dataset.svc);try{history.replaceState(null,'','#'+l+(b.dataset.svc==='apps'?'-apps':''));}catch(e){}});});
+  if((location.hash||'').indexOf('apps')>-1)setSvc('apps');
   setLang(start,false);
   window.addEventListener('hashchange',function(){var l=fromHash();if(l)setLang(l,false);});
   document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){setLang(b.dataset.lang,true);window.scrollTo(0,0);});});
