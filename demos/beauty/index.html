@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>נוגה · סטודיו ליופי וטיפוח · אתר לדוגמה</title>
+<meta name="description" content="אתר לדוגמה שנבנה על ידי H&amp;G Productions. העסק והפרטים בדויים.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bellefair&family=Heebo:wght@300;400;500;700&family=Heebo:wght@500;700&display=swap">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;overflow-x:clip}body{-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}svg{display:block}button{font:inherit;cursor:pointer}
+input,select,textarea{font:inherit}
+.hg-demo{background:#0b0f1f;color:#e8ecff;font:500 13.5px/1.4 'Heebo',system-ui,sans-serif;text-align:center;padding:8px 14px;position:relative;z-index:200}
+.hg-demo a{color:#5fd6ff;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.hg-wa{position:fixed;bottom:20px;left:20px;z-index:190;width:60px;height:60px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 12px 30px -8px rgba(0,0,0,.45);animation:hgp 2.6s infinite}
+.hg-wa svg{width:32px;height:32px}
+@keyframes hgp{0%{box-shadow:0 0 0 0 rgba(37,211,102,.55)}70%{box-shadow:0 0 0 18px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+.hg-toast{position:fixed;bottom:96px;left:50%;transform:translate(-50%,30px);opacity:0;pointer-events:none;z-index:210;background:#0b0f1f;color:#fff;font:500 15px/1.5 'Heebo',sans-serif;padding:14px 20px;border-radius:14px;max-width:min(92vw,460px);text-align:center;box-shadow:0 20px 50px -15px rgba(0,0,0,.5);transition:.35s}
+.hg-toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}.hg-toast a{color:#5fd6ff;font-weight:700}
+.rv{transition:opacity .8s ease,transform .8s ease}.js .rv.pre{opacity:0;transform:translateY(28px)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<style>
+:root{--blush:#f7ebe7;--ivory:#fdf8f5;--rose:#c97b84;--plum:#3b2433;--gold:#b89157;--muted:#8b7480}
+body{background:var(--ivory);color:var(--plum);font:300 17px/1.8 'Heebo',sans-serif}
+.w{max-width:1240px;margin:auto;padding-inline:24px}
+h1,h2,h3,.serif{font-family:'Bellefair',serif;font-weight:400;line-height:1.1}
+.eyebrow{font-size:12.5px;letter-spacing:.35em;color:var(--gold);font-weight:500}
+/* minimal header */
+.hd{position:absolute;top:auto;inset-inline:0;z-index:40}
+.hd .w{display:flex;align-items:center;justify-content:space-between;height:96px}
+.logo{text-align:center;line-height:1}.logo b{font-family:'Bellefair';font-size:34px;font-weight:400;letter-spacing:.08em;display:block}.logo small{font-size:10.5px;letter-spacing:.5em;color:var(--gold)}
+.menu-t{background:none;border:0;display:flex;align-items:center;gap:12px;font-size:14px;letter-spacing:.2em;color:var(--plum)}
+.menu-t span{display:grid;gap:6px}.menu-t i{display:block;width:30px;height:1.5px;background:currentColor}.menu-t i+i{width:20px}
+.book-l{font-size:14px;letter-spacing:.15em;border-bottom:1px solid var(--plum);padding-bottom:4px}
+.ov{position:fixed;inset:0;z-index:150;background:var(--plum);color:var(--blush);display:grid;grid-template-columns:1fr 1fr;opacity:0;pointer-events:none;transition:.5s}
+body.menu-open .ov{opacity:1;pointer-events:auto}
+.ov nav{display:flex;flex-direction:column;justify-content:center;padding:0 10vw;gap:8px}
+.ov nav a{font-family:'Bellefair';font-size:clamp(40px,5vw,68px);line-height:1.2;transition:.3s}.ov nav a:hover{color:var(--rose);padding-right:16px}
+.ov nav a small{font-family:'Heebo';font-size:13px;color:var(--gold);margin-left:14px;vertical-align:middle}
+.ov aside{border-right:1px solid #ffffff22;display:flex;flex-direction:column;justify-content:center;padding:0 6vw;gap:12px;opacity:.85}
+.ov .x{position:absolute;top:28px;left:28px;background:none;border:1px solid #ffffff55;color:#fff;width:50px;height:50px;border-radius:50%;font-size:22px}
+/* hero */
+.hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;background:linear-gradient(90deg,var(--ivory) 55%,var(--blush) 55%);position:relative}
+.hero .txt{display:flex;flex-direction:column;justify-content:center;padding:140px 8vw 80px 40px}
+.hero h1{font-size:clamp(52px,6.6vw,104px);margin-top:20px}
+.hero h1 em{font-style:normal;color:var(--rose)}
+.hero p{max-width:440px;margin-top:24px;color:var(--muted)}
+.hero .acts{display:flex;gap:28px;align-items:center;margin-top:40px}
+.bb{background:var(--plum);color:var(--ivory);padding:17px 38px;font-size:14px;letter-spacing:.2em;border:0;transition:.3s}.bb:hover{background:var(--rose)}
+.ul{font-size:14px;letter-spacing:.15em;border-bottom:1px solid currentColor;padding-bottom:3px}
+.hero .vis{position:relative;display:grid;place-items:center;padding:120px 40px 60px}
+.arch{width:min(420px,80%);aspect-ratio:3/4.3;border-radius:999px 999px 0 0;overflow:hidden;position:relative;box-shadow:0 40px 80px -40px #3b243377}
+.arch svg{width:100%;height:100%}
+.arch2{position:absolute;width:170px;aspect-ratio:3/4;border-radius:999px 999px 0 0;overflow:hidden;bottom:70px;right:2%;border:8px solid var(--ivory)}
+.badge{position:absolute;top:120px;left:6%;width:150px;height:150px}
+.badge svg{width:100%;height:100%;animation:spin 18s linear infinite}
+.badge b{position:absolute;inset:0;display:grid;place-items:center;font-family:'Bellefair';font-size:34px;color:var(--rose)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.scroll{position:absolute;bottom:30px;right:40px;font-size:11px;letter-spacing:.4em;writing-mode:vertical-rl;color:var(--muted)}
+/* marquee */
+.mq{border-block:1px solid #e9d5d0;overflow:hidden;white-space:nowrap;padding:22px 0}
+.mq div{display:inline-block;animation:mq 40s linear infinite;font-family:'Bellefair';font-size:30px;color:var(--plum)}
+.mq span{color:var(--gold);margin-inline:28px;font-size:18px;vertical-align:middle}
+@keyframes mq{to{transform:translateX(50%)}}
+/* treatments: spa menu with sticky cats */
+.tr{padding:130px 0}.tr .w{display:grid;grid-template-columns:320px 1fr;gap:90px}
+.tr .side{position:sticky;top:40px;align-self:start}
+.tr h2{font-size:clamp(44px,5vw,70px);margin-top:14px}
+.tr .side p{color:var(--muted);margin-top:16px}
+.cats{list-style:none;margin-top:36px;border-top:1px solid #e9d5d0}.cats li{padding:14px 0;border-bottom:1px solid #e9d5d0;display:flex;justify-content:space-between;font-size:15px}.cats li b{font-weight:500}.cats li span{color:var(--gold)}
+.grp{margin-bottom:60px}.grp h3{font-size:34px;display:flex;align-items:center;gap:18px}.grp h3::after{content:"";flex:1;height:1px;background:#e9d5d0}
+.row{display:grid;grid-template-columns:1fr auto;gap:6px 30px;padding:24px 0;border-bottom:1px solid #f0e2de;transition:.3s}
+.row:hover{padding-right:14px;background:linear-gradient(90deg,transparent,var(--blush))}
+.row b{font-family:'Bellefair';font-size:26px;font-weight:400}.row em{font-style:normal;font-family:'Bellefair';font-size:26px;color:var(--rose);text-align:left}
+.row p{color:var(--muted);font-size:15.5px}.row small{font-size:13px;color:var(--gold);letter-spacing:.1em;text-align:left}
+/* before/after */
+.ba{background:var(--plum);color:var(--blush);padding:120px 0}
+.ba .w{display:grid;grid-template-columns:1fr 1.1fr;gap:80px;align-items:center}
+.ba h2{font-size:clamp(42px,4.6vw,64px);margin-top:16px}.ba p{opacity:.75;margin-top:18px}
+.ba ul{list-style:none;margin-top:28px;display:grid;gap:12px}.ba li{display:flex;gap:12px;align-items:center}.ba li::before{content:"";width:22px;height:1px;background:var(--gold)}
+.cmp{position:relative;aspect-ratio:1/1;border-radius:6px;overflow:hidden;user-select:none;touch-action:pan-y}
+.cmp svg{position:absolute;inset:0;width:100%;height:100%}
+.cmp .after{clip-path:inset(0 50% 0 0)}
+.cmp .bar{position:absolute;top:0;bottom:0;left:50%;width:2px;background:#fff;pointer-events:none}
+.cmp .bar i{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:54px;height:54px;border-radius:50%;background:#fff;color:var(--plum);display:grid;place-items:center;font-style:normal;font-size:18px;box-shadow:0 8px 24px #0004}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize}
+.cmp .lb{position:absolute;top:18px;font-size:12px;letter-spacing:.3em;background:#00000055;color:#fff;padding:6px 12px}.cmp .lb.a{right:18px}.cmp .lb.b{left:18px}
+/* about */
+.ab{padding:130px 0;text-align:center}
+.ab blockquote{font-family:'Bellefair';font-size:clamp(30px,3.6vw,50px);line-height:1.35;max-width:950px;margin:24px auto 0}
+.ab blockquote em{font-style:normal;color:var(--rose)}
+.ab .sig{margin-top:30px;display:flex;flex-direction:column;align-items:center;gap:4px}.ab .sig svg{width:160px}.ab .sig span{font-size:13px;letter-spacing:.25em;color:var(--muted)}
+.archs{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:90px}
+.archs figure{border-radius:999px 999px 0 0;overflow:hidden;aspect-ratio:3/4.2;position:relative}
+.archs figure:nth-child(even){margin-top:60px}
+.archs svg{width:100%;height:100%}
+.archs figcaption{position:absolute;bottom:0;inset-inline:0;padding:16px;background:linear-gradient(transparent,#3b2433cc);color:#fff;font-family:'Bellefair';font-size:22px}
+/* quote slider */
+.qs{background:var(--blush);padding:120px 0;text-align:center}
+.qs .stars{color:var(--gold);letter-spacing:8px;font-size:18px}
+.slides{position:relative;min-height:220px;max-width:820px;margin:20px auto 0}
+.sl{position:absolute;inset:0;opacity:0;transition:.7s;transform:translateY(12px)}.sl.on{opacity:1;transform:none}
+.sl p{font-family:'Bellefair';font-size:clamp(26px,3vw,38px);line-height:1.4}.sl b{display:block;margin-top:22px;font-weight:500;letter-spacing:.2em;font-size:13px;color:var(--muted)}
+.dots{display:flex;justify-content:center;gap:10px;margin-top:20px}.dots button{width:34px;height:3px;border:0;background:#3b243333}.dots button.on{background:var(--plum)}
+/* booking steps */
+.bk{padding:130px 0}.bk .w{max-width:980px}
+.bk h2{font-size:clamp(42px,5vw,66px);text-align:center;margin-top:14px}
+.bk .eyebrow{display:block;text-align:center}
+.step{margin-top:44px}.step h4{font-weight:500;font-size:14px;letter-spacing:.2em;color:var(--muted);margin-bottom:16px;display:flex;gap:14px;align-items:center}
+.step h4 b{width:30px;height:30px;border-radius:50%;border:1px solid var(--gold);display:grid;place-items:center;color:var(--gold);font-weight:400}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips label{cursor:pointer}.chips input{position:absolute;opacity:0}
+.chips span{display:block;border:1px solid #dcc6c1;padding:12px 22px;font-size:15.5px;transition:.25s;background:#fff}
+.chips input:checked+span{background:var(--plum);color:#fff;border-color:var(--plum)}
+.chips span small{display:block;font-size:12px;opacity:.7}
+.fl{display:grid;grid-template-columns:1fr 1fr;gap:14px}.fl input{border:0;border-bottom:1px solid #cdb5b0;background:none;padding:14px 4px;font-size:17px;outline:none}.fl input:focus{border-color:var(--rose)}
+.sum{margin-top:40px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;border-top:1px solid #e9d5d0;padding-top:28px}
+.sum span{color:var(--muted)}
+footer{background:var(--plum);color:#e6d3d6;padding:80px 0 40px;text-align:center}
+footer .logo b{color:#fff}footer .cols{display:flex;justify-content:center;gap:60px;margin:40px 0;flex-wrap:wrap;font-size:15px}footer .cols b{display:block;color:var(--gold);font-weight:400;letter-spacing:.2em;font-size:12px;margin-bottom:6px}
+footer a{color:var(--rose)}footer small{opacity:.6;font-size:13px}
+@media (max-width:960px){
+.hero{grid-template-columns:1fr;background:var(--ivory)}.hero .txt{padding:130px 24px 20px}.hero .vis{padding:20px 24px 80px}.badge{top:0;left:4%;width:110px;height:110px}.badge b{font-size:26px}.arch2{width:120px;bottom:40px}
+.book-l{display:none}.ov{grid-template-columns:1fr}.ov aside{display:none}
+.tr .w,.ba .w{grid-template-columns:1fr;gap:50px}.tr .side{position:static}.archs{grid-template-columns:1fr 1fr}.archs figure:nth-child(even){margin-top:30px}.scroll{display:none}
+}
+@media (max-width:560px){.fl{grid-template-columns:1fr}.hero .acts{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<div class="hg-demo">אתר לדוגמה שנבנה על ידי <b>H&amp;G Productions</b> · העסק והפרטים בדויים · <a href="https://hngproduction.com/#he">רוצים אתר כזה לעסק שלכם?</a></div>
+<header class="hd"><div class="w">
+ <button class="menu-t" data-menu><span><i></i><i></i></span>תפריט</button>
+ <a class="logo" href="#top"><b>נוגה</b><small>BEAUTY STUDIO</small></a>
+ <a class="book-l" href="#book">קביעת תור</a>
+</div></header>
+<div class="ov">
+ <button class="x" data-close aria-label="סגירה">×</button>
+ <nav><a data-close href="#treat">טיפולים<small>01</small></a><a data-close href="#results">תוצאות<small>02</small></a><a data-close href="#about">אודות<small>03</small></a><a data-close href="#love">המלצות<small>04</small></a><a data-close href="#book">קביעת תור<small>05</small></a></nav>
+ <aside><span class="eyebrow">STUDIO</span><p>שדרות הפרחים 8, רעננה</p><p>א׳–ה׳ 9:00–20:00 · ו׳ 8:00–14:00</p><p dir="ltr" style="text-align:right">09-000-0000</p></aside>
+</div>
+
+<main id="top">
+<section class="hero">
+ <div class="txt rv">
+  <span class="eyebrow">טיפוח · איפור · גבות וריסים</span>
+  <h1>היופי שלך,<br><em>בגרסה הכי רגועה</em><br>שלו.</h1>
+  <p>סטודיו פרטי ושקט לטיפולי פנים מתקדמים, איפור ערב וכלות ועיצוב גבות. כל טיפול מתחיל בשיחה קצרה ומותאם בדיוק לעור שלך.</p>
+  <div class="acts"><a class="bb" href="#book">לקביעת תור</a><a class="ul" href="#treat">לכל הטיפולים</a></div>
+ </div>
+ <div class="vis">
+  <div class="badge"><svg viewBox="0 0 150 150"><defs><path id="c" d="M75 75m-58 0a58 58 0 1 1 116 0a58 58 0 1 1-116 0"/></defs><circle cx="75" cy="75" r="72" fill="#fdf8f5" stroke="#b89157"/><text direction="ltr" font-family="Heebo" font-size="11.5" fill="#3b2433"><textPath href="#c" textLength="358" lengthAdjust="spacing">STUDIO NOGA · SINCE 2014 · BEAUTY ·</textPath></text></svg><b>12</b></div>
+  <div class="arch rv">
+   <svg viewBox="0 0 420 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs><linearGradient id="sk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3d3cc"/><stop offset="1" stop-color="#d99a92"/></linearGradient><linearGradient id="bgA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8c4bd"/><stop offset="1" stop-color="#c97b84"/></linearGradient></defs>
+    <rect width="420" height="600" fill="url(#bgA)"/>
+    <circle cx="300" cy="140" r="90" fill="#f7ebe7" opacity=".35"/>
+    <!-- hair -->
+    <path d="M110 600c-30-120-10-260 40-330 40-60 130-70 180-20 40 40 50 120 40 190-8 60 0 110 20 160z" fill="#3b2433"/>
+    <!-- neck/shoulder -->
+    <path d="M160 420c10 40 0 80-60 110-40 20-70 40-80 70h330c-10-50-60-70-100-90-40-20-50-60-40-100z" fill="url(#sk)"/>
+    <!-- face profile -->
+    <path d="M178 230c30-50 110-60 140-10 14 24 16 50 10 66l18 30c4 8-2 12-10 12l-12 2c2 10 0 18-6 22 4 8 2 18-8 22-4 30-30 50-70 46-40-4-70-40-74-90-2-40 0-70 12-100z" fill="url(#sk)"/>
+    <path d="M300 300c4-6 16-6 20 0" stroke="#3b2433" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M296 286c8-4 22-4 28 2" stroke="#3b2433" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    <path d="M318 360c6 2 12 0 16-4" stroke="#b25b66" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <circle cx="280" cy="335" r="20" fill="#e88f97" opacity=".35"/>
+    <!-- hair front -->
+    <path d="M170 240c30-70 120-80 160-30-50-20-110-10-150 50-20 30-26 70-20 110-30-30-20-90 10-130z" fill="#3b2433"/>
+    <!-- leaves -->
+    <g fill="#b89157" opacity=".9"><path d="M60 120c30-10 50 0 56 20-24 8-44 4-56-20z"/><path d="M80 170c26-14 50-8 58 12-22 10-46 6-58-12z"/><path d="M50 220c30-6 48 6 52 24-24 6-44 0-52-24z"/></g>
+    <path d="M100 100c-10 60-20 120-40 180" stroke="#b89157" stroke-width="3" fill="none"/>
+   </svg>
+  </div>
+  <div class="arch2"><svg viewBox="0 0 170 230" preserveAspectRatio="xMidYMid slice"><rect width="170" height="230" fill="#f7ebe7"/><rect x="62" y="96" width="46" height="94" rx="10" fill="#fff" stroke="#3b2433" stroke-width="4"/><rect x="72" y="70" width="26" height="30" rx="4" fill="#b89157" stroke="#3b2433" stroke-width="4"/><path d="M72 130h26" stroke="#c97b84" stroke-width="4"/><circle cx="130" cy="60" r="20" fill="#c97b84" opacity=".4"/></svg></div>
+ </div>
+ <span class="scroll">SCROLL</span>
+</section>
+
+<div class="mq" aria-hidden="true"><div>טיפולי פנים<span>✦</span>איפור כלה<span>✦</span>עיצוב גבות<span>✦</span>הרמת ריסים<span>✦</span>אנטי-אייג׳ינג<span>✦</span>איפור ערב<span>✦</span>טיפולי פנים<span>✦</span>איפור כלה<span>✦</span>עיצוב גבות<span>✦</span>הרמת ריסים<span>✦</span>אנטי-אייג׳ינג<span>✦</span>איפור ערב<span>✦</span></div></div>
+
+<section class="tr" id="treat"><div class="w">
+ <div class="side rv"><span class="eyebrow">01 · מחירון</span><h2>הטיפולים</h2><p>המחירים הם מחירי פתיחה. המחיר הסופי נקבע אחרי אבחון עור קצר, תמיד לפני שמתחילים.</p>
+  <ul class="cats"><li><b>טיפולי פנים</b><span>3</span></li><li><b>איפור</b><span>2</span></li><li><b>גבות וריסים</b><span>3</span></li></ul></div>
+ <div>
+  <div class="grp rv"><h3>טיפולי פנים</h3>
+   <div class="row"><b>טיפול פנים קלאסי</b><em>₪280</em><p>ניקוי עמוק, פילינג אנזימטי עדין ומסכה מרגיעה.</p><small>60 דק׳</small></div>
+   <div class="row"><b>אנטי-אייג׳ינג</b><em>₪380</em><p>חידוש העור, מיצוק ולחות עמוקה עם רכיבים פעילים.</p><small>75 דק׳</small></div>
+   <div class="row"><b>טיפול זוהר לפני אירוע</b><em>₪320</em><p>הכנת העור לאיפור, מראה רענן ואחיד.</p><small>50 דק׳</small></div></div>
+  <div class="grp rv"><h3>איפור</h3>
+   <div class="row"><b>איפור ערב</b><em>₪350</em><p>איפור עמיד ומחמיא, מותאם לשמלה ולאירוע.</p><small>60 דק׳</small></div>
+   <div class="row"><b>איפור כלה</b><em>₪1,200</em><p>כולל ניסיון איפור, ליווי ביום החתונה וערכת תיקונים.</p><small>חבילה</small></div></div>
+  <div class="grp rv"><h3>גבות וריסים</h3>
+   <div class="row"><b>עיצוב גבות</b><em>₪90</em><p>מדידה לפי מבנה הפנים, עיצוב בשעווה וחוט.</p><small>30 דק׳</small></div>
+   <div class="row"><b>הרמת ריסים</b><em>₪180</em><p>מבט פתוח ומודגש לשישה שבועות.</p><small>45 דק׳</small></div>
+   <div class="row"><b>צביעת גבות וריסים</b><em>₪70</em><p>צבע עדין שמחזיק לאורך זמן.</p><small>20 דק׳</small></div></div>
+ </div>
+</div></section>
+
+<section class="ba" id="results"><div class="w">
+ <div class="rv"><span class="eyebrow">02 · תוצאות</span><h2>ההבדל רואים<br>כבר אחרי טיפול אחד</h2><p>גררי את הסליידר כדי לראות את ההבדל בין עור עייף לעור אחרי סדרת טיפולי זוהר.</p>
+  <ul><li>מרקם עור אחיד יותר</li><li>לחות שנשארת לאורך היום</li><li>מראה רענן, בלי פילטרים</li></ul></div>
+ <div class="cmp rv" id="cmp">
+  <svg viewBox="0 0 600 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="600" height="600" fill="#a89a96"/><circle cx="300" cy="300" r="300" fill="#b7a6a1"/>
+   <g opacity=".45" fill="#8d7570"><circle cx="180" cy="200" r="6"/><circle cx="240" cy="260" r="4"/><circle cx="400" cy="220" r="5"/><circle cx="360" cy="330" r="7"/><circle cx="200" cy="380" r="5"/><circle cx="430" cy="400" r="4"/><circle cx="300" cy="180" r="3"/><circle cx="260" cy="430" r="6"/><circle cx="470" cy="300" r="5"/><circle cx="140" cy="300" r="4"/></g>
+   <g stroke="#8d7570" stroke-width="2" opacity=".5" fill="none"><path d="M170 250c20-6 40-6 60 2"/><path d="M380 260c20-6 40-6 60 2"/><path d="M250 470c30 10 70 10 100 0"/></g>
+  </svg>
+  <svg class="after" viewBox="0 0 600 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><radialGradient id="glow" cx="45%" cy="40%" r="70%"><stop offset="0" stop-color="#fde3dc"/><stop offset=".6" stop-color="#f1c2b8"/><stop offset="1" stop-color="#d99a92"/></radialGradient></defs><rect width="600" height="600" fill="url(#glow)"/>
+   <ellipse cx="230" cy="200" rx="120" ry="60" fill="#fff" opacity=".35"/><circle cx="420" cy="340" r="80" fill="#f2a3a8" opacity=".25"/>
+   <g fill="#fff"><path d="M470 120l6 18 18 6-18 6-6 18-6-18-18-6 18-6z"/><path d="M150 430l4 12 12 4-12 4-4 12-4-12-12-4 12-4z"/></g></svg>
+  <div class="bar"><i>⇆</i></div><span class="lb a">לפני</span><span class="lb b">אחרי</span>
+  <input dir="ltr" type="range" min="0" max="100" value="50" aria-label="השוואה לפני ואחרי">
+ </div>
+</div></section>
+
+<section class="ab" id="about"><div class="w">
+ <span class="eyebrow rv">03 · אודות</span>
+ <blockquote class="rv">"אני מאמינה שטיפוח הוא לא מותרות. הוא <em>שעה אחת בשבוע</em> שבה מישהו דואג רק לך, בשקט, בלי למהר."</blockquote>
+ <div class="sig rv"><svg viewBox="0 0 160 50"><path d="M10 34c14-26 26-30 24-10-2 14 10 2 18-10 6-8 10 18 22 6 10-10 14-20 20-4 4 10 20 4 30-8 8-10 12 4 26 2" stroke="#c97b84" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg><span>נוגה · קוסמטיקאית ומאפרת מוסמכת</span></div>
+ <div class="archs">
+  <figure class="rv"><svg viewBox="0 0 300 420" preserveAspectRatio="xMidYMid slice"><rect width="300" height="420" fill="#e8c4bd"/><rect x="40" y="250" width="220" height="16" rx="8" fill="#fff"/><rect x="90" y="150" width="120" height="100" rx="14" fill="#f7ebe7" stroke="#3b2433" stroke-width="4"/><circle cx="150" cy="120" r="30" fill="#b89157" opacity=".6"/><path d="M60 330h180" stroke="#3b2433" stroke-width="3" opacity=".4"/></svg><figcaption>חדר הטיפולים</figcaption></figure>
+  <figure class="rv"><svg viewBox="0 0 300 420" preserveAspectRatio="xMidYMid slice"><rect width="300" height="420" fill="#3b2433"/><g fill="#c97b84"><circle cx="150" cy="190" r="40"/><circle cx="110" cy="160" r="30" opacity=".8"/><circle cx="190" cy="160" r="30" opacity=".8"/><circle cx="120" cy="225" r="30" opacity=".7"/><circle cx="180" cy="225" r="30" opacity=".7"/></g><circle cx="150" cy="190" r="14" fill="#b89157"/><path d="M150 230v130" stroke="#b89157" stroke-width="4"/></svg><figcaption>איפור כלה</figcaption></figure>
+  <figure class="rv"><svg viewBox="0 0 300 420" preserveAspectRatio="xMidYMid slice"><rect width="300" height="420" fill="#f7ebe7"/><g stroke="#3b2433" stroke-width="5" fill="none" stroke-linecap="round"><path d="M80 190c30-30 110-30 140 0"/><path d="M90 240c20 20 100 20 120 0"/></g><ellipse cx="150" cy="240" rx="40" ry="22" fill="#fff" stroke="#3b2433" stroke-width="4"/><circle cx="150" cy="240" r="14" fill="#3b2433"/><g stroke="#3b2433" stroke-width="3"><path d="M110 224l-8-14M130 218l-4-16M150 216v-16M170 218l4-16M190 224l8-14"/></g></svg><figcaption>הרמת ריסים</figcaption></figure>
+  <figure class="rv"><svg viewBox="0 0 300 420" preserveAspectRatio="xMidYMid slice"><rect width="300" height="420" fill="#b89157"/><circle cx="150" cy="200" r="90" fill="#e6c992"/><g fill="#fff"><rect x="96" y="160" width="40" height="90" rx="8"/><rect x="150" y="140" width="50" height="110" rx="10"/></g><rect x="150" y="120" width="50" height="24" rx="6" fill="#3b2433"/></svg><figcaption>מוצרי הסטודיו</figcaption></figure>
+ </div>
+</div></section>
+
+<section class="qs" id="love"><div class="w">
+ <span class="eyebrow">04 · המלצות</span><div class="stars" style="margin-top:14px">★★★★★</div>
+ <div class="slides">
+  <div class="sl on"><p>"נוגה עשתה לי איפור כלה מושלם. הרגשתי הכי יפה שאפשר, והאיפור החזיק עד הריקוד האחרון."</p><b>שירן מ. · כלה, 2025</b></div>
+  <div class="sl"><p>"טיפול הפנים הכי מפנק שעשיתי. העור שלי נראה זוהר כבר למחרת, וכולם שאלו מה עשיתי."</p><b>ליאת ב. · לקוחה קבועה</b></div>
+  <div class="sl"><p>"מקצועית, עדינה וקשובה. סוף סוף מצאתי מישהי שאני סומכת עליה עם הגבות שלי."</p><b>דנה ק. · גבות וריסים</b></div>
+ </div>
+ <div class="dots"><button class="on" aria-label="1"></button><button aria-label="2"></button><button aria-label="3"></button></div>
+ <p style="font-size:12px;color:var(--muted);margin-top:24px">* המלצות לדוגמה</p>
+</div></section>
+
+<section class="bk" id="book"><div class="w">
+ <span class="eyebrow">05 · קביעת תור</span><h2>שלושה צעדים ואת אצלנו</h2>
+ <form data-demo>
+  <div class="step"><h4><b>1</b>בחרי טיפול</h4><div class="chips" data-g="t">
+   <label><input type="radio" name="t" value="טיפול פנים" checked><span>טיפול פנים<small>מ-₪280</small></span></label>
+   <label><input type="radio" name="t" value="איפור ערב"><span>איפור ערב<small>מ-₪350</small></span></label>
+   <label><input type="radio" name="t" value="איפור כלה"><span>איפור כלה<small>מ-₪1,200</small></span></label>
+   <label><input type="radio" name="t" value="גבות"><span>עיצוב גבות<small>מ-₪90</small></span></label>
+   <label><input type="radio" name="t" value="ריסים"><span>הרמת ריסים<small>מ-₪180</small></span></label></div></div>
+  <div class="step"><h4><b>2</b>מתי נוח לך?</h4><div class="chips" data-g="d">
+   <label><input type="radio" name="d" value="א׳ 14.12" checked><span>א׳<small>14.12</small></span></label><label><input type="radio" name="d" value="ב׳ 15.12"><span>ב׳<small>15.12</small></span></label><label><input type="radio" name="d" value="ג׳ 16.12"><span>ג׳<small>16.12</small></span></label><label><input type="radio" name="d" value="ד׳ 17.12"><span>ד׳<small>17.12</small></span></label><label><input type="radio" name="d" value="ה׳ 18.12"><span>ה׳<small>18.12</small></span></label></div>
+   <div class="chips" style="margin-top:10px" data-g="h"><label><input type="radio" name="h" value="10:00" checked><span>10:00</span></label><label><input type="radio" name="h" value="12:30"><span>12:30</span></label><label><input type="radio" name="h" value="15:00"><span>15:00</span></label><label><input type="radio" name="h" value="17:30"><span>17:30</span></label><label><input type="radio" name="h" value="19:00"><span>19:00</span></label></div></div>
+  <div class="step"><h4><b>3</b>הפרטים שלך</h4><div class="fl"><input required placeholder="שם מלא"><input required type="tel" placeholder="טלפון"></div></div>
+  <div class="sum"><span id="sum">טיפול פנים · א׳ 14.12 · 10:00</span><button class="bb" type="submit">אישור התור</button></div>
+ </form>
+</div></section>
+</main>
+<footer><div class="w">
+ <div class="logo"><b>נוגה</b><small>BEAUTY STUDIO</small></div>
+ <div class="cols"><div><b>כתובת</b>שדרות הפרחים 8, רעננה</div><div><b>שעות</b>א׳–ה׳ 9:00–20:00 · ו׳ 8:00–14:00</div><div><b>טלפון</b><span dir="ltr">09-000-0000</span></div></div>
+ <small>© סטודיו נוגה (עסק בדוי לדוגמה) · עיצוב ופיתוח <a href="https://hngproduction.com/#he">H&amp;G Productions</a></small>
+</div></footer>
+<script>
+(function(){var c=document.getElementById('cmp'),r=c.querySelector('input'),a=c.querySelector('.after'),bar=c.querySelector('.bar');
+function u(){var v=r.value;a.style.clipPath='inset(0 '+(100-v)+'% 0 0)';bar.style.left=v+'%';}r.addEventListener('input',u);u();
+var s=document.querySelectorAll('.sl'),d=document.querySelectorAll('.dots button'),i=0,tm;
+function go(n){s[i].classList.remove('on');d[i].classList.remove('on');i=n;s[i].classList.add('on');d[i].classList.add('on');}
+d.forEach(function(b,n){b.onclick=function(){go(n);clearInterval(tm);};});tm=setInterval(function(){go((i+1)%s.length)},5000);
+var f=document.querySelector('.bk form');f.addEventListener('change',function(){var g=function(n){return f.querySelector('input[name='+n+']:checked').value};document.getElementById('sum').textContent=g('t')+' · '+g('d')+' · '+g('h');});
+})();
+</script>
+<a class="hg-wa" href="https://wa.me/972526552657?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%A8%D7%90%D7%99%D7%AA%D7%99%20%D7%90%D7%AA%20%D7%94%D7%90%D7%AA%D7%A8%20%D7%9C%D7%93%D7%95%D7%92%D7%9E%D7%94%20%D7%A9%D7%9C%20%D7%A1%D7%98%D7%95%D7%93%D7%99%D7%95%20%D7%A0%D7%95%D7%92%D7%94%20%D7%91%D7%90%D7%AA%D7%A8%20H%26G%20Productions%20%D7%95%D7%90%D7%A0%D7%99%20%D7%A8%D7%95%D7%A6%D7%94%20%D7%90%D7%AA%D7%A8%20%D7%9B%D7%96%D7%94%20%D7%9C%D7%A2%D7%A1%D7%A7%20%D7%A9%D7%9C%D7%99" target="_blank" rel="noopener" aria-label="וואטסאפ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.3a9.7 9.7 0 0 0-8.4 14.6L2.3 21.7l4.9-1.3A9.7 9.7 0 1 0 12 2.3z" fill="#fff"/><path d="M8.6 7.2c.2-.4.4-.4.7-.4h.5c.2 0 .4 0 .6.5l.7 1.7c.1.2.1.4 0 .6l-.4.6c-.1.2-.2.3 0 .6.6 1 1.4 1.8 2.4 2.4.3.2.5.1.6 0l.6-.7c.2-.2.4-.2.6-.1l1.7.8c.2.1.4.2.4.4 0 .5-.1 1.2-.6 1.6-.5.4-1.2.7-2 .6-1.6-.3-3.4-1.3-4.7-2.7-1.2-1.3-2.1-2.9-2.2-4.2 0-.6.2-1.2.5-1.7z" fill="#25d366"/></svg></a>
+<div class="hg-toast" id="hgToast"></div>
+<script>
+document.documentElement.classList.add('js');
+(function(){
+var els=document.querySelectorAll('.rv');
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.remove('pre');io.unobserve(e.target);}});},{threshold:.1});
+els.forEach(function(el){if(el.getBoundingClientRect().top>innerHeight){el.classList.add('pre');io.observe(el);}});}
+var t=document.getElementById('hgToast'),tm;
+window.hgToast=function(){t.innerHTML='זהו אתר לדוגמה, לכן שום דבר לא נשלח. באתר האמיתי שלכם הפנייה תגיע ישר למייל ולוואטסאפ. <a href="https://hngproduction.com/#he">רוצים אתר כזה?</a>';t.classList.add('on');clearTimeout(tm);tm=setTimeout(function(){t.classList.remove('on')},6500);};
+document.querySelectorAll('form[data-demo]').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();hgToast();});});
+document.querySelectorAll('[data-menu]').forEach(function(b){b.addEventListener('click',function(){document.body.classList.toggle('menu-open');});});
+document.querySelectorAll('[data-close]').forEach(function(a){a.addEventListener('click',function(){document.body.classList.remove('menu-open');});});
+})();
+</script>
+</body></html>

@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>כהן-לוי · משרד עורכי דין · אתר לדוגמה</title>
+<meta name="description" content="אתר לדוגמה שנבנה על ידי H&amp;G Productions. העסק והפרטים בדויים.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@300;400;500;700;900&family=Assistant:wght@400;600;700&family=Heebo:wght@500;700&display=swap">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;overflow-x:clip}body{-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}svg{display:block}button{font:inherit;cursor:pointer}
+input,select,textarea{font:inherit}
+.hg-demo{background:#0b0f1f;color:#e8ecff;font:500 13.5px/1.4 'Heebo',system-ui,sans-serif;text-align:center;padding:8px 14px;position:relative;z-index:200}
+.hg-demo a{color:#5fd6ff;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.hg-wa{position:fixed;bottom:20px;left:20px;z-index:190;width:60px;height:60px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 12px 30px -8px rgba(0,0,0,.45);animation:hgp 2.6s infinite}
+.hg-wa svg{width:32px;height:32px}
+@keyframes hgp{0%{box-shadow:0 0 0 0 rgba(37,211,102,.55)}70%{box-shadow:0 0 0 18px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+.hg-toast{position:fixed;bottom:96px;left:50%;transform:translate(-50%,30px);opacity:0;pointer-events:none;z-index:210;background:#0b0f1f;color:#fff;font:500 15px/1.5 'Heebo',sans-serif;padding:14px 20px;border-radius:14px;max-width:min(92vw,460px);text-align:center;box-shadow:0 20px 50px -15px rgba(0,0,0,.5);transition:.35s}
+.hg-toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}.hg-toast a{color:#5fd6ff;font-weight:700}
+.rv{transition:opacity .8s ease,transform .8s ease}.js .rv.pre{opacity:0;transform:translateY(28px)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<style>
+:root{--navy:#0f1b2d;--navy2:#16253d;--gold:#c5a253;--gold2:#a8873d;--ivory:#f8f5ee;--paper:#fffdf8;--muted:#5d6678;--line:#e3dccb}
+body{background:var(--ivory);color:var(--navy);font:400 17.5px/1.75 'Assistant',sans-serif}
+.w{max-width:1180px;margin:auto;padding-inline:24px}
+.s{font-family:'Frank Ruhl Libre',serif}
+h1,h2,h3{font-family:'Frank Ruhl Libre',serif;font-weight:500;line-height:1.15}
+.cap{font-size:13px;letter-spacing:.28em;color:var(--gold2);font-weight:700}
+/* two-tier header */
+.top{border-bottom:1px solid var(--line);background:var(--paper)}
+.top .w{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:96px}
+.top .l{font-size:14px;color:var(--muted)}.top .r{text-align:left;font-size:14px}.top .r a{border:1px solid var(--navy);padding:9px 18px;font-weight:700;transition:.2s}.top .r a:hover{background:var(--navy);color:#fff}
+.mono{display:flex;flex-direction:column;align-items:center;gap:4px}
+.mono svg{width:52px;height:52px}
+.mono b{font-family:'Frank Ruhl Libre';font-weight:700;font-size:22px;letter-spacing:.12em;line-height:1}.mono small{font-size:11px;letter-spacing:.4em;color:var(--muted)}
+.nv{background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50}
+.nv .w{display:flex;justify-content:center;gap:44px;height:56px;align-items:center;font-weight:600;font-size:15.5px}
+.nv a{position:relative;padding:6px 0;color:var(--muted)}.nv a:hover{color:var(--navy)}
+.nv a::after{content:"";position:absolute;bottom:0;left:50%;right:50%;height:2px;background:var(--gold);transition:.3s}.nv a:hover::after{left:0;right:0}
+.burger{display:none}
+.mob{display:none}
+/* hero */
+.hero{background:var(--navy);color:var(--ivory);text-align:center;padding:110px 0 0;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,#c5a25322,transparent 60%)}
+.hero .w{position:relative}
+.rule{display:flex;align-items:center;gap:18px;justify-content:center;color:var(--gold)}.rule::before,.rule::after{content:"";width:60px;height:1px;background:var(--gold)}
+.hero h1{font-size:clamp(46px,7vw,96px);font-weight:300;margin-top:26px;letter-spacing:-.01em}
+.hero h1 em{font-style:normal;color:var(--gold);font-weight:500}
+.hero p{max-width:640px;margin:26px auto 0;opacity:.78;font-size:19px}
+.hero .bs{display:flex;justify-content:center;gap:16px;margin-top:40px;flex-wrap:wrap}
+.b1{background:var(--gold);color:var(--navy);padding:17px 36px;font-weight:700;border:1px solid var(--gold);transition:.25s}.b1:hover{background:transparent;color:var(--gold)}
+.b2{border:1px solid #f8f5ee55;padding:17px 36px;font-weight:700}.b2:hover{border-color:var(--gold);color:var(--gold)}
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);margin-top:90px;border-top:1px solid #ffffff1f}
+.pillars div{padding:40px 30px;text-align:right}.pillars div+div{border-right:1px solid #ffffff1f}
+.pillars b{font-family:'Frank Ruhl Libre';font-size:54px;font-weight:300;color:var(--gold);display:block;line-height:1;direction:ltr;text-align:right}
+.pillars span{opacity:.75}
+/* practice list */
+.pa{padding:120px 0}
+.pa .hdr{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:end;margin-bottom:60px}
+.pa h2{font-size:clamp(40px,5vw,64px)}.pa .hdr p{color:var(--muted)}
+.pl details{border-top:1px solid var(--line)}.pl details:last-child{border-bottom:1px solid var(--line)}
+.pl summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:90px 1fr auto;align-items:center;gap:20px;padding:30px 0;transition:.3s}
+.pl summary::-webkit-details-marker{display:none}
+.pl summary .n{font-family:'Frank Ruhl Libre';font-size:22px;color:var(--gold2)}
+.pl summary h3{font-size:clamp(26px,3vw,38px);font-weight:400;transition:.3s}
+.pl summary i{width:50px;height:50px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:22px;color:var(--gold2);transition:.3s}
+.pl summary:hover h3{color:var(--gold2);padding-right:10px}
+.pl details[open] summary i{transform:rotate(45deg);background:var(--navy);color:var(--gold);border-color:var(--navy)}
+.pl .bd{display:grid;grid-template-columns:90px 1fr 1fr;gap:20px;padding:0 0 34px}
+.pl .bd p{grid-column:2;color:var(--muted)}.pl .bd ul{list-style:none;display:grid;gap:6px}.pl .bd li::before{content:"— ";color:var(--gold)}
+/* firm */
+.firm{background:var(--paper);padding:120px 0;border-block:1px solid var(--line)}
+.firm .w{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.firm blockquote{font-family:'Frank Ruhl Libre';font-size:clamp(30px,3.3vw,44px);font-weight:300;line-height:1.35;position:relative;padding-top:40px}
+.firm blockquote::before{content:"”";position:absolute;top:-40px;right:-10px;font-size:160px;color:var(--gold);opacity:.35;line-height:1}
+.firm blockquote cite{display:block;font-style:normal;font-family:'Assistant';font-size:15px;color:var(--muted);margin-top:20px;font-weight:600}
+.firm p{color:var(--muted);margin-top:14px}
+.vals{margin-top:30px;display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line)}
+.vals div{background:var(--paper);padding:22px}.vals b{font-family:'Frank Ruhl Libre';font-size:21px;font-weight:500;display:block}.vals span{font-size:15px;color:var(--muted)}
+/* partners */
+.pt{padding:120px 0}
+.pt h2{text-align:center;font-size:clamp(40px,5vw,60px);margin-top:14px}.pt .cap{display:block;text-align:center}
+.pg{display:grid;grid-template-columns:repeat(3,1fr);gap:34px;margin-top:60px}
+.pp .fr{aspect-ratio:3/3.7;background:var(--navy);position:relative;overflow:hidden;outline:1px solid var(--gold);outline-offset:-14px}
+.pp .fr svg{width:100%;height:100%}
+.pp h3{font-size:26px;margin-top:22px}.pp .rl{color:var(--gold2);font-weight:700;font-size:14.5px}.pp p{color:var(--muted);font-size:15.5px;margin-top:8px}
+/* insights */
+.ins{background:var(--navy);color:var(--ivory);padding:120px 0}
+.ins .hdr{display:flex;justify-content:space-between;align-items:end;margin-bottom:50px;gap:20px;flex-wrap:wrap}
+.ins h2{font-size:clamp(40px,5vw,60px)}.ins .hdr a{color:var(--gold);border-bottom:1px solid var(--gold);font-weight:700}
+.ig{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:30px}
+.art{border-top:2px solid var(--gold);padding-top:24px;transition:.3s}.art:hover{transform:translateY(-4px)}
+.art .m{display:flex;gap:14px;font-size:13.5px;opacity:.65}.art .m span:first-child{color:var(--gold);opacity:1;font-weight:700}
+.art h3{font-size:26px;margin-top:12px;font-weight:400;line-height:1.3}.art:first-child h3{font-size:34px}.art p{opacity:.7;margin-top:12px;font-size:16px}
+.art .more{display:inline-block;margin-top:16px;color:var(--gold);font-weight:700;font-size:15px}
+/* consult */
+.cs{padding:120px 0}
+.cs .w{display:grid;grid-template-columns:.9fr 1.1fr;gap:80px}
+.cs h2{font-size:clamp(40px,5vw,60px);margin-top:14px}.cs p{color:var(--muted);margin-top:14px}
+.cs .det{margin-top:36px;display:grid;gap:22px}.cs .det div{display:grid;grid-template-columns:120px 1fr;border-bottom:1px solid var(--line);padding-bottom:14px}.cs .det b{font-size:14px;letter-spacing:.15em;color:var(--gold2)}
+.cs form{background:var(--paper);border:1px solid var(--line);padding:44px;display:grid;gap:22px}
+.cs form h3{font-size:28px}
+.fl{display:grid;gap:6px}.fl label{font-size:14px;font-weight:700;color:var(--muted)}
+.fl input,.fl select,.fl textarea{border:0;border-bottom:1px solid #c9c0aa;background:transparent;padding:10px 2px;font-size:17px;color:var(--navy);outline:none}.fl textarea{min-height:90px;resize:vertical}
+.fl input:focus,.fl select:focus,.fl textarea:focus{border-color:var(--gold)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.mt{display:flex;gap:10px}.mt label{flex:1;cursor:pointer}.mt input{position:absolute;opacity:0}
+.mt span{display:block;text-align:center;border:1px solid var(--line);padding:12px;font-weight:700;transition:.2s}.mt input:checked+span{background:var(--navy);color:var(--gold);border-color:var(--navy)}
+.cs .b1{justify-self:start;border:0;font-size:16px}
+footer{background:#0a1322;color:#a3acbd;padding:60px 0 30px;font-size:15px}
+footer .g{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;padding-bottom:40px;border-bottom:1px solid #ffffff15}
+footer .mono{align-items:flex-start}footer .mono b{color:#fff}footer h4{color:var(--gold);font-weight:700;font-size:13px;letter-spacing:.25em;margin-bottom:10px}
+footer .bt{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-top:24px;font-size:13.5px}footer a{color:var(--gold)}
+@media (max-width:960px){
+.top .l,.top .r{display:none}.top .w{grid-template-columns:1fr auto 1fr}.burger{display:block;grid-column:3;justify-self:end;background:none;border:1px solid var(--navy);width:46px;height:46px}
+.nv{display:none}body.menu-open .mob{display:flex}.mob{position:fixed;inset:0;z-index:120;background:var(--navy);flex-direction:column;align-items:center;justify-content:center;gap:24px;font-family:'Frank Ruhl Libre';font-size:34px;color:var(--ivory)}.mob button{position:absolute;top:24px;left:24px;background:none;border:1px solid var(--gold);color:var(--gold);width:48px;height:48px;font-size:24px}
+.pillars{grid-template-columns:1fr}.pillars div+div{border-right:0;border-top:1px solid #ffffff1f}
+.pa .hdr,.firm .w,.cs .w{grid-template-columns:1fr;gap:40px}.pg,.ig{grid-template-columns:1fr}.pg{max-width:440px;margin-inline:auto}
+.pl summary{grid-template-columns:50px 1fr auto}.pl .bd{grid-template-columns:1fr}.pl .bd p{grid-column:auto}footer .g{grid-template-columns:1fr}}
+@media (max-width:560px){.two{grid-template-columns:1fr}.cs form{padding:28px}.vals{grid-template-columns:1fr}.pl summary i{width:40px;height:40px}}
+</style>
+</head>
+<body>
+<div class="hg-demo">אתר לדוגמה שנבנה על ידי <b>H&amp;G Productions</b> · העסק והפרטים בדויים · <a href="https://hngproduction.com/#he">רוצים אתר כזה לעסק שלכם?</a></div>
+<div class="top"><div class="w">
+ <span class="l">מגדל העיר, קומה 12, רמת גן · <span dir="ltr">03-000-0000</span></span>
+ <a class="mono" href="#top"><svg viewBox="0 0 52 52"><rect x="1" y="1" width="50" height="50" fill="none" stroke="#c5a253"/><rect x="5" y="5" width="42" height="42" fill="#0f1b2d"/><text x="26" y="34" text-anchor="middle" font-family="Frank Ruhl Libre" font-size="22" font-weight="700" fill="#c5a253">כ|ל</text></svg><b>כהן-לוי</b><small>משרד עורכי דין</small></a>
+ <div class="r"><a href="#consult">פגישת ייעוץ</a></div>
+ <button class="burger" data-menu aria-label="תפריט">☰</button>
+</div></div>
+<nav class="nv"><div class="w"><a href="#practice">תחומי עיסוק</a><a href="#firm">המשרד</a><a href="#partners">השותפים</a><a href="#insights">מאמרים</a><a href="#consult">יצירת קשר</a></div></nav>
+<div class="mob"><button data-close>×</button><a data-close href="#practice">תחומי עיסוק</a><a data-close href="#firm">המשרד</a><a data-close href="#partners">השותפים</a><a data-close href="#insights">מאמרים</a><a data-close href="#consult">פגישת ייעוץ</a></div>
+
+<main id="top">
+<section class="hero"><div class="w">
+ <div class="rule cap">מאז 2001</div>
+ <h1>ייעוץ משפטי<br>שאפשר <em>לסמוך</em> עליו.</h1>
+ <p>משרד בוטיק המתמחה בנדל״ן, חוזים, דיני עבודה וליטיגציה אזרחית. כל תיק מטופל אישית על ידי השותפים, בשקיפות מלאה ובשפה ברורה.</p>
+ <div class="bs"><a class="b1" href="#consult">לתיאום פגישת ייעוץ</a><a class="b2" href="#practice">תחומי העיסוק</a></div>
+ <div class="pillars">
+  <div><b>25</b><span>שנות ניסיון משותף של השותפים</span></div>
+  <div><b>1,200+</b><span>לקוחות פרטיים ועסקיים שליווינו</span></div>
+  <div><b>24h</b><span>מענה ראשוני לכל פנייה חדשה</span></div>
+ </div>
+</div></section>
+
+<section class="pa" id="practice"><div class="w">
+ <div class="hdr rv"><div><span class="cap">תחומי עיסוק</span><h2>במה אנחנו<br>יכולים לעזור</h2></div><p>לחצו על תחום כדי לראות מה כולל הליווי. לא בטוחים איפה הבעיה שלכם נופלת? פגישת ההיכרות הראשונה היא בדיוק בשביל זה.</p></div>
+ <div class="pl">
+  <details class="rv" open><summary><span class="n">01</span><h3>נדל״ן ומקרקעין</h3><i>+</i></summary><div class="bd"><span></span><p>ליווי עסקאות מכר ורכישה, הסכמי שכירות, פרויקטים של תמ״א 38 ופינוי בינוי, ורישום זכויות בטאבו.</p><ul><li>בדיקות נאותות לפני רכישה</li><li>ייצוג בעלי דירות מול יזמים</li><li>הסכמי שכירות מסחריים</li></ul></div></details>
+  <details class="rv"><summary><span class="n">02</span><h3>חוזים והסכמים מסחריים</h3><i>+</i></summary><div class="bd"><span></span><p>ניסוח ובדיקה של חוזים, ניהול משא ומתן ושמירה על האינטרסים שלכם לפני שחותמים.</p><ul><li>הסכמי ספקים ולקוחות</li><li>הסכמי סודיות</li><li>תנאי שימוש למסחר מקוון</li></ul></div></details>
+  <details class="rv"><summary><span class="n">03</span><h3>דיני עבודה</h3><i>+</i></summary><div class="bd"><span></span><p>ייצוג עובדים ומעסיקים, הכנת חוזי העסקה, ליווי שימועים ותביעות בבית הדין לעבודה.</p><ul><li>חוזי העסקה ונהלים</li><li>שימוע ופיטורים</li><li>תביעות זכויות סוציאליות</li></ul></div></details>
+  <details class="rv"><summary><span class="n">04</span><h3>ליטיגציה אזרחית</h3><i>+</i></summary><div class="bd"><span></span><p>ייצוג בבתי משפט ובבוררויות, מכתבי דרישה וגבייה, ובניית אסטרטגיה מהיום הראשון.</p><ul><li>תביעות כספיות</li><li>סכסוכים מסחריים</li><li>גישור ובוררות</li></ul></div></details>
+  <details class="rv"><summary><span class="n">05</span><h3>צוואות, ירושות ועיזבונות</h3><i>+</i></summary><div class="bd"><span></span><p>עריכת צוואות והסכמי ממון, צווי ירושה וקיום צוואה, וניהול עיזבונות ברגישות.</p><ul><li>צוואה הדדית</li><li>ייפוי כוח מתמשך</li><li>התנגדות לצוואה</li></ul></div></details>
+ </div>
+</div></section>
+
+<section class="firm" id="firm"><div class="w">
+ <blockquote class="rv">לקוח צריך להבין בדיוק איפה הוא עומד, מה האפשרויות שלו וכמה זה יעלה לו. כבר בפגישה הראשונה.<cite>עו״ד דנה כהן, שותפה מייסדת</cite></blockquote>
+ <div class="rv"><span class="cap">המשרד</span><h2 style="font-size:clamp(34px,4vw,50px);margin-top:12px">משרד קטן. יחס גדול.</h2>
+  <p>כהן-לוי נוסד מתוך אמונה שעורך דין צריך להיות זמין, ישיר ושקוף. אנחנו לא מעבירים תיקים למתמחים, ולא שולחים חשבונות מפתיעים.</p>
+  <div class="vals"><div><b>טיפול אישי</b><span>השותפים מטפלים בכל תיק</span></div><div><b>שכר טרחה מראש</b><span>מוסכם בכתב, בלי הפתעות</span></div><div><b>זמינות</b><span>מענה תוך יום עסקים</span></div><div><b>דיסקרטיות</b><span>סודיות מלאה</span></div></div></div>
+</div></section>
+
+<section class="pt" id="partners"><div class="w">
+ <span class="cap">השותפים</span><h2>האנשים שמאחורי התיקים</h2>
+ <div class="pg">
+  <div class="pp rv"><div class="fr"><svg viewBox="0 0 300 370" preserveAspectRatio="xMidYMid slice"><rect width="300" height="370" fill="#16253d"/><path d="M40 370c0-80 50-120 110-120s110 40 110 120z" fill="#0b1422"/><path d="M120 252l30 70 30-70" fill="#f8f5ee"/><path d="M140 262l10 50 10-50" fill="#c5a253"/><circle cx="150" cy="170" r="56" fill="#e7c2a2"/><path d="M90 180c-10-80 40-100 72-96 36 4 56 34 50 82-6-26-30-44-60-44-28 0-46 24-50 58 0 20 4 50-6 70-14-20-12-50-6-70z" fill="#3a2a22"/><path d="M134 192c10 6 22 6 32 0" stroke="#0f1b2d" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M130 170h12M158 170h12" stroke="#0f1b2d" stroke-width="3" stroke-linecap="round"/></svg></div><h3>עו״ד דנה כהן</h3><span class="rl">שותפה מייסדת · נדל״ן וחוזים</span><p>בוגרת האוניברסיטה העברית, חברת לשכת עורכי הדין מאז 1999.</p></div>
+  <div class="pp rv"><div class="fr"><svg viewBox="0 0 300 370" preserveAspectRatio="xMidYMid slice"><rect width="300" height="370" fill="#16253d"/><path d="M40 370c0-80 50-120 110-120s110 40 110 120z" fill="#22324d"/><path d="M122 252l28 60 28-60" fill="#f8f5ee"/><path d="M144 262h12l4 60-10 14-10-14z" fill="#7a1f2b"/><circle cx="150" cy="168" r="54" fill="#d6a987"/><path d="M98 156c0-40 26-60 54-60s52 18 50 56c-8-18-28-28-52-28-22 0-42 12-52 32z" fill="#5b5b5b"/><path d="M118 196c12 26 52 26 64 0" fill="#6e6e6e" opacity=".7"/><path d="M130 168h12M158 168h12" stroke="#0f1b2d" stroke-width="3" stroke-linecap="round"/><rect x="124" y="160" width="22" height="16" rx="4" fill="none" stroke="#0f1b2d" stroke-width="2.5"/><rect x="154" y="160" width="22" height="16" rx="4" fill="none" stroke="#0f1b2d" stroke-width="2.5"/></svg></div><h3>עו״ד יואב לוי</h3><span class="rl">שותף מייסד · ליטיגציה ודיני עבודה</span><p>מייצג בבתי המשפט מעל 20 שנה, בורר מוסמך.</p></div>
+  <div class="pp rv"><div class="fr"><svg viewBox="0 0 300 370" preserveAspectRatio="xMidYMid slice"><rect width="300" height="370" fill="#16253d"/><path d="M40 370c0-80 50-120 110-120s110 40 110 120z" fill="#c5a253"/><path d="M118 252c10 30 54 30 64 0" fill="#f8f5ee"/><circle cx="150" cy="168" r="54" fill="#f0cdb0"/><path d="M92 176c-8-70 34-92 64-88 34 4 54 30 52 80-12-30-40-44-70-36-20 6-36 22-46 44z" fill="#1d1d1d"/><circle cx="196" cy="112" r="22" fill="#1d1d1d"/><path d="M134 194c10 6 22 6 32 0" stroke="#0f1b2d" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M130 170h12M158 170h12" stroke="#0f1b2d" stroke-width="3" stroke-linecap="round"/><circle cx="102" cy="190" r="5" fill="#c5a253"/></svg></div><h3>עו״ד מאיה שגיא</h3><span class="rl">צוואות, ירושות ודיני משפחה</span><p>מגשרת מוסמכת, מלווה משפחות ברגישות ובסבלנות.</p></div>
+ </div>
+</div></section>
+
+<section class="ins" id="insights"><div class="w">
+ <div class="hdr rv"><div><span class="cap">מאמרים ועדכונים</span><h2>ידע שכדאי שיהיה לכם</h2></div><a href="#insights">לכל המאמרים ←</a></div>
+ <div class="ig">
+  <a class="art rv" href="#insights"><div class="m"><span>נדל״ן</span><span>12 בנובמבר</span><span>6 דק׳ קריאה</span></div><h3>חמישה דברים שחייבים לבדוק לפני שחותמים על חוזה לדירה מקבלן</h3><p>מה באמת כתוב בנספח הטכני, ואיך מוודאים שהבטוחה שלכם אמיתית.</p><span class="more">לקריאה ←</span></a>
+  <a class="art rv" href="#insights"><div class="m"><span>דיני עבודה</span><span>28 באוקטובר</span></div><h3>שימוע לפני פיטורים: מה המעסיק חייב לעשות?</h3><span class="more">לקריאה ←</span></a>
+  <a class="art rv" href="#insights"><div class="m"><span>ירושות</span><span>3 באוקטובר</span></div><h3>צוואה הדדית לבני זוג: מתי היא מתאימה?</h3><span class="more">לקריאה ←</span></a>
+ </div>
+</div></section>
+
+<section class="cs" id="consult"><div class="w">
+ <div class="rv"><span class="cap">פגישת ייעוץ</span><h2>בואו נדבר על<br>המקרה שלכם</h2><p>פגישת היכרות של 20 דקות ללא עלות. אחריה תקבלו הצעת שכר טרחה מסודרת, בכתב.</p>
+  <div class="det"><div><b>כתובת</b><span>מגדל העיר, קומה 12, רמת גן</span></div><div><b>טלפון</b><span dir="ltr" style="text-align:right">03-000-0000</span></div><div><b>שעות</b><span>א׳–ה׳ 8:30–18:00</span></div></div></div>
+ <form class="rv" data-demo>
+  <h3>תיאום פגישה</h3>
+  <div class="two"><div class="fl"><label>שם מלא</label><input required></div><div class="fl"><label>טלפון</label><input type="tel" required></div></div>
+  <div class="fl"><label>תחום הפנייה</label><select><option>נדל״ן</option><option>חוזים</option><option>דיני עבודה</option><option>ליטיגציה</option><option>צוואות וירושות</option><option>לא בטוח/ה</option></select></div>
+  <div class="fl"><label>איך נוח לכם להיפגש?</label><div class="mt"><label><input type="radio" name="m" checked><span>במשרד</span></label><label><input type="radio" name="m"><span>בזום</span></label><label><input type="radio" name="m"><span>בטלפון</span></label></div></div>
+  <div class="fl"><label>בקצרה, במה מדובר?</label><textarea></textarea></div>
+  <button class="b1" type="submit">שליחת בקשה</button>
+ </form>
+</div></section>
+</main>
+<footer><div class="w">
+ <div class="g"><div><div class="mono"><b>כהן-לוי</b><small>משרד עורכי דין</small></div><p style="margin-top:14px;max-width:340px">משרד בוטיק לנדל״ן, חוזים, דיני עבודה וליטיגציה אזרחית.</p></div>
+ <div><h4>המשרד</h4>מגדל העיר, קומה 12<br>רמת גן</div><div><h4>קשר</h4><span dir="ltr">03-000-0000</span><br>office@example.co.il</div></div>
+ <div class="bt"><span>© כהן-לוי (משרד בדוי לדוגמה). המידע באתר אינו מהווה ייעוץ משפטי.</span><span>עיצוב ופיתוח: <a href="https://hngproduction.com/#he">H&amp;G Productions</a></span></div>
+</div></footer>
+<a class="hg-wa" href="https://wa.me/972526552657?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%A8%D7%90%D7%99%D7%AA%D7%99%20%D7%90%D7%AA%20%D7%94%D7%90%D7%AA%D7%A8%20%D7%9C%D7%93%D7%95%D7%92%D7%9E%D7%94%20%D7%A9%D7%9C%20%D7%9B%D7%94%D7%9F-%D7%9C%D7%95%D7%99%20%D7%A2%D7%95%D7%A8%D7%9B%D7%99%20%D7%93%D7%99%D7%9F%20%D7%91%D7%90%D7%AA%D7%A8%20H%26G%20Productions%20%D7%95%D7%90%D7%A0%D7%99%20%D7%A8%D7%95%D7%A6%D7%94%20%D7%90%D7%AA%D7%A8%20%D7%9B%D7%96%D7%94%20%D7%9C%D7%A2%D7%A1%D7%A7%20%D7%A9%D7%9C%D7%99" target="_blank" rel="noopener" aria-label="וואטסאפ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.3a9.7 9.7 0 0 0-8.4 14.6L2.3 21.7l4.9-1.3A9.7 9.7 0 1 0 12 2.3z" fill="#fff"/><path d="M8.6 7.2c.2-.4.4-.4.7-.4h.5c.2 0 .4 0 .6.5l.7 1.7c.1.2.1.4 0 .6l-.4.6c-.1.2-.2.3 0 .6.6 1 1.4 1.8 2.4 2.4.3.2.5.1.6 0l.6-.7c.2-.2.4-.2.6-.1l1.7.8c.2.1.4.2.4.4 0 .5-.1 1.2-.6 1.6-.5.4-1.2.7-2 .6-1.6-.3-3.4-1.3-4.7-2.7-1.2-1.3-2.1-2.9-2.2-4.2 0-.6.2-1.2.5-1.7z" fill="#25d366"/></svg></a>
+<div class="hg-toast" id="hgToast"></div>
+<script>
+document.documentElement.classList.add('js');
+(function(){
+var els=document.querySelectorAll('.rv');
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.remove('pre');io.unobserve(e.target);}});},{threshold:.1});
+els.forEach(function(el){if(el.getBoundingClientRect().top>innerHeight){el.classList.add('pre');io.observe(el);}});}
+var t=document.getElementById('hgToast'),tm;
+window.hgToast=function(){t.innerHTML='זהו אתר לדוגמה, לכן שום דבר לא נשלח. באתר האמיתי שלכם הפנייה תגיע ישר למייל ולוואטסאפ. <a href="https://hngproduction.com/#he">רוצים אתר כזה?</a>';t.classList.add('on');clearTimeout(tm);tm=setTimeout(function(){t.classList.remove('on')},6500);};
+document.querySelectorAll('form[data-demo]').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();hgToast();});});
+document.querySelectorAll('[data-menu]').forEach(function(b){b.addEventListener('click',function(){document.body.classList.toggle('menu-open');});});
+document.querySelectorAll('[data-close]').forEach(function(a){a.addEventListener('click',function(){document.body.classList.remove('menu-open');});});
+})();
+</script>
+</body></html>
