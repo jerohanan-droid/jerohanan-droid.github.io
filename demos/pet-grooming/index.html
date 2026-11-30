@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>פרווה ושות׳ | פט שופ ומספרה לכלבים וחתולים · אתר לדוגמה</title>
+<meta name="description" content="פרווה ושות׳ — חנות חיות ומספרה לכלבים וחתולים. תספורות, רחצה, מזון פרימיום, צעצועים ומשלוח עד הבית.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FFF7EC;
+    --tang:#FF8A3D;
+    --tang-d:#E0661A;
+    --pink:#FF7EB6;
+    --pink-d:#E0558F;
+    --sky:#6EC6FF;
+    --sky-d:#3A9DE0;
+    --lime:#B5E36A;
+    --lime-d:#86B83A;
+    --sun:#FFD84D;
+    --ink:#2B2340;
+    --ink-s:#6C6584;
+    --f:'Fredoka',sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;overflow-x:clip}
+  body{font-family:var(--f);background:var(--cream);color:var(--ink);font-size:18px;line-height:1.6;overflow-x:clip}
+  a{color:inherit;text-decoration:none}
+  .wrap{width:min(1220px,92vw);margin-inline:auto}
+  h1,h2,h3{font-weight:700;line-height:1.05}
+  h2{font-size:clamp(40px,5.4vw,72px)}
+  .sticker{display:inline-flex;align-items:center;gap:8px;background:#fff;border-radius:999px;padding:6px 16px;font-weight:600;font-size:15px;box-shadow:0 4px 0 rgba(43,35,64,.12);transform:rotate(-2deg)}
+  .hl{position:relative;white-space:nowrap}
+  .hl::after{content:"";position:absolute;inset:auto -4px .05em;height:.32em;background:var(--sun);border-radius:12px;z-index:-1;transform:rotate(-1.5deg)}
+
+  /* bouncy game buttons */
+  .btn{--b:var(--tang);--d:var(--tang-d);display:inline-flex;align-items:center;gap:10px;padding:16px 30px;border-radius:999px;border:0;background:var(--b);color:#fff;font-family:var(--f);font-weight:700;font-size:18px;cursor:pointer;box-shadow:0 7px 0 var(--d);transform:translateY(0);transition:transform .12s,box-shadow .12s}
+  .btn:hover{transform:translateY(-3px) rotate(-1deg);box-shadow:0 10px 0 var(--d)}
+  .btn:active{transform:translateY(6px);box-shadow:0 1px 0 var(--d)}
+  .btn.pink{--b:var(--pink);--d:var(--pink-d)}
+  .btn.sky{--b:var(--sky);--d:var(--sky-d)}
+  .btn.lime{--b:var(--lime);--d:var(--lime-d);color:var(--ink)}
+  .btn.white{--b:#fff;--d:#E9DFD2;color:var(--ink)}
+
+  /* paw trail */
+  .paw{position:fixed;width:22px;height:22px;pointer-events:none;z-index:999;opacity:.55;animation:pawfade 1.4s forwards}
+  @keyframes pawfade{to{opacity:0;transform:scale(.6)}}
+
+  /* nav */
+  header{position:sticky;top:0;z-index:50;background:rgba(255,247,236,.9);backdrop-filter:blur(10px)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:86px;gap:16px}
+  .logo{display:flex;align-items:center;gap:10px}
+  .logo svg{transition:transform .5s cubic-bezier(.5,1.8,.5,1)}
+  .logo:hover svg{transform:rotate(-14deg) scale(1.1)}
+  .logo b{font-size:30px;font-weight:700;line-height:1;white-space:nowrap}
+  .logo small{display:block;font-size:13px;color:var(--ink-s);font-weight:500}
+  .menu{display:flex;gap:6px}
+  .menu a{padding:8px 16px;border-radius:999px;font-weight:600;font-size:17px;transition:.2s}
+  .menu a:nth-child(1):hover{background:#FFE1CC}
+  .menu a:nth-child(2):hover{background:#FFE0EE}
+  .menu a:nth-child(3):hover{background:#DDF1FF}
+  .menu a:nth-child(4):hover{background:#EAF7D6}
+  .menu a:nth-child(5):hover{background:#FFF2BF}
+  .cart{position:relative;width:54px;height:54px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 5px 0 #E9DFD2;font-size:24px}
+  .cart i{position:absolute;top:-4px;left:-4px;min-width:24px;height:24px;border-radius:12px;background:var(--pink);color:#fff;font-style:normal;font-size:14px;font-weight:700;display:grid;place-items:center;padding:0 6px}
+  .cart.bump{animation:bump .5s}
+  @keyframes bump{30%{transform:scale(1.25) rotate(-10deg)}60%{transform:scale(.95) rotate(6deg)}}
+  .burger{display:none;width:54px;height:54px;border-radius:50%;border:0;background:var(--ink);color:#fff;font-size:22px;cursor:pointer}
+
+  /* hero */
+  .hero{padding:40px 0 0;position:relative;overflow:hidden}
+  .hero-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:30px;align-items:center}
+  .hero h1{font-size:clamp(52px,7.4vw,108px);margin:20px 0 22px;letter-spacing:-.01em}
+  .hero h1 .c1{color:var(--tang)}
+  .hero h1 .c2{color:var(--pink)}
+  .hero p{font-size:21px;color:var(--ink-s);max-width:500px;margin-bottom:34px}
+  .hero .acts{display:flex;gap:16px;flex-wrap:wrap}
+  .pets{position:relative;aspect-ratio:1.05}
+  .blob1{position:absolute;inset:4% 2% 0 6%;background:var(--sun);border-radius:52% 48% 46% 54% / 56% 50% 50% 44%;animation:wob 10s ease-in-out infinite}
+  .blob2{position:absolute;width:30%;aspect-ratio:1;top:0;left:4%;background:var(--sky);border-radius:50%;opacity:.9;animation:wob 7s ease-in-out infinite reverse}
+  @keyframes wob{50%{border-radius:44% 56% 54% 46% / 48% 56% 44% 52%;transform:rotate(4deg)}}
+  .pets svg.scene{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+  #dog{cursor:pointer}
+  .tail{transform-origin:330px 395px;animation:wag .6s ease-in-out infinite alternate}
+  .tail.fast{animation-duration:.12s}
+  @keyframes wag{from{transform:rotate(-14deg)}to{transform:rotate(16deg)}}
+  .ctail{transform-origin:118px 420px;animation:ctail 2.6s ease-in-out infinite alternate}
+  @keyframes ctail{to{transform:rotate(14deg)}}
+  .bark{position:absolute;top:6%;right:8%;background:#fff;border-radius:30px 30px 6px 30px;padding:10px 22px;font-weight:700;font-size:34px;box-shadow:0 6px 0 rgba(43,35,64,.12);transform:scale(0) rotate(-10deg);transform-origin:bottom right;transition:transform .35s cubic-bezier(.5,1.9,.5,1)}
+  .bark.on{transform:scale(1) rotate(-6deg)}
+  .hero-badges{position:absolute;inset:0;pointer-events:none}
+  .hb{position:absolute;background:#fff;border-radius:22px;padding:10px 16px;font-weight:600;font-size:15px;box-shadow:0 6px 0 rgba(43,35,64,.1);display:flex;align-items:center;gap:8px;animation:float 4s ease-in-out infinite}
+  .hb.b1{bottom:16%;right:-2%;transform:rotate(4deg)}
+  .hb.b2{top:30%;left:-4%;animation-delay:-2s;transform:rotate(-5deg)}
+  @keyframes float{50%{translate:0 -10px}}
+
+  /* scallop divider */
+  .scallop{height:40px;background:radial-gradient(circle at 20px 0,var(--cream) 20px,var(--c,#2B2340) 21px) repeat-x;background-size:40px 40px}
+  .scallop.up{background:radial-gradient(circle at 20px 40px,var(--cream) 20px,var(--c,#2B2340) 21px) repeat-x;background-size:40px 40px}
+
+  /* marquee */
+  .ticker{background:var(--ink);color:#fff;overflow:hidden}
+  .ticker .in{display:flex;gap:40px;width:max-content;padding:20px 0;animation:mq 26s linear infinite;font-weight:700;font-size:26px;white-space:nowrap}
+  .ticker span{display:flex;align-items:center;gap:40px}
+  .ticker span::after{content:"🐾";font-size:22px}
+  @keyframes mq{to{transform:translateX(50%)}}
+
+  section{padding:120px 0}
+
+  /* services */
+  .sv-head{text-align:center;max-width:640px;margin:0 auto 64px}
+  .sv-head h2{margin:16px 0 12px}
+  .sv-head p{color:var(--ink-s)}
+  .sv-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+  .sv{border-radius:34px;padding:30px 26px;position:relative;transition:rotate .35s,scale .35s cubic-bezier(.5,1.8,.5,1)}
+  .sv:nth-child(1){background:#FFE1CC;rotate:-1.5deg}
+  .sv:nth-child(2){background:#FFE0EE;rotate:1deg}
+  .sv:nth-child(3){background:#DDF1FF;rotate:-1deg}
+  .sv:nth-child(4){background:#EAF7D6;rotate:1.5deg}
+  .sv:hover{rotate:0deg;scale:1.05}
+  .sv .ic{width:76px;height:76px;border-radius:24px;background:#fff;display:grid;place-items:center;font-size:40px;margin-bottom:18px;box-shadow:0 5px 0 rgba(43,35,64,.08)}
+  .sv h3{font-size:28px;margin-bottom:6px}
+  .sv p{color:var(--ink-s);font-size:16px}
+  .sv .pr{display:inline-block;margin-top:16px;background:#fff;border-radius:999px;padding:4px 14px;font-weight:700}
+
+  /* before after */
+  .ba{background:var(--ink);color:#fff;--c:var(--ink)}
+  .ba-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:center}
+  .ba .sticker{color:var(--ink)}
+  .ba p{color:#C9C3DD;margin:18px 0 30px}
+  .ba-box{position:relative;aspect-ratio:1.15;border-radius:40px;overflow:hidden;background:#FFE1CC;user-select:none;touch-action:none;box-shadow:0 0 0 8px #fff}
+  .ba-box svg{position:absolute;inset:0;width:100%;height:100%}
+  .after{clip-path:inset(0 0 0 var(--cut,50%))}
+  .handle{position:absolute;top:0;bottom:0;left:var(--cut,50%);width:6px;margin-left:-3px;background:#fff;cursor:ew-resize}
+  .handle::after{content:"⇆";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;background:var(--tang);color:#fff;display:grid;place-items:center;font-size:26px;font-weight:700;box-shadow:0 5px 0 var(--tang-d)}
+  .tagl{position:absolute;top:20px;padding:6px 16px;border-radius:999px;font-weight:700;font-size:15px;background:#fff;color:var(--ink)}
+  .tagl.l{left:20px}.tagl.r{right:20px;background:var(--lime)}
+  .ba-stats{display:flex;gap:16px;flex-wrap:wrap}
+  .ba-stats div{background:rgba(255,255,255,.08);border-radius:22px;padding:14px 20px}
+  .ba-stats b{display:block;font-size:34px;color:var(--sun);line-height:1.1}
+  .ba-stats span{font-size:14px;color:#C9C3DD}
+
+  /* builder */
+  .bd-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:34px;margin-top:10px}
+  .bd{background:#fff;border-radius:40px;padding:40px;box-shadow:0 8px 0 rgba(43,35,64,.06)}
+  .q{margin-bottom:30px}
+  .q h4{font-size:20px;font-weight:600;margin-bottom:12px}
+  .opts{display:flex;gap:10px;flex-wrap:wrap}
+  .opt{padding:12px 20px;border-radius:20px;border:3px solid #F1E8DC;background:#fff;font-family:var(--f);font-weight:600;font-size:17px;cursor:pointer;transition:.2s;color:var(--ink)}
+  .opt:hover{border-color:var(--sun)}
+  .opt.on{background:var(--ink);border-color:var(--ink);color:#fff;transform:rotate(-2deg)}
+  .opt.big{display:flex;flex-direction:column;align-items:center;gap:4px;padding:14px 26px;font-size:16px}
+  .opt.big i{font-style:normal;font-size:40px}
+  .name-in{width:100%;border:3px solid #F1E8DC;border-radius:20px;padding:14px 18px;font-family:var(--f);font-size:18px;font-weight:500;outline:none;color:var(--ink)}
+  .name-in:focus{border-color:var(--tang)}
+  .result{background:var(--tang);color:#fff;border-radius:40px;padding:40px 36px;position:relative;overflow:hidden}
+  .result::after{content:"🐾";position:absolute;font-size:200px;bottom:-60px;left:-40px;opacity:.12;transform:rotate(-20deg)}
+  .tag-wrap{display:flex;justify-content:center;margin:-10px 0 20px}
+  .dogtag{position:relative;width:150px;height:150px;animation:swing 3s ease-in-out infinite;transform-origin:50% -30px}
+  @keyframes swing{50%{transform:rotate(6deg)}}
+  .dogtag svg{width:100%;height:100%}
+  .result h3{font-size:34px}
+  .result .meta{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 18px}
+  .result .meta span{background:rgba(255,255,255,.22);border-radius:999px;padding:4px 12px;font-size:15px;font-weight:600}
+  .result ul{list-style:none;display:grid;gap:8px;margin-bottom:24px;position:relative;z-index:1}
+  .result li::before{content:"✓ ";font-weight:700;color:var(--sun)}
+  .result .pr{display:flex;justify-content:space-between;align-items:center;gap:16px;position:relative;z-index:1;flex-wrap:wrap}
+  .result .pr b{font-size:52px;line-height:1}
+
+  /* shop */
+  .shop{background:#FFE9DB;--c:#FFE9DB}
+  .sh-head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:50px}
+  .filt{display:flex;gap:8px;flex-wrap:wrap}
+  .filt button{border:0;background:#fff;border-radius:999px;padding:10px 20px;font-family:var(--f);font-weight:600;font-size:16px;cursor:pointer;box-shadow:0 4px 0 rgba(43,35,64,.08);transition:.2s;color:var(--ink)}
+  .filt button.on{background:var(--ink);color:#fff}
+  .pr-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+  .prod{background:#fff;border-radius:32px;padding:16px 16px 22px;transition:transform .35s cubic-bezier(.5,1.8,.5,1);position:relative}
+  .prod.in:hover{transform:translateY(-8px) rotate(-1.5deg)}
+  .prod.hide{display:none}
+  .pimg{aspect-ratio:1;border-radius:24px;display:grid;place-items:center;margin-bottom:16px;position:relative}
+  .pimg svg{width:72%;height:72%;transition:transform .5s cubic-bezier(.5,1.8,.5,1)}
+  .prod:hover .pimg svg{transform:scale(1.08) rotate(5deg)}
+  .pimg .new{position:absolute;top:12px;right:12px;background:var(--pink);color:#fff;font-weight:700;font-size:13px;padding:3px 12px;border-radius:999px;transform:rotate(6deg)}
+  .prod h4{font-weight:600;font-size:19px;padding:0 6px}
+  .prod small{display:block;color:var(--ink-s);font-size:14px;padding:0 6px}
+  .prod .row{display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding:0 6px}
+  .prod .row b{font-size:24px}
+  .add{width:48px;height:48px;border-radius:50%;border:0;background:var(--lime);font-size:26px;font-weight:700;cursor:pointer;box-shadow:0 5px 0 var(--lime-d);transition:.12s;color:var(--ink);font-family:var(--f)}
+  .add:active{transform:translateY(4px);box-shadow:0 1px 0 var(--lime-d)}
+  .add.ok{background:var(--sky);box-shadow:0 5px 0 var(--sky-d);color:#fff}
+
+  /* club card */
+  .club-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+  .punch{background:linear-gradient(135deg,var(--pink),#FF9FCB);border-radius:36px;padding:36px;color:#fff;box-shadow:0 10px 0 var(--pink-d);transform:rotate(-3deg);position:relative}
+  .punch::before{content:"";position:absolute;inset:12px;border:3px dashed rgba(255,255,255,.55);border-radius:26px;pointer-events:none}
+  .punch .t{display:flex;justify-content:space-between;align-items:center;margin-bottom:26px;position:relative}
+  .punch .t b{font-size:30px}
+  .holes{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;position:relative}
+  .hole{aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.3);display:grid;place-items:center;font-size:30px;cursor:pointer;border:0;transition:.3s}
+  .hole.on{background:#fff;animation:stamp .4s cubic-bezier(.5,1.9,.5,1)}
+  @keyframes stamp{0%{transform:scale(1.6) rotate(-30deg);opacity:0}100%{transform:none;opacity:1}}
+  .hole.free{background:var(--sun);color:var(--ink);font-size:14px;font-weight:700;line-height:1.1;text-align:center}
+  .club ul{list-style:none;display:grid;gap:14px;margin:24px 0 34px}
+  .club li{display:flex;gap:14px;align-items:center;font-size:19px}
+  .club li i{font-style:normal;width:46px;height:46px;border-radius:16px;display:grid;place-items:center;font-size:24px;flex:none}
+
+  /* reviews by pets */
+  .pv{background:var(--sky);--c:var(--sky)}
+  .pv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:50px}
+  .pcard{background:#fff;border-radius:34px;padding:30px;position:relative;box-shadow:0 8px 0 rgba(43,35,64,.1)}
+  .pcard:nth-child(1){rotate:-2deg}
+  .pcard:nth-child(2){rotate:1.5deg;translate:0 20px}
+  .pcard:nth-child(3){rotate:-1deg}
+  .pcard .face{width:70px;height:70px;border-radius:50%;display:grid;place-items:center;font-size:40px;margin-bottom:14px}
+  .pcard p{font-size:19px;font-weight:500}
+  .pcard .who{margin-top:16px;font-weight:700;display:flex;justify-content:space-between;align-items:center}
+  .pcard .who small{font-weight:500;color:var(--ink-s);font-size:14px}
+  .pcard .owner{font-size:13px;color:var(--ink-s);margin-top:4px}
+
+  /* booking */
+  .bk{display:grid;grid-template-columns:1fr 1fr;gap:0;background:#fff;border-radius:44px;overflow:hidden;box-shadow:0 10px 0 rgba(43,35,64,.08)}
+  .bk-l{background:var(--lime);padding:54px;position:relative;overflow:hidden}
+  .bk-l h2{font-size:clamp(40px,4.6vw,64px)}
+  .bk-l p{margin:16px 0 26px}
+  .bk-l .info{display:grid;gap:10px;font-weight:600}
+  .bk-l .big-paw{position:absolute;bottom:-40px;left:-30px;font-size:180px;opacity:.18;transform:rotate(20deg)}
+  .bk-r{padding:54px}
+  form{display:grid;gap:18px}
+  .fi{display:grid;gap:6px}
+  .fi label{font-weight:600;font-size:16px}
+  .fi input,.fi select{border:3px solid #F1E8DC;border-radius:18px;padding:13px 16px;font-family:var(--f);font-size:17px;outline:none;color:var(--ink);background:#fff}
+  .fi input:focus,.fi select:focus{border-color:var(--sky)}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .yay{display:none;text-align:center;padding:30px 0}
+  .yay div{font-size:80px;animation:bump 1s infinite}
+  .yay h3{font-size:40px}
+
+  footer{background:var(--ink);color:#C9C3DD;--c:var(--ink)}
+  footer .wrap{padding:30px 0 50px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px}
+  footer b{color:#fff;font-size:26px}
+
+  .wa{position:fixed;bottom:22px;left:22px;z-index:60;width:64px;height:64px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 6px 0 #1A9E4B;animation:float 3s ease-in-out infinite}
+
+  .pop{opacity:0;transform:scale(.85) translateY(20px)}
+  .pop.in{opacity:1;transform:none;transition:opacity .5s,transform .7s cubic-bezier(.5,1.8,.5,1)}
+
+  .mm{position:fixed;inset:86px 4vw auto;z-index:49;background:#fff;border-radius:30px;padding:16px;display:none;flex-direction:column;box-shadow:0 10px 0 rgba(43,35,64,.1)}
+  .mm.open{display:flex}
+  .mm a{padding:12px 18px;font-weight:700;font-size:24px;border-radius:18px}
+  .mm a:hover{background:var(--cream)}
+
+  @media (max-width:1000px){
+    .menu,.nav .btn{display:none}
+    .burger{display:block}
+    .hero-grid,.ba-grid,.bd-grid,.club-grid,.bk{grid-template-columns:1fr}
+    .pets{max-width:520px;margin:0 auto;width:100%}
+    .sv-grid,.pr-grid{grid-template-columns:1fr 1fr}
+    .pv-grid{grid-template-columns:1fr}
+    .pcard:nth-child(2){translate:0 0}
+    section{padding:90px 0}
+  }
+  @media (max-width:560px){
+    .logo b{font-size:23px}.logo svg{width:46px;height:46px}.cart,.burger{width:46px;height:46px}
+    .sv-grid{grid-template-columns:1fr}
+    .pr-grid{grid-template-columns:1fr 1fr;gap:12px}
+    .prod{padding:10px 10px 16px;border-radius:24px}
+    .prod h4{font-size:16px}
+    .prod .row b{font-size:20px}
+    .add{width:40px;height:40px;font-size:22px}
+    .bd,.result,.bk-l,.bk-r{padding:28px 22px}
+    .row2{grid-template-columns:1fr}
+    .hb.b2{left:0}
+    .hb.b1{right:0}
+    .holes{gap:8px}
+    .hole{font-size:22px}
+  }
+</style>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@500;700&display=swap">
+<style>.hg-demo{background:#0b0f1f;color:#e8ecff;font:500 13.5px/1.4 'Heebo',system-ui,sans-serif;text-align:center;padding:8px 14px;position:relative;z-index:9999}
+.hg-demo b{font-weight:700}.hg-demo a{color:#5fd6ff;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.hg-wa{position:fixed;bottom:20px;left:20px;z-index:9998;width:60px;height:60px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 12px 30px -8px rgba(0,0,0,.45);animation:hgp 2.6s infinite}
+.hg-wa svg{width:32px;height:32px;display:block}
+@keyframes hgp{0%{box-shadow:0 0 0 0 rgba(37,211,102,.55)}70%{box-shadow:0 0 0 18px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}</style>
+</head>
+<body>
+<div class="hg-demo">אתר לדוגמה שנבנה על ידי <b>H&amp;G Productions</b> · העסק והפרטים בדויים · <a href="https://hngproduction.com/#he">רוצים אתר כזה לעסק שלכם?</a></div>
+
+<header>
+  <div class="wrap nav">
+    <a href="#" class="logo" aria-label="פרווה ושות׳">
+      <svg width="56" height="56" viewBox="0 0 56 56">
+        <circle cx="28" cy="28" r="27" fill="#FF8A3D"/>
+        <circle cx="28" cy="28" r="23" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="3 5"/>
+        <g fill="#fff">
+          <ellipse cx="18" cy="21" rx="4" ry="5.2" transform="rotate(-18 18 21)"/>
+          <ellipse cx="25" cy="16.5" rx="4" ry="5.4"/>
+          <ellipse cx="32.5" cy="16.5" rx="4" ry="5.4"/>
+          <ellipse cx="39" cy="21.5" rx="4" ry="5.2" transform="rotate(18 39 21.5)"/>
+        </g>
+        <path d="M28.5 42c-1.2-1-9-6.5-9-11.5 0-3 2.4-5 4.8-5 1.9 0 3.3 1 4.2 2.4.9-1.4 2.3-2.4 4.2-2.4 2.4 0 4.8 2 4.8 5 0 5-7.8 10.5-9 11.5Z" fill="#fff"/>
+      </svg>
+      <span><b>פרווה ושות׳</b><small>פט שופ · מספרה · משלוחים</small></span>
+    </a>
+    <nav class="menu">
+      <a href="#groom">מספרה</a>
+      <a href="#builder">התאמה אישית</a>
+      <a href="#shop">חנות</a>
+      <a href="#club">מועדון</a>
+      <a href="#book">תור</a>
+    </nav>
+    <div style="display:flex;gap:12px;align-items:center">
+      <a href="#book" class="btn">תור למספרה ✂</a>
+      <a href="#shop" class="cart" id="cart" aria-label="סל">🛒<i id="cartN">0</i></a>
+      <button class="burger" id="burger" aria-label="תפריט">☰</button>
+    </div>
+  </div>
+</header>
+<div class="mm" id="mm"><a href="#groom">מספרה ✂</a><a href="#builder">התאמה אישית</a><a href="#shop">חנות 🛍</a><a href="#club">מועדון 🎁</a><a href="#book">קביעת תור</a></div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="sticker pop">🏆 המספרה הכי אהובה ברמת השרון</span>
+      <h1 class="pop">חיוך של <span class="c1">כלב</span>,<br>גרגור של <span class="c2">חתול</span>.</h1>
+      <p class="pop">מספרה מקצועית, מזון פרימיום, צעצועים שלא נהרסים ביום הראשון — והרבה אהבה. הכל במקום אחד, עם משלוח עד הבית.</p>
+      <div class="acts pop"><a href="#book" class="btn">לקבוע תספורת ✂</a><a href="#shop" class="btn white">לחנות 🛍</a></div>
+    </div>
+    <div class="pets pop">
+      <div class="blob1"></div><div class="blob2"></div>
+      <div class="bark" id="bark">!הב הב</div>
+      <svg class="scene" viewBox="0 0 520 520">
+        <!-- CAT -->
+        <g id="cat">
+          <path class="ctail" d="M118 420c-40 0-60-40-40-70 12-18 30-14 30-4 0 8-14 6-16 16-4 18 10 34 30 34" fill="none" stroke="#6B6B7A" stroke-width="18" stroke-linecap="round"/>
+          <ellipse cx="160" cy="400" rx="62" ry="78" fill="#7C7C8C"/>
+          <ellipse cx="160" cy="420" rx="34" ry="50" fill="#EDEAF2"/>
+          <path d="M108 266 116 214 146 250Z" fill="#7C7C8C"/><path d="M118 254 122 228 138 248Z" fill="#FFB3CF"/>
+          <path d="M212 266 204 214 174 250Z" fill="#7C7C8C"/><path d="M202 254 198 228 182 248Z" fill="#FFB3CF"/>
+          <ellipse cx="160" cy="290" rx="62" ry="54" fill="#7C7C8C"/>
+          <g fill="#fff"><ellipse cx="136" cy="284" rx="15" ry="16"/><ellipse cx="184" cy="284" rx="15" ry="16"/></g>
+          <g id="catEyes" fill="#2B2340"><ellipse cx="136" cy="285" rx="6" ry="9"/><ellipse cx="184" cy="285" rx="6" ry="9"/></g>
+          <path d="M154 306h12l-6 7z" fill="#FF7EB6"/>
+          <path d="M160 313c-3 6-10 6-12 2M160 313c3 6 10 6 12 2" stroke="#2B2340" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+          <g stroke="#EDEAF2" stroke-width="2" stroke-linecap="round"><path d="M128 306l-26-4M128 312l-24 6M192 306l26-4M192 312l24 6"/></g>
+          <ellipse cx="136" cy="470" rx="18" ry="10" fill="#7C7C8C"/><ellipse cx="184" cy="470" rx="18" ry="10" fill="#7C7C8C"/>
+        </g>
+        <!-- DOG -->
+        <g id="dog">
+          <g class="tail" id="tail"><path d="M330 395c30-10 50-40 46-70" fill="none" stroke="#E49A52" stroke-width="22" stroke-linecap="round"/></g>
+          <ellipse cx="320" cy="415" rx="92" ry="74" fill="#F0B06A"/>
+          <ellipse cx="300" cy="438" rx="50" ry="40" fill="#FFE6C7"/>
+          <rect x="262" y="440" width="34" height="56" rx="17" fill="#F0B06A"/><rect x="330" y="440" width="34" height="56" rx="17" fill="#F0B06A"/>
+          <ellipse cx="279" cy="494" rx="22" ry="11" fill="#FFE6C7"/><ellipse cx="347" cy="494" rx="22" ry="11" fill="#FFE6C7"/>
+          <path d="M280 352c20 14 60 14 80 0" stroke="#FF7EB6" stroke-width="14" stroke-linecap="round" fill="none"/>
+          <circle cx="320" cy="372" r="11" fill="#FFD84D" stroke="#E0A800" stroke-width="2"/>
+          <!-- head -->
+          <path d="M248 210c-22 10-30 70-6 92 16 14 28-14 26-40" fill="#B9743A"/>
+          <path d="M392 210c22 10 30 70 6 92-16 14-28-14-26-40" fill="#B9743A"/>
+          <ellipse cx="320" cy="262" rx="76" ry="72" fill="#F0B06A"/>
+          <ellipse cx="320" cy="300" rx="44" ry="34" fill="#FFE6C7"/>
+          <g fill="#fff"><circle cx="292" cy="252" r="17"/><circle cx="348" cy="252" r="17"/></g>
+          <g id="dogEyes" fill="#2B2340"><circle cx="292" cy="252" r="8.5"/><circle cx="348" cy="252" r="8.5"/></g>
+          <g fill="#fff"><circle cx="295" cy="248" r="2.6" class="glint"/><circle cx="351" cy="248" r="2.6" class="glint"/></g>
+          <ellipse cx="320" cy="284" rx="15" ry="11" fill="#2B2340"/>
+          <path d="M320 295v10c-6 8-16 8-20 2M320 305c6 8 16 8 20 2" stroke="#2B2340" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <path id="tongue" d="M312 312c0 22 16 22 16 0Z" fill="#FF7EB6"/>
+          <g fill="#E3A060" opacity=".6"><circle cx="280" cy="296" r="2.5"/><circle cx="272" cy="290" r="2.5"/><circle cx="360" cy="296" r="2.5"/><circle cx="368" cy="290" r="2.5"/></g>
+        </g>
+      </svg>
+      <div class="hero-badges">
+        <div class="hb b1">⭐ 4.9 · 1,120 ביקורות</div>
+        <div class="hb b2">🚚 משלוח חינם מ־₪199</div>
+      </div>
+    </div>
+  </div>
+  <div style="height:50px"></div>
+  <div class="scallop up" style="--c:#2B2340"></div>
+  <div class="ticker"><div class="in" id="tick"><span>תספורות ורחצה</span><span>מזון פרימיום</span><span>צעצועים ולעיסים</span><span>ציוד לחתולים</span><span>משלוח עד הבית</span><span>גזיזת ציפורניים ב־₪40</span></div></div>
+</section>
+
+<!-- SERVICES -->
+<section id="groom" style="padding-top:110px">
+  <div class="wrap">
+    <div class="sv-head"><span class="sticker">✂ המספרה</span><h2 class="pop">פינוק מכף <span class="hl">כפה</span><br>ועד זנב.</h2><p>מספרות מוסמכות, שמפו טבעי, ובלי כלובים. כל חיה מקבלת את הזמן שלה — והרבה חטיפים.</p></div>
+    <div class="sv-grid">
+      <div class="sv pop"><div class="ic">🛁</div><h3>רחצה וייבוש</h3><p>שמפו לפי סוג הפרווה, ייבוש עדין והברשה.</p><span class="pr">מ־₪120</span></div>
+      <div class="sv pop"><div class="ic">✂️</div><h3>תספורת מלאה</h3><p>תספורת לפי גזע או לפי בקשה, כולל רחצה.</p><span class="pr">מ־₪220</span></div>
+      <div class="sv pop"><div class="ic">💅</div><h3>ציפורניים ואוזניים</h3><p>גזיזה, שיוף וניקוי אוזניים. 10 דקות בלבד.</p><span class="pr">₪40</span></div>
+      <div class="sv pop"><div class="ic">🐈</div><h3>ספא לחתולים</h3><p>מספרה שקטה בחדר נפרד, בלי כלבים ובלי רעש.</p><span class="pr">מ־₪180</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- BEFORE / AFTER -->
+<div class="scallop up" style="--c:#2B2340"></div>
+<section class="ba" style="padding:90px 0 110px">
+  <div class="wrap ba-grid">
+    <div>
+      <span class="sticker">✨ לפני / אחרי</span>
+      <h2 class="pop" style="margin-top:18px">גררו את הידית.<br>תראו את הקסם.</h2>
+      <p>מקסי הגיע אלינו אחרי חורף שלם של שלוליות. שעתיים אחר כך הוא יצא עם פפיון ועם הרבה ביטחון עצמי.</p>
+      <div class="ba-stats"><div><b>4,800+</b><span>תספורות בשנה</span></div><div><b>0</b><span>כלובים במספרה</span></div><div><b>100%</b><span>שמפו טבעי</span></div></div>
+    </div>
+    <div class="ba-box pop" id="baBox">
+      <!-- BEFORE: shaggy -->
+      <svg viewBox="0 0 460 400" class="before">
+        <rect width="460" height="400" fill="#FFE1CC"/>
+        <g fill="#A07E68"><circle cx="90" cy="340" r="8"/><circle cx="380" cy="350" r="10"/><circle cx="330" cy="370" r="6"/></g>
+        <g id="shag" fill="#B59A80"></g>
+        <g fill="#fff"><circle cx="205" cy="168" r="14"/><circle cx="255" cy="168" r="14"/></g>
+        <g fill="#2B2340"><circle cx="207" cy="170" r="7"/><circle cx="253" cy="170" r="7"/></g>
+        <g fill="#B59A80"><ellipse cx="205" cy="152" rx="26" ry="12"/><ellipse cx="255" cy="152" rx="26" ry="12"/></g>
+        <ellipse cx="230" cy="200" rx="13" ry="9" fill="#2B2340"/>
+        <path d="M200 120l20 10M250 106l-8 22" stroke="#6E5A3A" stroke-width="4" stroke-linecap="round"/>
+        <g fill="#8A9A4D"><ellipse cx="300" cy="250" rx="10" ry="4" transform="rotate(30 300 250)"/><ellipse cx="160" cy="290" rx="9" ry="4" transform="rotate(-20 160 290)"/></g>
+      </svg>
+      <!-- AFTER: groomed -->
+      <svg viewBox="0 0 460 400" class="after">
+        <rect width="460" height="400" fill="#DDF1FF"/>
+        <g fill="#fff" opacity=".9"><circle cx="70" cy="70" r="6"/><circle cx="400" cy="90" r="8"/><circle cx="380" cy="320" r="5"/><circle cx="90" cy="320" r="7"/></g>
+        <g fill="#F3E3D3" stroke="#D9BFA4" stroke-width="3">
+          <ellipse cx="230" cy="280" rx="96" ry="70"/>
+          <circle cx="230" cy="168" r="70"/>
+          <circle cx="230" cy="100" r="36"/>
+          <ellipse cx="152" cy="188" rx="26" ry="44"/><ellipse cx="308" cy="188" rx="26" ry="44"/>
+          <rect x="170" y="320" width="34" height="50" rx="17"/><rect x="256" y="320" width="34" height="50" rx="17"/>
+        </g>
+        <g fill="#fff" opacity=".6"><circle cx="210" cy="90" r="10"/><circle cx="208" cy="250" r="16"/></g>
+        <g fill="#fff"><circle cx="205" cy="168" r="14"/><circle cx="255" cy="168" r="14"/></g>
+        <g fill="#2B2340"><circle cx="207" cy="168" r="7"/><circle cx="253" cy="168" r="7"/></g>
+        <g fill="#fff"><circle cx="210" cy="164" r="2.4"/><circle cx="256" cy="164" r="2.4"/></g>
+        <ellipse cx="230" cy="198" rx="13" ry="9" fill="#2B2340"/>
+        <path d="M230 207c-6 10-16 8-18 4M230 207c6 10 16 8 18 4" stroke="#2B2340" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <g transform="translate(230 236)"><path d="M0 0-30-16v32ZM0 0 30-16v32Z" fill="#FF7EB6"/><circle r="8" fill="#E0558F"/></g>
+        <g fill="#FFD84D"><path d="M110 120l4 10 10 4-10 4-4 10-4-10-10-4 10-4Z"/><path d="M350 260l3 7 7 3-7 3-3 7-3-7-7-3 7-3Z"/></g>
+      </svg>
+      <span class="tagl l" style="background:#fff">לפני 🌧</span><span class="tagl r">אחרי ✨</span>
+      <div class="handle" id="handle"></div>
+    </div>
+  </div>
+</section>
+<div class="scallop" style="--c:#2B2340"></div>
+
+<!-- BUILDER -->
+<section id="builder">
+  <div class="wrap">
+    <div class="sv-head"><span class="sticker">🐾 התאמה אישית</span><h2 class="pop">ספרו לנו על<br>החבר הכי טוב שלכם.</h2><p>ותקבלו מיד את חבילת הטיפוח והמוצרים שהכי מתאימים לו.</p></div>
+    <div class="bd-grid">
+      <div class="bd pop">
+        <div class="q"><h4>איך קוראים לו/לה?</h4><input class="name-in" id="pName" placeholder="למשל: לוקה" maxlength="10"></div>
+        <div class="q"><h4>מי זה?</h4><div class="opts" data-k="type"><button class="opt big on" data-v="dog"><i>🐶</i>כלב</button><button class="opt big" data-v="cat"><i>🐱</i>חתול</button></div></div>
+        <div class="q"><h4>גודל</h4><div class="opts" data-k="size"><button class="opt" data-v="0">קטן</button><button class="opt on" data-v="1">בינוני</button><button class="opt" data-v="2">גדול</button></div></div>
+        <div class="q"><h4>סוג פרווה</h4><div class="opts" data-k="coat"><button class="opt on" data-v="0">קצרה</button><button class="opt" data-v="1">ארוכה</button><button class="opt" data-v="2">מתולתלת</button></div></div>
+        <div class="q" style="margin-bottom:0"><h4>אופי</h4><div class="opts" data-k="mood"><button class="opt on" data-v="0">רגוע 😌</button><button class="opt" data-v="1">אנרגטי ⚡</button><button class="opt" data-v="2">ביישן 🙈</button></div></div>
+      </div>
+      <div class="result pop" id="res">
+        <div class="tag-wrap"><div class="dogtag">
+          <svg viewBox="0 0 150 150"><path d="M75 0v26" stroke="#fff" stroke-width="3" stroke-dasharray="4 3"/><circle cx="75" cy="30" r="8" fill="none" stroke="#C9C3DD" stroke-width="4"/><path d="M75 38c26 0 52 18 52 50s-26 56-52 56-52-24-52-56 26-50 52-50Z" fill="#FFD84D" stroke="#E0A800" stroke-width="4"/><text id="tagName" x="75" y="98" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="24" fill="#2B2340">החבר שלי</text><text x="75" y="122" text-anchor="middle" font-family="Fredoka" font-size="12" fill="#2B2340" opacity=".7">פרווה ושות׳ ♥</text></svg>
+        </div></div>
+        <h3 id="rTitle">חבילת "פרווה מבריקה"</h3>
+        <div class="meta" id="rMeta"></div>
+        <ul id="rList"></ul>
+        <div class="pr"><b id="rPrice">₪0</b><a href="#book" class="btn white">לקבוע תור ל<span id="rName">חבר</span></a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SHOP -->
+<div class="scallop up" style="--c:#FFE9DB"></div>
+<section class="shop" id="shop" style="padding-top:80px">
+  <div class="wrap">
+    <div class="sh-head">
+      <div><span class="sticker">🛍 החנות</span><h2 class="pop" style="margin-top:16px">רק מה שאנחנו<br>נותנים לשלנו.</h2></div>
+      <div class="filt" id="filt"><button class="on" data-f="all">הכל</button><button data-f="dog">🐶 כלבים</button><button data-f="cat">🐱 חתולים</button><button data-f="toy">🎾 צעצועים</button></div>
+    </div>
+    <div class="pr-grid" id="prods"></div>
+  </div>
+</section>
+<div class="scallop" style="--c:#FFE9DB"></div>
+
+<!-- CLUB -->
+<section class="club" id="club">
+  <div class="wrap club-grid">
+    <div class="pop">
+      <div class="punch">
+        <div class="t"><b>כרטיס מועדון 🐾</b><span>#0427</span></div>
+        <div class="holes" id="holes"></div>
+        <div style="margin-top:20px;position:relative;font-weight:600">לחצו כדי להחתים ←  התספורת העשירית עלינו!</div>
+      </div>
+    </div>
+    <div>
+      <span class="sticker">🎁 מועדון החברים</span>
+      <h2 class="pop" style="margin-top:16px">כל ביקור<br>מתקרב למתנה.</h2>
+      <ul>
+        <li><i style="background:#FFE1CC">✂️</i>תספורת עשירית חינם</li>
+        <li><i style="background:#FFE0EE">🎂</i>עוגה ומתנה ביום ההולדת שלו</li>
+        <li><i style="background:#DDF1FF">💸</i>10% הנחה קבועה על מזון</li>
+        <li><i style="background:#EAF7D6">📲</i>תזכורת בווטסאפ כשהשק נגמר</li>
+      </ul>
+      <a href="#book" class="btn pink">להצטרף בחינם 💖</a>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS BY PETS -->
+<div class="scallop up" style="--c:#6EC6FF"></div>
+<section class="pv" style="padding-top:80px">
+  <div class="wrap">
+    <div style="text-align:center"><span class="sticker">📝 ביקורות</span><h2 class="pop" style="margin-top:16px;color:#fff">נכתב על ידי<br>הלקוחות עצמם.</h2></div>
+    <div class="pv-grid">
+      <div class="pcard pop"><div class="face" style="background:#FFE1CC">🐕</div><p>הב! הב הב הב! (תרגום: נכנסתי מלוכלך, יצאתי הכלב הכי יפה בגינה. החטיפים פה הם הכי טובים.)</p><div class="who">לוקה, 4 <small>⭐⭐⭐⭐⭐</small></div><div class="owner">בשם הבעלים: נעמה, רמת השרון</div></div>
+      <div class="pcard pop"><div class="face" style="background:#FFE0EE">🐈</div><p>מיאו. לא אוהבת אף אחד. את המספרה בחדר השקט — קצת פחות לא אוהבת. ארבעה כוכבים, כי אני חתולה.</p><div class="who">שושי, 7 <small>⭐⭐⭐⭐</small></div><div class="owner">בשם הבעלים: דור, הרצליה</div></div>
+      <div class="pcard pop"><div class="face" style="background:#EAF7D6">🐩</div><p>וווף! הם זוכרים שאני מפחד מהפן ומייבשים אותי במגבת. וגם נותנים לי לבחור פפיון. מושלם.</p><div class="who">ביסלי, 2 <small>⭐⭐⭐⭐⭐</small></div><div class="owner">בשם הבעלים: מאיה, כפר סבא</div></div>
+    </div>
+  </div>
+</section>
+<div class="scallop" style="--c:#6EC6FF"></div>
+
+<!-- BOOK -->
+<section id="book">
+  <div class="wrap">
+    <div class="bk pop">
+      <div class="bk-l">
+        <span class="sticker">📅 תור למספרה</span>
+        <h2 style="margin-top:16px">נשמור לו<br>מקום בכיסא.</h2>
+        <p>נאשר את התור בווטסאפ תוך כמה דקות. יש גם איסוף והחזרה עד הבית!</p>
+        <div class="info"><span>📍 סוקולוב 22, רמת השרון</span><span>🕘 א׳–ה׳ 08:00–20:00 · ו׳ 08:00–14:00</span><span>📞 03-000-0000</span></div>
+        <div class="big-paw">🐾</div>
+      </div>
+      <div class="bk-r">
+        <form id="bf">
+          <div class="row2"><div class="fi"><label>השם שלכם</label><input required></div><div class="fi"><label>טלפון</label><input type="tel" required></div></div>
+          <div class="row2"><div class="fi"><label>שם החיה</label><input id="bfPet"></div><div class="fi"><label>סוג</label><select><option>כלב 🐶</option><option>חתול 🐱</option><option>אחר 🐰</option></select></div></div>
+          <div class="fi"><label>שירות</label><select><option>תספורת מלאה</option><option>רחצה וייבוש</option><option>ציפורניים ואוזניים</option><option>ספא לחתולים</option></select></div>
+          <div class="row2"><div class="fi"><label>תאריך</label><input type="date" id="bDate"></div><div class="fi"><label>איסוף מהבית?</label><select><option>לא, נגיע בעצמנו</option><option>כן, בבקשה (+₪40)</option></select></div></div>
+          <button class="btn sky" type="submit" style="justify-content:center;margin-top:6px">לשמור תור 🐾</button>
+        </form>
+        <div class="yay" id="yay"><div>🐶</div><h3>הב! התור נשמר</h3><p style="color:var(--ink-s)">נשלח אישור בווטסאפ בדקות הקרובות.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="scallop up" style="--c:#2B2340"></div>
+<footer>
+  <div class="wrap">
+    <b>פרווה ושות׳ 🐾</b>
+    <span>© 2026 · כל הזכויות שמורות · נגישות · תקנון</span>
+    <span>נבנה באהבה לבעלי ארבע רגליים</span>
+  </div>
+</footer>
+
+<a href="#book" class="wa" aria-label="וואטסאפ"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2s.2-1.1.2-1.2-.2-.2-.4-.3Z"/></svg></a>
+
+<script>
+  const $=id=>document.getElementById(id);
+  // menu
+  $('burger').onclick=()=>$('mm').classList.toggle('open');$('mm').querySelectorAll('a').forEach(a=>a.onclick=()=>$('mm').classList.remove('open'));
+  // ticker
+  const tk=$('tick');tk.innerHTML+=tk.innerHTML;
+
+  // eyes follow cursor
+  const scene=document.querySelector('.pets svg.scene');
+  const eyes=[[$('dogEyes'),[292,252,348,252],7],[$('catEyes'),[136,285,184,285],6]];
+  addEventListener('mousemove',e=>{
+    const r=scene.getBoundingClientRect();const sx=520/r.width;
+    const mx=(e.clientX-r.left)*sx,my=(e.clientY-r.top)*sx;
+    eyes.forEach(([g,c,m])=>{const [x1,y1,x2,y2]=c;const cx=(x1+x2)/2,cy=(y1+y2)/2;const a=Math.atan2(my-cy,mx-cx);const d=Math.min(m,Math.hypot(mx-cx,my-cy)/30);g.setAttribute('transform',`translate(${Math.cos(a)*d} ${Math.sin(a)*d})`)});
+  },{passive:true});
+  // bark
+  $('dog').addEventListener('click',()=>{const b=$('bark');b.classList.add('on');$('tail').classList.add('fast');setTimeout(()=>{b.classList.remove('on');$('tail').classList.remove('fast')},1300)});
+
+  // paw trail
+  let last=0,flip=false;
+  const pawSVG='<svg viewBox="0 0 24 24"><g fill="#FF8A3D"><ellipse cx="6" cy="9" rx="2.2" ry="3"/><ellipse cx="10" cy="5.5" rx="2.2" ry="3"/><ellipse cx="14.5" cy="5.5" rx="2.2" ry="3"/><ellipse cx="18.5" cy="9" rx="2.2" ry="3"/><path d="M12 22c-3 0-6-2-6-5 0-3 3-6 6-6s6 3 6 6c0 3-3 5-6 5Z"/></g></svg>';
+  addEventListener('mousemove',e=>{
+    const now=performance.now();if(now-last<160)return;last=now;flip=!flip;
+    const p=document.createElement('div');p.className='paw';p.innerHTML=pawSVG;
+    const ang=Math.atan2(e.movementY,e.movementX)*180/Math.PI+90;
+    p.style.left=(e.clientX+(flip?10:-10))+'px';p.style.top=(e.clientY+14)+'px';p.style.rotate=ang+'deg';
+    document.body.appendChild(p);setTimeout(()=>p.remove(),1400);
+  },{passive:true});
+
+  // shaggy fur
+  const shag=$('shag');const NS='http://www.w3.org/2000/svg';
+  const fur=(cx,cy,rx,ry,n)=>{for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,d=Math.sqrt(Math.random());const c=document.createElementNS(NS,'circle');c.setAttribute('cx',cx+Math.cos(a)*rx*d);c.setAttribute('cy',cy+Math.sin(a)*ry*d);c.setAttribute('r',10+Math.random()*16);c.setAttribute('fill',['#B59A80','#A38870','#C4AA90','#9C8268'][i%4]);shag.appendChild(c)}};
+  fur(230,280,110,80,90);fur(230,170,86,76,70);fur(150,200,30,60,18);fur(310,200,30,60,18);fur(187,345,22,32,10);fur(273,345,22,32,10);
+  // before/after slider
+  const box=$('baBox');let drag=false;
+  const setCut=x=>{const r=box.getBoundingClientRect();const p=Math.min(96,Math.max(4,(x-r.left)/r.width*100));box.style.setProperty('--cut',p+'%')};
+  box.addEventListener('pointerdown',e=>{drag=true;box.setPointerCapture(e.pointerId);setCut(e.clientX)});
+  box.addEventListener('pointermove',e=>{if(drag)setCut(e.clientX)});
+  box.addEventListener('pointerup',()=>drag=false);
+  // intro sweep
+  let sweepDone=false;new IntersectionObserver(es=>{if(es[0].isIntersecting&&!sweepDone){sweepDone=true;let t=0;const iv=setInterval(()=>{t+=.03;box.style.setProperty('--cut',(50+Math.sin(t*Math.PI*2)*30)+'%');if(t>=1){clearInterval(iv);box.style.setProperty('--cut','50%')}},30)}},{threshold:.5}).observe(box);
+
+  // builder
+  const st={type:'dog',size:1,coat:0,mood:0};
+  document.querySelectorAll('.opts[data-k]').forEach(g=>g.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{g.querySelectorAll('.opt').forEach(x=>x.classList.remove('on'));b.classList.add('on');const k=g.dataset.k;st[k]=k==='type'?b.dataset.v:+b.dataset.v;build()}));
+  $('pName').oninput=build;
+  function build(){
+    const name=$('pName').value.trim();
+    $('tagName').textContent=name||'החבר שלי';$('rName').textContent=name||'חבר';$('bfPet').value=name;
+    const cat=st.type==='cat';
+    const titles=cat?['"גרגור שקט"','"פרווה משיי"','"מלכת הספא"']:['"פרווה מבריקה"','"תספורת כוכב"','"פודל מושלם"'];
+    const base=cat?[180,230,260]:[[140,220,260],[180,270,330],[240,340,420]][st.size];
+    const price=cat?base[st.coat]:base[st.coat]+(st.mood===1?20:0);
+    const mins=cat?[60,80,90][st.coat]:[60,90,120][st.coat]+st.size*15;
+    $('rTitle').textContent='חבילת '+titles[st.coat];
+    $('rMeta').innerHTML=`<span>⏱ ${mins} דק׳</span><span>${cat?'🐱 חדר שקט':'🐶 '+['קטן','בינוני','גדול'][st.size]}</span><span>${['😌 רגוע','⚡ אנרגטי','🙈 ביישן'][st.mood]}</span>`;
+    const items=[st.coat===0?'רחצה בשמפו לפרווה קצרה':st.coat===1?'רחצה, מסכה והתרת קשרים':'רחצה ותספורת מעוצבת',cat?'הברשה וגזיזת ציפורניים':'גזיזת ציפורניים וניקוי אוזניים',st.mood===2?'מטפלת קבועה וייבוש במגבת בלי פן':st.mood===1?'הליכה קצרה לפני התספורת':'עיסוי קטן ופפיון לבחירה','מתנה: שקית חטיפים טבעיים'];
+    $('rList').innerHTML=items.map(i=>`<li>${i}</li>`).join('');
+    $('rPrice').textContent='₪'+price;
+    $('res').style.background=cat?'var(--pink)':'var(--tang)';
+  }
+  build();
+
+  // shop
+  const prods=[
+    {n:'מזון יבש פרימיום',d:'כבש ואורז · 12 ק״ג',p:289,t:'dog',bg:'#FFE1CC',new:1,svg:'<rect x="20" y="16" width="60" height="70" rx="10" fill="#FF8A3D"/><rect x="20" y="16" width="60" height="14" rx="6" fill="#E0661A"/><circle cx="50" cy="56" r="16" fill="#fff"/><path d="M42 56h16M50 48v16" stroke="#FF8A3D" stroke-width="5" stroke-linecap="round"/>'},
+    {n:'עצם לעיסה טבעית',d:'עמידה במיוחד',p:39,t:'dog toy',bg:'#FFF2BF',svg:'<g transform="rotate(-30 50 50)"><rect x="26" y="42" width="48" height="16" rx="8" fill="#F3E3D3"/><circle cx="24" cy="42" r="10" fill="#F3E3D3"/><circle cx="24" cy="58" r="10" fill="#F3E3D3"/><circle cx="76" cy="42" r="10" fill="#F3E3D3"/><circle cx="76" cy="58" r="10" fill="#F3E3D3"/></g>'},
+    {n:'שמפו טבעי',d:'שיבולת שועל · 500 מ״ל',p:59,t:'dog cat',bg:'#DDF1FF',svg:'<rect x="34" y="30" width="32" height="56" rx="10" fill="#6EC6FF"/><rect x="42" y="16" width="16" height="16" rx="4" fill="#3A9DE0"/><rect x="40" y="48" width="20" height="20" rx="4" fill="#fff"/><g fill="#fff" opacity=".8"><circle cx="72" cy="22" r="5"/><circle cx="80" cy="34" r="3"/></g>'},
+    {n:'עמוד גירוד מגדל',d:'3 קומות · עם בית',p:349,t:'cat',bg:'#FFE0EE',new:1,svg:'<rect x="44" y="28" width="12" height="56" fill="#D9B48A"/><rect x="24" y="80" width="52" height="10" rx="5" fill="#FF7EB6"/><rect x="30" y="50" width="40" height="8" rx="4" fill="#FF7EB6"/><rect x="26" y="14" width="48" height="18" rx="9" fill="#E0558F"/><circle cx="68" cy="66" r="6" fill="#FFD84D"/><path d="M68 58v-8" stroke="#2B2340" stroke-width="2"/>'},
+    {n:'כדור מצפצף',d:'סט 3 כדורים',p:29,t:'dog toy',bg:'#EAF7D6',svg:'<circle cx="50" cy="52" r="28" fill="#B5E36A"/><path d="M24 44c16 8 36 8 52 0M24 62c16-8 36-8 52 0" stroke="#fff" stroke-width="4" fill="none"/>'},
+    {n:'חטיפי סלמון לחתולים',d:'ללא דגנים',p:25,t:'cat',bg:'#FFE1CC',svg:'<path d="M20 50c14-18 38-18 52 0-14 18-38 18-52 0Z" fill="#FF8A3D"/><path d="M72 50l14-12v24Z" fill="#FF8A3D"/><circle cx="34" cy="47" r="3" fill="#2B2340"/>'},
+    {n:'מיטה פרוותית',d:'מכונה לכביסה',p:179,t:'dog cat',bg:'#FFF2BF',svg:'<ellipse cx="50" cy="62" rx="38" ry="20" fill="#C9A4F0"/><ellipse cx="50" cy="58" rx="28" ry="12" fill="#F1E6FF"/><path d="M40 52c4-6 16-6 20 0" stroke="#2B2340" stroke-width="2" fill="none"/>'},
+    {n:'חכת נוצות',d:'עם פעמון',p:35,t:'cat toy',bg:'#DDF1FF',svg:'<path d="M20 84 70 24" stroke="#2B2340" stroke-width="4" stroke-linecap="round"/><path d="M70 24c10 4 14 14 10 24-6-4-10-12-10-24Z" fill="#FF7EB6"/><path d="M70 24c-4 10 0 20 8 26" stroke="#3A9DE0" stroke-width="5" fill="none"/><circle cx="72" cy="56" r="5" fill="#FFD84D"/>'}
+  ];
+  $('prods').innerHTML=prods.map((p,i)=>`<div class="prod pop" data-t="${p.t}"><div class="pimg" style="background:${p.bg}">${p.new?'<span class="new">חדש!</span>':''}<svg viewBox="0 0 100 100">${p.svg}</svg></div><h4>${p.n}</h4><small>${p.d}</small><div class="row"><b>₪${p.p}</b><button class="add" aria-label="הוספה לסל">+</button></div></div>`).join('');
+  let cartN=0;
+  document.querySelectorAll('.add').forEach(b=>b.onclick=()=>{cartN++;$('cartN').textContent=cartN;const c=$('cart');c.classList.remove('bump');void c.offsetWidth;c.classList.add('bump');b.classList.add('ok');b.textContent='✓';setTimeout(()=>{b.classList.remove('ok');b.textContent='+'},1200)});
+  document.querySelectorAll('#filt button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#filt button').forEach(x=>x.classList.remove('on'));b.classList.add('on');document.querySelectorAll('.prod').forEach(p=>p.classList.toggle('hide',b.dataset.f!=='all'&&!p.dataset.t.includes(b.dataset.f)))});
+
+  // punch card
+  const holes=$('holes');let stamps=6;
+  function drawHoles(){holes.innerHTML='';for(let i=0;i<10;i++){const h=document.createElement('button');h.className='hole'+(i<stamps?' on':'')+(i===9?' free':'');h.innerHTML=i===9?(stamps>=10?'🎉':'מתנה!'):(i<stamps?'🐾':'');h.onclick=()=>{if(stamps<10){stamps++;drawHoles()}else{stamps=0;drawHoles()}};holes.appendChild(h)}}
+  drawHoles();
+
+  // booking
+  const bd=$('bDate');const t=new Date();bd.min=t.toISOString().split('T')[0];
+  $('bf').onsubmit=e=>{e.preventDefault();e.target.style.display='none';$('yay').style.display='block'};
+
+  // pop reveal
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+  document.querySelectorAll('.pop').forEach((el,i)=>{el.style.transitionDelay=(i%4)*.08+'s';io.observe(el)});
+</script>
+<a class="hg-wa" href="https://wa.me/972526552657?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%A8%D7%90%D7%99%D7%AA%D7%99%20%D7%90%D7%AA%20%D7%94%D7%90%D7%AA%D7%A8%20%D7%9C%D7%93%D7%95%D7%92%D7%9E%D7%94%20%D7%A9%D7%9C%20%D7%A4%D7%A8%D7%95%D7%95%D7%94%20%D7%95%D7%A9%D7%95%D7%AA%D7%B3%20%D7%91%D7%90%D7%AA%D7%A8%20H%26G%20Productions%20%D7%95%D7%90%D7%A0%D7%99%20%D7%A8%D7%95%D7%A6%D7%94%20%D7%90%D7%AA%D7%A8%20%D7%9B%D7%96%D7%94%20%D7%9C%D7%A2%D7%A1%D7%A7%20%D7%A9%D7%9C%D7%99" target="_blank" rel="noopener" aria-label="וואטסאפ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.3a9.7 9.7 0 0 0-8.4 14.6L2.3 21.7l4.9-1.3A9.7 9.7 0 1 0 12 2.3z" fill="#fff"/><path d="M8.6 7.2c.2-.4.4-.4.7-.4h.5c.2 0 .4 0 .6.5l.7 1.7c.1.2.1.4 0 .6l-.4.6c-.1.2-.2.3 0 .6.6 1 1.4 1.8 2.4 2.4.3.2.5.1.6 0l.6-.7c.2-.2.4-.2.6-.1l1.7.8c.2.1.4.2.4.4 0 .5-.1 1.2-.6 1.6-.5.4-1.2.7-2 .6-1.6-.3-3.4-1.3-4.7-2.7-1.2-1.3-2.1-2.9-2.2-4.2 0-.6.2-1.2.5-1.7z" fill="#25d366"/></svg></a>
+<script>/* H&G demo ribbon: keep pinned top menus just below the ribbon */
+(function(){var r=document.querySelector('.hg-demo');if(!r)return;var els=[];
+function find(){els=[];document.querySelectorAll('body *').forEach(function(el){if(el===r||r.contains(el)||el.classList.contains('hg-wa'))return;var cs=getComputedStyle(el);
+if(cs.position==='fixed'&&cs.top!=='auto'&&parseFloat(cs.top)<=30&&el.offsetHeight>0&&el.offsetHeight<220&&el.offsetWidth>innerWidth*0.5)els.push(el);});}
+function place(){var h=Math.max(0,r.getBoundingClientRect().bottom);els.forEach(function(el){if(el._t0===undefined)el._t0=parseFloat(getComputedStyle(el).top)||0;el.style.top=(h+el._t0)+'px';});}
+function init(){find();place();}
+if(document.readyState==='complete')init();else addEventListener('load',init);
+addEventListener('scroll',place,{passive:true});addEventListener('resize',init);setTimeout(init,1500);})();
+</script>
+</body>
+</html>
