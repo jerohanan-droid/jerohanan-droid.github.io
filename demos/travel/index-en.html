@@ -345,7 +345,7 @@
 </section>
 
 <div class="strip-wrap"><div class="strip"><div class="in" id="strip">
-  <span>Greece getaway from ₪1,390</span><span>Skiing in Austria · January</span><span>Honeymoon in Thailand</span><span>Weekend in Rome from ₪1,190</span><span>Family trip to the Netherlands</span><span>Safari in Kenya</span>
+  <span>Greece getaway from $1,390</span><span>Skiing in Austria · January</span><span>Honeymoon in Thailand</span><span>Weekend in Rome from $1,190</span><span>Family trip to the Netherlands</span><span>Safari in Kenya</span>
 </div></div></div>
 
 <!-- TRIP MACHINE -->
@@ -372,7 +372,7 @@
             <button class="mo" data-m="w">Dec–Feb</button><button class="mo on" data-m="s">Mar–May</button><button class="mo" data-m="u">Jun–Aug</button><button class="mo" data-m="a">Sep–Nov</button>
           </div>
         </div>
-        <div class="q-b"><div class="q-t">3 · Budget per person <b id="bVal">₪4,500</b></div>
+        <div class="q-b"><div class="q-t">3 · Budget per person <b id="bVal">$4,500</b></div>
           <input type="range" id="budget" min="1500" max="15000" step="500" value="4500" aria-label="Budget">
         </div>
         <div class="q-b" style="margin-bottom:0"><div class="q-t">How many travelers?</div>
@@ -505,16 +505,16 @@
 
   /* ---------- departures board ---------- */
   const flights=[
-    ['Rome','G7 214','06:40','₪1,190','Boarding','go'],
-    ['Athens','G7 088','07:15','₪890','On time',''],
-    ['Tokyo','G7 901','09:30','₪5,400','On time',''],
-    ['Barcelona','G7 330','11:05','₪1,450','Delayed','late'],
-    ['New York','G7 001','13:20','₪3,900','On time',''],
-    ['Bangkok','G7 777','16:45','₪3,300','Boarding','go'],
-    ['Prague','G7 412','18:10','₪990','On time',''],
-    ['Reykjavik','G7 560','20:30','₪4,200','On time',''],
-    ['Amsterdam','G7 245','22:00','₪1,350','Delayed','late'],
-    ['Batumi','G7 120','23:40','₪790','On time','']
+    ['Rome','G7 214','06:40','$1,190','Boarding','go'],
+    ['Athens','G7 088','07:15','$890','On time',''],
+    ['Tokyo','G7 901','09:30','$5,400','On time',''],
+    ['Barcelona','G7 330','11:05','$1,450','Delayed','late'],
+    ['New York','G7 001','13:20','$3,900','On time',''],
+    ['Bangkok','G7 777','16:45','$3,300','Boarding','go'],
+    ['Prague','G7 412','18:10','$990','On time',''],
+    ['Reykjavik','G7 560','20:30','$4,200','On time',''],
+    ['Amsterdam','G7 245','22:00','$1,350','Delayed','late'],
+    ['Batumi','G7 120','23:40','$790','On time','']
   ];
   const rowsEl=document.getElementById('rows');const rowEls=[];
   for(let r=0;r<5;r++){
@@ -550,7 +550,7 @@
   };
   let vibe='beach',season='s',budget=4500,pax=2;
   const rDest=makeFlap(document.getElementById('rDest'),13);
-  const fmt=n=>'₪'+n.toLocaleString('en-US');
+  const fmt=n=>'$'+n.toLocaleString('en-US');
   function pickTrip(){
     let [name,country,base,days]=trips[vibe][season];
     const factor=Math.max(.85,Math.min(1.35,budget/base));

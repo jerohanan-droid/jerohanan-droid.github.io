@@ -360,7 +360,7 @@
         <div class="result">
           <span class="fair">⚖ Priced by length — not by gender</span>
           <div id="resRows"></div>
-          <div class="tot"><b id="resTot">₪0</b><a href="#book" class="btn">Book exactly this <span class="ar">→</span></a></div>
+          <div class="tot"><b id="resTot">$0</b><a href="#book" class="btn">Book exactly this <span class="ar">→</span></a></div>
         </div>
       </div>
     </div>
@@ -421,7 +421,7 @@
       <span class="tag"><i></i>FRESH club</span>
       <h2 style="margin-top:16px;font-size:clamp(44px,5.4vw,80px)">A monthly membership.<br><span class="it">Zero excuses.</span></h2>
       <ul><li>2 haircuts a month</li><li>Unlimited beard or brow tidy-ups</li><li>10% off products</li><li>Priority booking on weekends</li></ul>
-      <div style="display:flex;align-items:center;gap:24px;flex-wrap:wrap"><div class="price">₪149<small> / month</small></div><a href="#book" class="btn dark">Join <span class="ar">→</span></a></div>
+      <div style="display:flex;align-items:center;gap:24px;flex-wrap:wrap"><div class="price">$149<small> / month</small></div><a href="#book" class="btn dark">Join <span class="ar">→</span></a></div>
     </div>
   </div>
 </section>
@@ -531,12 +531,12 @@
     [...$('ticks').children].forEach((t,i)=>t.classList.toggle('on',i===L.s));
     lenR.style.setProperty('--p',(L.s/5*100)+'%');
     const col=COLORS[L.c],cp=Math.round(col.p*(L.s>=4?1.3:L.s>=3?1.1:1)/10)*10;
-    let rows=`<div class="row"><span>Haircut · ${st.n}</span><span>₪${cutPrice[L.s]}</span></div>`;
-    if(col.p)rows+=`<div class="row"><span>Color · ${col.n}</span><span>₪${cp}</span></div>`;
-    if(L.beard)rows+=`<div class="row"><span>Hot-razor beard sculpting</span><span>₪60</span></div>`;
+    let rows=`<div class="row"><span>Haircut · ${st.n}</span><span>$${cutPrice[L.s]}</span></div>`;
+    if(col.p)rows+=`<div class="row"><span>Color · ${col.n}</span><span>$${cp}</span></div>`;
+    if(L.beard)rows+=`<div class="row"><span>Hot-razor beard sculpting</span><span>$60</span></div>`;
     const mins=cutTime[L.s]+(col.p?90:0)+(L.beard?20:0);
     rows+=`<div class="row"><span>Estimated time</span><span>${mins} min</span></div>`;
-    $('resRows').innerHTML=rows;$('resTot').textContent='₪'+(cutPrice[L.s]+(col.p?cp:0)+(L.beard?60:0));
+    $('resRows').innerHTML=rows;$('resTot').textContent='$'+(cutPrice[L.s]+(col.p?cp:0)+(L.beard?60:0));
   }
   lenR.oninput=()=>{L.s=+lenR.value;lab()};
   [...$('ticks').children].forEach((t,i)=>t.onclick=()=>{L.s=i;lenR.value=i;lab()});
@@ -545,10 +545,10 @@
 
   /* ---------- price menu ---------- */
   const menu=[
-    [['Haircut','Wash, cut and style','₪90','₪140','₪190'],['Fade / skin fade','Clippers, scissors and a razor line-up','₪100','—','—'],['Kids’ haircut','Up to age 12','₪70','₪90','₪110'],['Trim','A refresh between cuts','₪60','₪80','₪100']],
-    [['Root color','Single shade, blowout included','₪180','₪220','₪260'],['Balayage / highlights','Hand-painted, toner included','—','₪520','₪680'],['Platinum blonde','Full lightening + bond treatment','₪420','₪620','₪820'],['Bold color','Pink, blue, purple — whatever you’re into','₪390','₪560','₪720']],
-    [['Beard sculpting','Clippers, scissors and clean lines','₪60','—','—'],['Hot towel shave','Hot towel, lather and a straight razor','₪80','—','—'],['Fade + beard','Our most popular combo','₪150','—','—'],['Brows & waxing','Brows, ears or nose','₪35','—','—']],
-    [['Blowout / curls','Wash and style for the evening','₪90','₪130','₪170'],['Organic straightening','Formaldehyde-free','₪450','₪650','₪850'],['Deep moisture treatment','Mask and steam','₪80','₪100','₪120'],['Event updo','Includes a trial run','—','₪350','₪450']]
+    [['Haircut','Wash, cut and style','$90','$140','$190'],['Fade / skin fade','Clippers, scissors and a razor line-up','$100','—','—'],['Kids’ haircut','Up to age 12','$70','$90','$110'],['Trim','A refresh between cuts','$60','$80','$100']],
+    [['Root color','Single shade, blowout included','$180','$220','$260'],['Balayage / highlights','Hand-painted, toner included','—','$520','$680'],['Platinum blonde','Full lightening + bond treatment','$420','$620','$820'],['Bold color','Pink, blue, purple — whatever you’re into','$390','$560','$720']],
+    [['Beard sculpting','Clippers, scissors and clean lines','$60','—','—'],['Hot towel shave','Hot towel, lather and a straight razor','$80','—','—'],['Fade + beard','Our most popular combo','$150','—','—'],['Brows & waxing','Brows, ears or nose','$35','—','—']],
+    [['Blowout / curls','Wash and style for the evening','$90','$130','$170'],['Organic straightening','Formaldehyde-free','$450','$650','$850'],['Deep moisture treatment','Mask and steam','$80','$100','$120'],['Event updo','Includes a trial run','—','$350','$450']]
   ];
   function showMenu(t){$('prRows').innerHTML=menu[t].map(r=>`<div class="pr-row pr-in"><h3>${r[0]}<small>${r[1]}</small></h3>${r.slice(2).map(p=>`<span class="p${p==='—'?' na':''}">${p}</span>`).join('')}</div>`).join('')}
   document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));b.classList.add('on');showMenu(+b.dataset.t)});

@@ -287,7 +287,7 @@
 <body>
 <div class="hg-demo" dir="ltr">A sample site built by <b>H&amp;G Productions</b> · The business and details are fictional · <a href="https://hngproduction.com/#en">Want a site like this for your business?</a> · <a href="./">עברית</a></div>
 
-<div class="promo">🔥 Burger Hour: every combo ₪49 until 16:00 · ends in <span class="t" id="promoT">--:--:--</span> · <b>Free delivery over ₪80</b></div>
+<div class="promo">🔥 Burger Hour: every combo $49 until 16:00 · ends in <span class="t" id="promoT">--:--:--</span> · <b>Free delivery over $80</b></div>
 
 <header>
   <div class="wrap nav">
@@ -318,7 +318,7 @@
       <div class="stats pop"><div><b>25 min</b><span>Avg. delivery</span></div><div><b>200 g</b><span>Fresh patty</span></div><div><b>4.8 ★</b><span>3,200 reviews</span></div></div>
     </div>
     <div class="hero-art pop" id="heroArt">
-      <div class="badge"><svg viewBox="0 0 100 100"><path d="M50 2 58 14 72 8 74 22 88 24 84 38 97 46 86 56 92 70 78 72 76 86 62 82 54 95 44 84 30 92 26 78 12 76 16 62 3 54 14 44 8 30 22 28 24 14 38 18Z" fill="#E63B2E"/></svg><span>Only<b>₪49</b>Combo</span></div>
+      <div class="badge"><svg viewBox="0 0 100 100"><path d="M50 2 58 14 72 8 74 22 88 24 84 38 97 46 86 56 92 70 78 72 76 86 62 82 54 95 44 84 30 92 26 78 12 76 16 62 3 54 14 44 8 30 22 28 24 14 38 18Z" fill="#E63B2E"/></svg><span>Only<b>$49</b>Combo</span></div>
       <div class="plate"></div>
       <svg class="b" viewBox="0 0 400 400" id="heroBurger"></svg>
       <span class="lbl" style="top:12%;left:4%">🌾 Brioche bun</span>
@@ -340,7 +340,7 @@
       <div class="stack-box pop">
         <div class="stack-top"><b id="bName">My burger</b><button id="reset">↺ Start over</button></div>
         <div class="stack-stage"><svg viewBox="0 0 400 520" id="stack"></svg><span class="tall" id="tall">Tower! 🏗️</span></div>
-        <div class="stack-sum"><div><b id="sPrice">₪42</b><span>Price</span></div><div><b id="sCal">540</b><span>Calories</span></div><div><b id="sH">4</b><span>Floors</span></div></div>
+        <div class="stack-sum"><div><b id="sPrice">$42</b><span>Price</span></div><div><b id="sCal">540</b><span>Calories</span></div><div><b id="sH">4</b><span>Floors</span></div></div>
       </div>
       <div class="ing-groups">
         <input class="name-it" id="nameIt" placeholder="✏️ Name your burger" maxlength="22">
@@ -369,14 +369,14 @@
   <div class="wrap deal-grid">
     <div>
       <span class="kicker">⏰ Burger Hour</span>
-      <h2 class="pop" style="margin-top:16px">Full combo<br>just <span>₪49</span>.</h2>
+      <h2 class="pop" style="margin-top:16px">Full combo<br>just <span>$49</span>.</h2>
       <p>Classic burger, large fries and a drink — every day until 16:00. The countdown has already started.</p>
       <div class="clock" id="clock"><div><b id="ch">00</b><span>Hours</span></div><div><b id="cm">00</b><span>Minutes</span></div><div><b id="cs">00</b><span>Seconds</span></div></div>
       <button class="btn yel" id="dealBtn">Grab the deal 🍔🍟🥤</button>
     </div>
     <div class="combo pop">
       <svg viewBox="0 0 500 450" id="comboArt"></svg>
-      <div class="price-tag"><span><s>₪78</s><b>₪49</b>Combo</span></div>
+      <div class="price-tag"><span><s>$78</s><b>$49</b>Combo</span></div>
     </div>
   </div>
 </section>
@@ -412,7 +412,7 @@
         <h3>Your order 🧾</h3>
         <small style="color:var(--choc-s)" id="modeTxt">Home delivery · ~25 min</small>
         <div class="lines" id="lines"><span class="empty">Cart is empty... for now 😋</span></div>
-        <div class="tot"><span style="font-weight:700">Total</span><b id="tot">₪0</b></div>
+        <div class="tot"><span style="font-weight:700">Total</span><b id="tot">$0</b></div>
         <form id="of"><div class="f2"><input placeholder="Name" required><input type="tel" placeholder="Phone" required></div><div class="f2"><input placeholder="Delivery address" id="addr" style="grid-column:1/-1"></div><button class="btn" style="width:100%;justify-content:center" type="submit">Send order 🚀</button></form>
       </div>
       <div class="track" id="track">
@@ -485,7 +485,7 @@
   let stack=['patty','cheese','lettuce'],sauce=0;const BASE={p:20,c:220};
   function icon(k){const key=ING.flat().find(i=>i.k===k)?.as||k;return `<svg viewBox="40 -6 320 50">${L[key].draw(4)}</svg>`}
   function renderIngs(){
-    ING.forEach((g,gi)=>{$('g'+gi).innerHTML=g.map(i=>`<button class="ing" data-k="${i.k}"><span class="cnt">0</span>${icon(i.k)}<b>${i.n}</b><small>${i.p?'+₪'+i.p:'Free'}</small></button>`).join('')});
+    ING.forEach((g,gi)=>{$('g'+gi).innerHTML=g.map(i=>`<button class="ing" data-k="${i.k}"><span class="cnt">0</span>${icon(i.k)}<b>${i.n}</b><small>${i.p?'+$'+i.p:'Free'}</small></button>`).join('')});
     $('g3').innerHTML=SAU.map((s,i)=>`<button class="sauce${i===sauce?' on':''}" data-i="${i}" style="--s:${s.c}"><i></i>${s.n}</button>`).join('');
     document.querySelectorAll('.ing').forEach(b=>b.onclick=()=>{if(stack.length>=12)return;stack.push(b.dataset.k);draw(true)});
     document.querySelectorAll('.sauce').forEach(b=>b.onclick=()=>{sauce=+b.dataset.i;document.querySelectorAll('.sauce').forEach(x=>x.classList.toggle('on',x===b));draw(false)});
@@ -497,7 +497,7 @@
     const scale=Math.min(1,440/h);
     $('stack').innerHTML=`<ellipse cx="200" cy="492" rx="160" ry="16" fill="#2B1A12" opacity=".12"/><g transform="translate(200 490) scale(${scale}) translate(-200 -490)">${stackSVG(keys,490,{dropLast:drop,dropTop:drop})}</g>`;
     let p=BASE.p,c=BASE.c;stack.forEach(k=>{const i=ING.flat().find(x=>x.k===k);p+=i.p;c+=i.c});p+=SAU[sauce].p;c+=40;
-    $('sPrice').textContent='₪'+p;$('sCal').textContent=c;$('sH').textContent=stack.length+2;
+    $('sPrice').textContent='$'+p;$('sCal').textContent=c;$('sH').textContent=stack.length+2;
     $('tall').classList.toggle('on',stack.length>=8);
     document.querySelectorAll('.ing').forEach(b=>{const n=stack.filter(k=>k===b.dataset.k).length;b.classList.toggle('on',n>0);b.querySelector('.cnt').textContent=n});
     builtPrice=p;
@@ -531,7 +531,7 @@
     {n:'Chocolate shake',d:'Belgian, with hot fudge',p:24,c:'d',a:art.shake('#7A4A2E'),bg:'#F3E3D5'},
     {n:'Strawberry shake',d:'Fresh strawberries and vanilla ice cream',p:24,c:'d',a:art.shake('#F29BB0'),bg:'#FFE3EA'}
   ];
-  $('items').innerHTML=items.map((it,i)=>`<div class="item pop" data-c="${it.c}"><div class="pic" style="background:${it.bg}">${it.hot?`<span class="hot">${it.hot}</span>`:''}${it.a}</div><h3>${it.n}</h3><p>${it.d}</p><div class="row"><b>₪${it.p}</b><button class="add" data-i="${i}" aria-label="Add">+</button></div></div>`).join('');
+  $('items').innerHTML=items.map((it,i)=>`<div class="item pop" data-c="${it.c}"><div class="pic" style="background:${it.bg}">${it.hot?`<span class="hot">${it.hot}</span>`:''}${it.a}</div><h3>${it.n}</h3><p>${it.d}</p><div class="row"><b>$${it.p}</b><button class="add" data-i="${i}" aria-label="Add">+</button></div></div>`).join('');
   document.querySelectorAll('.cat').forEach(b=>b.onclick=()=>{document.querySelectorAll('.cat').forEach(x=>x.classList.remove('on'));b.classList.add('on');document.querySelectorAll('.item').forEach(it=>it.classList.toggle('hide',b.dataset.c!=='all'&&it.dataset.c!==b.dataset.c))});
 
   /* ---------- cart ---------- */
@@ -539,11 +539,11 @@
   function fly(from,emoji){const r=from.getBoundingClientRect(),t=$('cart').getBoundingClientRect();const f=document.createElement('div');f.className='fly';f.textContent=emoji;f.style.left=r.left+'px';f.style.top=r.top+'px';document.body.appendChild(f);requestAnimationFrame(()=>{f.style.left=t.left+'px';f.style.top=t.top+'px';f.style.transform='scale(.4)';f.style.opacity='.6'});setTimeout(()=>{f.remove();const c=$('cart');c.classList.remove('bump');void c.offsetWidth;c.classList.add('bump')},700)}
   function addCart(n,p,el,emo){const ex=cart.find(c=>c.n===n);ex?ex.q++:cart.push({n,p,q:1});$('cartN').textContent=cart.reduce((a,c)=>a+c.q,0);renderCart();if(el)fly(el,emo||'🍔')}
   function renderCart(){
-    if(!cart.length){$('lines').innerHTML='<span class="empty">Cart is empty... for now 😋</span>';$('tot').textContent='₪0';return}
-    $('lines').innerHTML=cart.map(c=>`<div><span>${c.q}× ${c.n}</span><span>₪${c.p*c.q}</span></div>`).join('');
+    if(!cart.length){$('lines').innerHTML='<span class="empty">Cart is empty... for now 😋</span>';$('tot').textContent='$0';return}
+    $('lines').innerHTML=cart.map(c=>`<div><span>${c.q}× ${c.n}</span><span>$${c.p*c.q}</span></div>`).join('');
     const sum=cart.reduce((a,c)=>a+c.p*c.q,0),del=delivery&&sum<80?12:0;
-    if(del)$('lines').innerHTML+=`<div><span>Delivery</span><span>₪${del}</span></div>`;
-    $('tot').textContent='₪'+(sum+del);
+    if(del)$('lines').innerHTML+=`<div><span>Delivery</span><span>$${del}</span></div>`;
+    $('tot').textContent='$'+(sum+del);
   }
   document.querySelectorAll('.add').forEach(b=>b.onclick=()=>{const it=items[+b.dataset.i];addCart(it.n,it.p,b,it.c==='d'?'🥤':it.c==='s'?'🍟':'🍔')});
   $('addBuilt').onclick=e=>addCart($('nameIt').value||'My burger',builtPrice,e.currentTarget,'🍔');

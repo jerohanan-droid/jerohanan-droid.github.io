@@ -559,14 +559,14 @@
 
   /* cuts */
   const cuts=[
-    {n:'Ribeye',e:'RIB EYE',d:'Perfect marbling: intramuscular fat that melts over the embers and leaves a deep, buttery flavor. Our most requested cut.',w:'400 g',a:'35 days',m:'Medium rare',p:'₪289',wine:'Cabernet Sauvignon, Upper Galilee'},
-    {n:'Sirloin',e:'SIRLOIN',d:'A cut with character — a bit more muscular, with a strip of grilled fat you mustn’t skip.',w:'350 g',a:'28 days',m:'Medium rare',p:'₪219',wine:'Merlot, Judean Hills'},
-    {n:'Fillet',e:'TENDERLOIN',d:'The most tender cut of the cow. Delicate and lean, it cuts with a butter knife. Served with green peppercorn sauce.',w:'250 g',a:'14 days',m:'Rare',p:'₪259',wine:'Pinot Noir, Burgundy'},
-    {n:'Picanha',e:'PICANHA',d:'Brazil’s favorite — a thick fat cap that caramelizes over the fire. Served sliced.',w:'350 g',a:'21 days',m:'Medium',p:'₪189',wine:'Malbec, Argentina'},
-    {n:'Chuck',e:'CHUCK',d:'A working cut with deep flavor. Here it becomes our house burger and grilled kebabs.',w:'220 g',a:'—',m:'Medium',p:'₪98',wine:'Syrah, Samaria'},
-    {n:'Tomahawk',e:'TOMAHAWK',d:'Tomahawk on a long bone — a sharing cut carved at the table. An experience, not just a meal.',w:'1.2 kg',a:'45 days',m:'Medium rare',p:'₪690',wine:'Bordeaux blend, Napa Valley'},
-    {n:'Top sirloin',e:'TOP SIRLOIN',d:'Lean and tasty, perfect for our house carpaccio or a light lunchtime steak.',w:'300 g',a:'14 days',m:'Medium rare',p:'₪169',wine:'Dry rosé, Galilee'},
-    {n:'Short rib',e:'SHORT RIB',d:'Ribs roasted for 12 hours over olive wood, until the meat falls off the bone.',w:'600 g',a:'—',m:'Well done',p:'₪238',wine:'Zinfandel, California'}
+    {n:'Ribeye',e:'RIB EYE',d:'Perfect marbling: intramuscular fat that melts over the embers and leaves a deep, buttery flavor. Our most requested cut.',w:'400 g',a:'35 days',m:'Medium rare',p:'$289',wine:'Cabernet Sauvignon, Upper Galilee'},
+    {n:'Sirloin',e:'SIRLOIN',d:'A cut with character — a bit more muscular, with a strip of grilled fat you mustn’t skip.',w:'350 g',a:'28 days',m:'Medium rare',p:'$219',wine:'Merlot, Judean Hills'},
+    {n:'Fillet',e:'TENDERLOIN',d:'The most tender cut of the cow. Delicate and lean, it cuts with a butter knife. Served with green peppercorn sauce.',w:'250 g',a:'14 days',m:'Rare',p:'$259',wine:'Pinot Noir, Burgundy'},
+    {n:'Picanha',e:'PICANHA',d:'Brazil’s favorite — a thick fat cap that caramelizes over the fire. Served sliced.',w:'350 g',a:'21 days',m:'Medium',p:'$189',wine:'Malbec, Argentina'},
+    {n:'Chuck',e:'CHUCK',d:'A working cut with deep flavor. Here it becomes our house burger and grilled kebabs.',w:'220 g',a:'—',m:'Medium',p:'$98',wine:'Syrah, Samaria'},
+    {n:'Tomahawk',e:'TOMAHAWK',d:'Tomahawk on a long bone — a sharing cut carved at the table. An experience, not just a meal.',w:'1.2 kg',a:'45 days',m:'Medium rare',p:'$690',wine:'Bordeaux blend, Napa Valley'},
+    {n:'Top sirloin',e:'TOP SIRLOIN',d:'Lean and tasty, perfect for our house carpaccio or a light lunchtime steak.',w:'300 g',a:'14 days',m:'Medium rare',p:'$169',wine:'Dry rosé, Galilee'},
+    {n:'Short rib',e:'SHORT RIB',d:'Ribs roasted for 12 hours over olive wood, until the meat falls off the bone.',w:'600 g',a:'—',m:'Well done',p:'$238',wine:'Zinfandel, California'}
   ];
   const card=$('cutcard');
   function showCut(i){const c=cuts[i];document.querySelectorAll('.rg').forEach(r=>r.classList.toggle('on',+r.dataset.c===i));
@@ -582,10 +582,10 @@
 
   /* menu */
   const menu=[
-    [['Top sirloin carpaccio','Truffle oil, parmesan, arugula','₪78',1],['Roasted bone marrow','Sourdough toast, sea salt, parsley','₪68'],['Beef tartare','Cured yolk, capers, sweet potato chips','₪74'],['Liver crème brûlée','Brioche, onion jam','₪64'],['Wedge salad','Iceberg lettuce, Roquefort, beef bacon','₪56'],['Rich beef broth','Simmered 48 hours, ricotta gnocchi','₪52']],
-    [['Tomahawk 1.2 kg','Aged 45 days, for two to three','₪690',1],['Ribeye 400 g','Aged 35 days','₪289',1],['Filet mignon 250 g','Green peppercorn sauce','₪259'],['Sirloin 350 g','Garlic & herb butter','₪219'],['Picanha 350 g','Chimichurri','₪189'],['12-hour short rib','Olive wood, beef jus','₪238']],
-    [['Butter mash','French butter, chives','₪36'],['Beef-fat fries','Sea salt & rosemary','₪34',1],['Creamed spinach','Nutmeg','₪38'],['Wild mushrooms','Garlic confit & thyme','₪42'],['Roasted asparagus','Hollandaise','₪44'],['Ember-roasted potato','Sour cream & green onion','₪32']],
-    [['Chocolate fondant','Madagascar vanilla ice cream','₪58',1],['Crème brûlée','Vanilla & olive oil','₪48'],['New York cheesecake','Berry sauce','₪52'],['Tarte Tatin','Crème fraîche, Calvados','₪56'],['Aged cheeses','Honey & grapes','₪78'],['Espresso martini','Finish in style','₪54']]
+    [['Top sirloin carpaccio','Truffle oil, parmesan, arugula','$78',1],['Roasted bone marrow','Sourdough toast, sea salt, parsley','$68'],['Beef tartare','Cured yolk, capers, sweet potato chips','$74'],['Liver crème brûlée','Brioche, onion jam','$64'],['Wedge salad','Iceberg lettuce, Roquefort, beef bacon','$56'],['Rich beef broth','Simmered 48 hours, ricotta gnocchi','$52']],
+    [['Tomahawk 1.2 kg','Aged 45 days, for two to three','$690',1],['Ribeye 400 g','Aged 35 days','$289',1],['Filet mignon 250 g','Green peppercorn sauce','$259'],['Sirloin 350 g','Garlic & herb butter','$219'],['Picanha 350 g','Chimichurri','$189'],['12-hour short rib','Olive wood, beef jus','$238']],
+    [['Butter mash','French butter, chives','$36'],['Beef-fat fries','Sea salt & rosemary','$34',1],['Creamed spinach','Nutmeg','$38'],['Wild mushrooms','Garlic confit & thyme','$42'],['Roasted asparagus','Hollandaise','$44'],['Ember-roasted potato','Sour cream & green onion','$32']],
+    [['Chocolate fondant','Madagascar vanilla ice cream','$58',1],['Crème brûlée','Vanilla & olive oil','$48'],['New York cheesecake','Berry sauce','$52'],['Tarte Tatin','Crème fraîche, Calvados','$56'],['Aged cheeses','Honey & grapes','$78'],['Espresso martini','Finish in style','$54']]
   ];
   function showMenu(t){$('mnList').innerHTML=menu[t].map(m=>`<div class="dish mn-in"><div class="t"><h4>${m[0]}${m[3]?'<span class="sig">Signature</span>':''}</h4><span class="dots"></span><span class="p">${m[2]}</span></div><p>${m[1]}</p></div>`).join('')}
   document.querySelectorAll('#mnTabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#mnTabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');showMenu(+b.dataset.t)});
