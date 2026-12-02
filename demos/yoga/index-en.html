@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tnua · Yoga & Pilates Studio · Sample Site</title>
+<meta name="description" content="A sample site built by H&amp;G Productions. The business and details are fictional.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@400;700&family=Varela+Round&family=Heebo:wght@500;700&display=swap">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;overflow-x:clip}body{-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}svg{display:block}button{font:inherit;cursor:pointer}
+input,select,textarea{font:inherit}
+.hg-demo{background:#0b0f1f;color:#e8ecff;font:500 13.5px/1.4 'Heebo',system-ui,sans-serif;text-align:center;padding:8px 14px;position:relative;z-index:200}
+.hg-demo a{color:#5fd6ff;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.hg-wa{position:fixed;bottom:20px;right:20px;z-index:190;width:60px;height:60px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 12px 30px -8px rgba(0,0,0,.45);animation:hgp 2.6s infinite}
+.hg-wa svg{width:32px;height:32px}
+@keyframes hgp{0%{box-shadow:0 0 0 0 rgba(37,211,102,.55)}70%{box-shadow:0 0 0 18px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+.hg-toast{position:fixed;bottom:96px;right:50%;transform:translate(50%,30px);opacity:0;pointer-events:none;z-index:210;background:#0b0f1f;color:#fff;font:500 15px/1.5 'Heebo',sans-serif;padding:14px 20px;border-radius:14px;max-width:min(92vw,460px);text-align:center;box-shadow:0 20px 50px -15px rgba(0,0,0,.5);transition:.35s}
+.hg-toast.on{opacity:1;transform:translate(50%,0);pointer-events:auto}.hg-toast a{color:#5fd6ff;font-weight:700}
+.rv{transition:opacity .8s ease,transform .8s ease}.js .rv.pre{opacity:0;transform:translateY(28px)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<style>
+:root{--sand:#f3ebe0;--cream:#fbf6ee;--terra:#c96f4a;--terra2:#e39a75;--olive:#6b7a4f;--sage:#a9b78f;--deep:#2f2a25;--muted:#76695d;--sky:#d9e4e8}
+body{background:var(--sand);color:var(--deep);font:400 17px/1.75 'Varela Round',sans-serif}
+.w{max-width:1200px;margin:auto;padding-inline:22px}
+.am{font-family:'Amatic SC',cursive;font-weight:700;line-height:.95}
+/* floating pill nav */
+.pill{position:fixed;top:56px;right:50%;transform:translateX(50%);z-index:60;background:#fffaf3e6;backdrop-filter:blur(10px);border-radius:99px;padding:8px 8px 8px 8px;display:flex;align-items:center;gap:6px;box-shadow:0 14px 40px -18px #2f2a2566;width:max-content;max-width:calc(100vw - 24px)}
+.pill .lg{display:flex;align-items:center;gap:8px;padding:0 10px 0 14px}.pill .lg svg{width:34px;height:34px}.pill .lg b{font-family:'Amatic SC';font-size:32px;line-height:1}
+.pill nav{display:flex;gap:2px}.pill nav a{padding:9px 16px;border-radius:99px;font-size:15px;transition:.2s}.pill nav a:hover{background:var(--sand)}
+.pill .go{background:var(--terra);color:#fff;padding:11px 22px;border-radius:99px;font-size:15px}
+/* hero */
+.hero{min-height:100vh;position:relative;overflow:hidden;display:grid;place-items:center;text-align:center;padding:170px 0 120px}
+.blob{position:absolute;border-radius:58% 42% 37% 63% / 44% 41% 59% 56%;animation:morph 14s ease-in-out infinite;opacity:.85}
+@keyframes morph{0%,100%{border-radius:58% 42% 37% 63% / 44% 41% 59% 56%;transform:rotate(0)}33%{border-radius:37% 63% 62% 38% / 61% 55% 45% 39%;transform:rotate(8deg)}66%{border-radius:65% 35% 48% 52% / 35% 38% 62% 65%;transform:rotate(-6deg)}}
+.b1{width:420px;height:420px;background:var(--terra2);top:6%;left:-120px}
+.b2{width:360px;height:360px;background:var(--sage);bottom:-90px;right:-80px;animation-delay:-5s}
+.b3{width:180px;height:180px;background:var(--sky);top:22%;right:12%;animation-delay:-9s}
+.hero .w{position:relative;z-index:2}
+.hero h1{font-size:clamp(84px,13vw,200px)}
+.hero h1 span{color:var(--terra);display:inline-block;transform:rotate(-3deg)}
+.hero p{font-size:19px;color:var(--muted);max-width:520px;margin:10px auto 0}
+.fig{width:220px;margin:24px auto 0}
+.hb{display:flex;gap:12px;justify-content:center;margin-top:28px;flex-wrap:wrap}
+.btn{padding:16px 30px;border-radius:99px;font-size:16px;border:2px solid var(--deep);transition:.25s;display:inline-block}
+.btn.f{background:var(--deep);color:var(--cream)}.btn.f:hover{background:var(--terra);border-color:var(--terra)}.btn.o:hover{background:var(--deep);color:#fff}
+.rbadge{position:absolute;bottom:14%;left:10%;width:150px;height:150px;z-index:3}
+.rbadge svg{width:100%;height:100%;animation:spin 16s linear infinite}
+.rbadge b{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font-family:'Amatic SC';font-size:30px;line-height:.9;color:var(--deep)}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* marquee */
+.mq{background:var(--terra);color:var(--cream);transform:rotate(-1.5deg);margin:0 -20px;overflow:hidden;white-space:nowrap;padding:14px 0;position:relative;z-index:4}
+.mq div{display:inline-block;animation:mq 26s linear infinite;font-family:'Amatic SC';font-size:44px;font-weight:700}
+.mq i{font-style:normal;margin-inline:26px;opacity:.7}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* classes */
+.cl{padding:120px 0 100px}
+.hh{text-align:center}.hh .am{font-size:clamp(60px,8vw,96px)}.hh p{color:var(--muted)}
+.cg{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:56px}
+.cc{border-radius:40px;padding:34px 30px;position:relative;overflow:hidden;min-height:300px;display:flex;flex-direction:column;transition:.35s}
+.cc:hover{transform:translateY(-8px) rotate(-1deg)}
+.cc:nth-child(1){background:#f7d9c6}.cc:nth-child(2){background:#dfe5cf}.cc:nth-child(3){background:var(--sky)}.cc:nth-child(4){background:#efe0b9}.cc:nth-child(5){background:#ead2d8}.cc:nth-child(6){background:#d6dccc}
+.cc svg{width:96px;height:96px}
+.cc h3{font-family:'Amatic SC';font-size:52px;line-height:1;margin-top:auto}
+.cc p{color:var(--muted);font-size:15.5px}
+.cc .lv{position:absolute;top:26px;right:26px;background:#ffffffaa;border-radius:99px;padding:4px 12px;font-size:13px}
+.cc::after{content:"";position:absolute;width:160px;height:160px;border-radius:50%;background:#ffffff40;right:-40px;bottom:-60px}
+.wave{display:block;width:100%;height:80px}
+/* schedule */
+.sc{background:var(--cream);padding:70px 0 100px}
+.days{display:flex;justify-content:center;gap:8px;margin:40px 0 30px;flex-wrap:wrap}
+.days button{width:64px;height:76px;border-radius:24px;border:2px solid #e3d6c4;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
+.days button b{font-family:'Amatic SC';font-size:34px}.days button small{font-size:12px;color:var(--muted)}
+.days button.on{background:var(--olive);border-color:var(--olive);color:#fff}.days button.on small{color:#fffc}
+.list{max-width:760px;margin:auto;display:grid;gap:12px}
+.cls{display:grid;grid-template-columns:90px 1fr auto auto;gap:18px;align-items:center;background:#fff;border-radius:22px;padding:16px 22px;animation:in .4s ease both}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.cls time{font-size:22px;font-weight:700;direction:ltr;text-align:left}.cls b{display:block;font-size:18px}.cls span{font-size:14px;color:var(--muted)}
+.cls .tg{font-size:13px;border-radius:99px;padding:4px 12px;background:var(--sand)}
+.cls .tg.e{background:#dfe5cf}.cls .tg.m{background:#f7d9c6}.cls .tg.a{background:#ead2d8}
+.cls a{background:var(--deep);color:#fff;border-radius:99px;padding:8px 18px;font-size:14px}
+.cls .full{opacity:.45;pointer-events:none;background:#999}
+/* pricing */
+.pr{padding:110px 0}
+.tog{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:26px}
+.sw{width:64px;height:34px;border-radius:99px;background:var(--deep);position:relative;border:0}.sw i{position:absolute;top:4px;left:4px;width:26px;height:26px;border-radius:50%;background:var(--terra2);transition:.3s}
+.sw.y i{left:34px}
+.save{background:var(--olive);color:#fff;border-radius:99px;padding:3px 10px;font-size:13px}
+.pg{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:50px;align-items:stretch}
+.pc{background:#fff;border-radius:36px;padding:38px 32px;text-align:center;position:relative;display:flex;flex-direction:column}
+.pc.hot{background:var(--deep);color:var(--cream)}
+.pc.hot::before{content:"Most popular";position:absolute;top:-16px;left:50%;transform:translateX(-50%) rotate(-3deg);background:var(--terra);color:#fff;padding:6px 18px;border-radius:99px;font-size:14px}
+.pc h3{font-family:'Amatic SC';font-size:46px}
+.pc .p{font-family:'Amatic SC';font-size:90px;line-height:1;font-weight:700}.pc .p small{font-size:34px}.pc .per{opacity:.7;font-size:14px}
+.pc ul{list-style:none;margin:24px 0;display:grid;gap:8px;text-align:left}.pc li::before{content:"✿ ";color:var(--terra)}
+.pc .btn{margin-top:auto}.pc.hot .btn{background:var(--terra);border-color:var(--terra);color:#fff}
+/* teachers */
+.te{background:var(--olive);color:var(--cream);padding:110px 0;border-radius:60px 60px 0 0}
+.te .hh p{color:#fffc}
+.tg2{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:50px;text-align:center}
+.tt .av{width:180px;height:180px;margin:auto;position:relative}
+.tt .av .bl{position:absolute;inset:0;animation:morph 12s ease-in-out infinite}
+.tt .av svg{position:absolute;inset:10px;width:160px;height:160px;border-radius:50%}
+.tt h3{font-family:'Amatic SC';font-size:40px;margin-top:14px}.tt p{opacity:.8;font-size:15px}
+/* love */
+.lv2{padding:110px 0}
+.ms{columns:3;column-gap:22px;margin-top:50px}
+.q{break-inside:avoid;background:#fff;border-radius:28px;padding:26px;margin-bottom:22px}
+.q p{font-size:17.5px}.q .who{display:flex;gap:12px;align-items:center;margin-top:16px}
+.q .who i{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-style:normal;color:#fff}
+.q:nth-child(3n+1) .who i{background:var(--terra)}.q:nth-child(3n+2) .who i{background:var(--olive)}.q:nth-child(3n) .who i{background:#8a7ba8}
+.q.big{background:var(--terra);color:#fff}.q.big p{font-family:'Amatic SC';font-size:44px;line-height:1.05}
+/* join */
+.jn{padding:0 0 110px}
+.jb{background:var(--deep);color:var(--cream);border-radius:50px;padding:60px;display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center;position:relative;overflow:hidden}
+.jb::before{content:"";position:absolute;width:300px;height:300px;background:var(--terra);border-radius:58% 42% 37% 63% / 44% 41% 59% 56%;right:-80px;top:-100px;opacity:.5;animation:morph 14s infinite}
+.jb>*{position:relative}.jb h2{font-family:'Amatic SC';font-size:clamp(60px,7vw,90px)}.jb p{opacity:.8}
+.jb form{display:grid;gap:12px}.jb input,.jb select{border:0;border-radius:99px;padding:15px 22px;font-size:16px;background:var(--cream)}
+.jb .btn{background:var(--terra);border-color:var(--terra);color:#fff;text-align:center}
+footer{padding:30px 0 40px;text-align:center;font-size:14.5px;color:var(--muted)}footer a{color:var(--terra)}
+.burger{display:none}
+@media (max-width:980px){
+.pill{top:52px;width:calc(100vw - 24px);justify-content:space-between}.pill nav{display:none}.burger{display:block;background:var(--sand);border:0;width:44px;height:44px;border-radius:50%;font-size:20px}
+body.menu-open .pill nav{display:flex;position:absolute;top:66px;inset-inline:0;flex-direction:column;background:#fffaf3;border-radius:28px;padding:14px;box-shadow:0 20px 40px -20px #0005}
+.cg,.pg{grid-template-columns:1fr 1fr}.tg2{grid-template-columns:1fr 1fr}.ms{columns:2}.jb{grid-template-columns:1fr;padding:40px 28px}.rbadge{width:110px;height:110px;bottom:4%;left:4%}.rbadge b{font-size:22px}}
+@media (max-width:600px){.cg,.pg,.tg2{grid-template-columns:1fr}.ms{columns:1}.cls{grid-template-columns:70px 1fr auto}.cls .tg{display:none}.pill .go{padding:10px 14px;font-size:14px}.b1{width:260px;height:260px}.b2{width:240px;height:240px}.days button{width:52px;height:66px}}
+</style>
+</head>
+<body>
+<div class="hg-demo">A sample site built by <b>H&amp;G Productions</b> · The business and details are fictional · <a href="https://hngproduction.com/#en">Want a site like this for your business?</a> · <a href="./">עברית</a></div>
+<header class="pill">
+ <a class="lg" href="#top"><svg viewBox="0 0 34 34"><circle cx="17" cy="17" r="17" fill="#c96f4a"/><path d="M17 25c-4 0-8-2-9-6 3 0 6 1 9 4 3-3 6-4 9-4-1 4-5 6-9 6z" fill="#fbf6ee"/><path d="M17 23c-2-3-2-7 0-11 2 4 2 8 0 11z" fill="#fbf6ee"/></svg><b>Tnua</b></a>
+ <nav><a data-close href="#classes">Classes</a><a data-close href="#schedule">Schedule</a><a data-close href="#pricing">Prices</a><a data-close href="#team">Teachers</a></nav>
+ <a class="go" href="#join">Trial class</a>
+ <button class="burger" data-menu aria-label="Menu">☰</button>
+</header>
+
+<main id="top">
+<section class="hero">
+ <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+ <div class="rbadge"><svg viewBox="0 0 150 150"><defs><path id="yc" d="M75 75m-56 0a56 56 0 1 1 112 0a56 56 0 1 1-112 0"/></defs><circle cx="75" cy="75" r="74" fill="#fbf6ee"/><text direction="ltr" font-family="Varela Round" font-size="12" fill="#c96f4a"><textPath href="#yc" textLength="345" lengthAdjust="spacing">FIRST CLASS · 39 NIS · BREATHE · MOVE ·</textPath></text></svg><b>First<br>class<br>₪39</b></div>
+ <div class="w">
+  <h1 class="am">Breathe. Move.<br><span>Come back to yourself.</span></h1>
+  <svg class="fig" viewBox="0 0 220 150" aria-hidden="true"><ellipse cx="110" cy="140" rx="100" ry="8" fill="#2f2a2522"/><g fill="#2f2a25"><circle cx="110" cy="30" r="15"/><path d="M110 48c-9 0-15 7-15 17v30l-38 20c-9 5-6 17 5 15l48-11 48 11c11 2 14-10 5-15l-38-20V65c0-10-6-17-15-17z"/></g><path d="M96 72l-34 26M124 72l34 26" stroke="#2f2a25" stroke-width="10" stroke-linecap="round"/><circle cx="58" cy="100" r="6" fill="#c96f4a"/><circle cx="162" cy="100" r="6" fill="#c96f4a"/></svg>
+  <p>Yoga and Pilates in groups of up to 8, for all levels, in a bright, quiet studio in the heart of Kfar Saba.</p>
+  <div class="hb"><a class="btn f" href="#join">Book a trial class</a><a class="btn o" href="#schedule">View the schedule</a></div>
+ </div>
+</section>
+<div style="overflow:hidden;padding:24px 0;margin-top:-54px;position:relative;z-index:4"><div class="mq" aria-hidden="true"><div>Breathe<i>✿</i>Move<i>✿</i>Strengthen<i>✿</i>Release<i>✿</i>Feel<i>✿</i>Breathe<i>✿</i>Move<i>✿</i>Strengthen<i>✿</i>Release<i>✿</i>Feel<i>✿</i>Breathe<i>✿</i>Move<i>✿</i></div></div></div>
+
+<section class="cl" id="classes"><div class="w">
+ <div class="hh rv"><h2 class="am">Our classes</h2><p>Beginner or experienced, there’s a class waiting for you</p></div>
+ <div class="cg">
+  <div class="cc rv"><span class="lv">All levels</span><svg viewBox="0 0 96 96"><circle cx="48" cy="48" r="20" fill="#c96f4a"/><g stroke="#c96f4a" stroke-width="5" stroke-linecap="round"><path d="M48 12v8M48 76v8M12 48h8M76 48h8M23 23l6 6M67 67l6 6M23 73l6-6M67 29l6-6"/></g></svg><h3>Vinyasa</h3><p>A dynamic flow linking breath and movement. Warming, strengthening and releasing.</p></div>
+  <div class="cc rv"><span class="lv">Beginners</span><svg viewBox="0 0 96 96"><path d="M48 76c-16 0-32-8-36-24 12 0 24 4 36 16 12-12 24-16 36-16-4 16-20 24-36 24z" fill="#6b7a4f"/><path d="M48 68c-8-12-8-28 0-44 8 16 8 32 0 44z" fill="#a9b78f"/></svg><h3>Hatha yoga</h3><p>A precise, calm class with explanations, great for anyone just starting out.</p></div>
+  <div class="cc rv"><span class="lv">Evening</span><svg viewBox="0 0 96 96"><path d="M70 58A28 28 0 0 1 36 22a28 28 0 1 0 34 36z" fill="#2f2a25"/><circle cx="70" cy="24" r="4" fill="#2f2a25"/><circle cx="80" cy="40" r="3" fill="#2f2a25"/></svg><h3>Yin yoga</h3><p>Long, quiet holds for deep release of joints and tissues.</p></div>
+  <div class="cc rv"><span class="lv">Strength</span><svg viewBox="0 0 96 96"><rect x="14" y="56" width="68" height="12" rx="6" fill="#c9a24a"/><circle cx="26" cy="40" r="12" fill="none" stroke="#2f2a25" stroke-width="5"/><path d="M38 40h40" stroke="#2f2a25" stroke-width="5" stroke-linecap="round"/></svg><h3>Reformer Pilates</h3><p>Reformer and a strong core. Better posture after just one month.</p></div>
+  <div class="cc rv"><span class="lv">Pregnancy</span><svg viewBox="0 0 96 96"><circle cx="44" cy="22" r="9" fill="#b0606f"/><path d="M44 34c-8 0-12 8-12 18v30h20V66c10 0 16-6 16-14s-8-14-16-14c-2-2-4-4-8-4z" fill="#b0606f"/></svg><h3>Prenatal yoga</h3><p>Gentle, safe practice for every stage, with a focus on breathing.</p></div>
+  <div class="cc rv"><span class="lv">20 min</span><svg viewBox="0 0 96 96"><g fill="none" stroke="#6b7a4f" stroke-width="5" stroke-linecap="round"><circle cx="48" cy="48" r="10"/><circle cx="48" cy="48" r="22" opacity=".6"/><circle cx="48" cy="48" r="34" opacity=".3"/></g></svg><h3>Meditation</h3><p>Twenty minutes of quiet in the middle of the week. No experience needed.</p></div>
+ </div>
+</div></section>
+
+<svg class="wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40c240 50 480-40 720 0s480 50 720 0v40H0z" fill="#fbf6ee"/></svg>
+<section class="sc" id="schedule"><div class="w">
+ <div class="hh rv"><h2 class="am">Schedule</h2><p>Pick a day and see what’s waiting for you</p></div>
+ <div class="days" id="days"></div>
+ <div class="list" id="list"></div>
+</div></section>
+<svg class="wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true" style="transform:scaleY(-1)"><path d="M0 40c240 50 480-40 720 0s480 50 720 0v40H0z" fill="#fbf6ee"/></svg>
+
+<section class="pr" id="pricing"><div class="w">
+ <div class="hh rv"><h2 class="am">Choose a plan</h2>
+  <div class="tog"><span>Monthly</span><button class="sw" id="sw" aria-label="Switch plan"><i></i></button><span>Yearly</span><span class="save">Save 20%</span></div></div>
+ <div class="pg">
+  <div class="pc rv"><h3>Class pass</h3><div class="p"><span data-m="550" data-y="550">550</span><small>₪</small></div><div class="per">10 entries</div><ul><li>Valid for 4 months</li><li>All class types</li><li>Can be shared with a friend</li></ul><a class="btn o" href="#join">Choose</a></div>
+  <div class="pc hot rv"><h3>Unlimited membership</h3><div class="p"><span data-m="420" data-y="336">420</span><small>₪</small></div><div class="per" data-pm="per month" data-py="per month, billed yearly">per month</div><ul><li>All classes, all week</li><li>Freeze up to one month a year</li><li>Discounted workshops</li></ul><a class="btn" href="#join">Choose</a></div>
+  <div class="pc rv"><h3>Twice a week</h3><div class="p"><span data-m="320" data-y="256">320</span><small>₪</small></div><div class="per">per month</div><ul><li>8 classes a month</li><li>A reserved regular spot</li><li>Personal mat at the studio</li></ul><a class="btn o" href="#join">Choose</a></div>
+ </div>
+</div></section>
+
+<section class="te" id="team"><div class="w">
+ <div class="hh rv"><h2 class="am">Our teachers</h2><p>Six certified teachers, each with her own style</p></div>
+ <div class="tg2">
+  <div class="tt rv"><div class="av"><div class="bl" style="background:#e39a75"></div><svg viewBox="0 0 160 160"><rect width="160" height="160" fill="#f7d9c6"/><path d="M30 160c0-40 22-60 50-60s50 20 50 60z" fill="#c96f4a"/><circle cx="80" cy="72" r="28" fill="#e8b896"/><path d="M52 74c-4-34 20-44 34-42 22 2 30 20 26 40-6-16-20-22-34-20-12 2-20 10-26 22z" fill="#5a3a2a"/><circle cx="80" cy="36" r="12" fill="#5a3a2a"/></svg></div><h3>Noa</h3><p>Vinyasa · 9 years</p></div>
+  <div class="tt rv"><div class="av"><div class="bl" style="background:#a9b78f;animation-delay:-3s"></div><svg viewBox="0 0 160 160"><rect width="160" height="160" fill="#dfe5cf"/><path d="M30 160c0-40 22-60 50-60s50 20 50 60z" fill="#6b7a4f"/><circle cx="80" cy="72" r="28" fill="#c99872"/><path d="M50 80c-6-40 16-52 32-50 24 2 32 24 28 50 6 20 4 40-4 50-4-20-6-40-6-50-8-14-24-18-36-14-6 14-8 30-10 44-6-10-6-20-4-30z" fill="#1f1a17"/></svg></div><h3>Maya</h3><p>Hatha & Yin · 12 years</p></div>
+  <div class="tt rv"><div class="av"><div class="bl" style="background:#d9e4e8;animation-delay:-6s"></div><svg viewBox="0 0 160 160"><rect width="160" height="160" fill="#d9e4e8"/><path d="M30 160c0-40 22-60 50-60s50 20 50 60z" fill="#8a7ba8"/><circle cx="80" cy="72" r="28" fill="#f0cdb0"/><path d="M52 70c0-26 14-40 30-40s30 12 28 36c-6-12-18-18-30-18s-22 8-28 22z" fill="#c9a24a"/></svg></div><h3>Shira</h3><p>Pilates · 7 years</p></div>
+  <div class="tt rv"><div class="av"><div class="bl" style="background:#ead2d8;animation-delay:-8s"></div><svg viewBox="0 0 160 160"><rect width="160" height="160" fill="#ead2d8"/><path d="M30 160c0-40 22-60 50-60s50 20 50 60z" fill="#b0606f"/><circle cx="80" cy="72" r="28" fill="#dba987"/><path d="M50 74c-2-30 14-44 32-42 20 2 30 18 28 40-4-12-14-20-28-20-14 0-26 10-32 22zM54 78c-4 20-2 36-10 44M106 78c4 20 2 36 10 44" fill="#7a3b26" stroke="#7a3b26" stroke-width="8" stroke-linecap="round"/></svg></div><h3>Tal</h3><p>Prenatal yoga · 10 years</p></div>
+ </div>
+</div></section>
+
+<section class="lv2"><div class="w">
+ <div class="hh rv"><h2 class="am">What they say about us</h2></div>
+ <div class="ms">
+  <div class="q rv"><p>"After a year at Tnua my back doesn’t hurt, and my week is calmer."</p><div class="who"><i>O</i><div><b>Orit N.</b><br><small>Member since 2024</small></div></div></div>
+  <div class="q big rv"><p>"The small groups make all the difference. I feel seen."</p><div class="who"><i style="background:#fff3;color:#fff">T</i><div><b>Tal M.</b></div></div></div>
+  <div class="q rv"><p>"The prenatal yoga classes were exactly what I needed. Breathing, quiet and new friends."</p><div class="who"><i>H</i><div><b>Hila S.</b><br><small>Prenatal yoga</small></div></div></div>
+  <div class="q rv"><p>"I never thought I’d enjoy Pilates. Now I never skip a class."</p><div class="who"><i>R</i><div><b>Ronit L.</b></div></div></div>
+  <div class="q rv"><p>"A clean, bright studio and amazing teachers. The best in town."</p><div class="who"><i>D</i><div><b>Dana K.</b></div></div></div>
+  <div class="q rv"><p>"Tuesday’s meditation has become the most important hour of my week."</p><div class="who"><i>M</i><div><b>Michal B.</b></div></div></div>
+ </div>
+ <p style="text-align:center;font-size:13px;color:var(--muted)">* Sample reviews</p>
+</div></section>
+
+<section class="jn" id="join"><div class="w"><div class="jb rv">
+ <div><h2>First class for ₪39</h2><p>Leave your details, choose a class, and we’ll send a confirmation and a reminder. A mat, water and a towel are waiting for you here.</p><p style="margin-top:16px">📍 5 HaAlon St., Kfar Saba</p></div>
+ <form data-demo><input required placeholder="Your name"><input required type="tel" placeholder="Phone"><select><option>Vinyasa</option><option>Hatha</option><option>Yin</option><option>Pilates</option><option>Prenatal yoga</option><option>Meditation</option></select><button class="btn" type="submit">Reserve a spot</button></form>
+</div></div></section>
+</main>
+<footer>© Tnua Studio (fictional sample business) · Design & development <a href="https://hngproduction.com/#en">H&amp;G Productions</a></footer>
+<script>
+(function(){
+var D=[['Sun','14.12',[['07:00','Vinyasa','Noa','m'],['18:30','Hatha yoga','Maya','e'],['20:00','Yin yoga','Maya','e']]],['Mon','15.12',[['08:00','Reformer Pilates','Shira','m',1],['19:00','Vinyasa','Noa','a']]],['Tue','16.12',[['07:00','Hatha yoga','Maya','e'],['18:30','Reformer Pilates','Shira','m'],['20:00','Meditation','Noa','e']]],['Wed','17.12',[['09:30','Prenatal yoga','Tal','e'],['19:00','Vinyasa','Noa','m',1]]],['Thu','18.12',[['07:00','Reformer Pilates','Shira','a'],['18:30','Yin yoga','Maya','e']]],['Fri','19.12',[['08:30','Vinyasa','Noa','m'],['10:00','Hatha yoga','Maya','e']]]];
+var L={e:'Beginners',m:'Intermediate',a:'Advanced'};
+var dd=document.getElementById('days'),ls=document.getElementById('list');
+function show(i){dd.querySelectorAll('button').forEach(function(b,n){b.classList.toggle('on',n===i)});ls.innerHTML=D[i][2].map(function(c){return '<div class="cls"><time>'+c[0]+'</time><div><b>'+c[1]+'</b><span>with '+c[2]+' · 60 min</span></div><span class="tg '+c[3]+'">'+L[c[3]]+'</span>'+(c[4]?'<a class="full">Full</a>':'<a href="#join">Sign up</a>')+'</div>';}).join('');}
+D.forEach(function(d,i){var b=document.createElement('button');b.innerHTML='<b>'+d[0]+'</b><small>'+d[1]+'</small>';b.onclick=function(){show(i)};dd.appendChild(b);});show(0);
+var sw=document.getElementById('sw'),y=false;sw.onclick=function(){y=!y;sw.classList.toggle('y',y);document.querySelectorAll('.pc .p span').forEach(function(s){s.textContent=y?s.dataset.y:s.dataset.m});var p=document.querySelector('[data-pm]');p.textContent=y?p.dataset.py:p.dataset.pm;};
+})();
+</script>
+<a class="hg-wa" href="https://wa.me/972526552657?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%A8%D7%90%D7%99%D7%AA%D7%99%20%D7%90%D7%AA%20%D7%94%D7%90%D7%AA%D7%A8%20%D7%9C%D7%93%D7%95%D7%92%D7%9E%D7%94%20%D7%A9%D7%9C%20%D7%A1%D7%98%D7%95%D7%93%D7%99%D7%95%20%D7%AA%D7%A0%D7%95%D7%A2%D7%94%20%D7%91%D7%90%D7%AA%D7%A8%20H%26G%20Productions%20%D7%95%D7%90%D7%A0%D7%99%20%D7%A8%D7%95%D7%A6%D7%94%20%D7%90%D7%AA%D7%A8%20%D7%9B%D7%96%D7%94%20%D7%9C%D7%A2%D7%A1%D7%A7%20%D7%A9%D7%9C%D7%99" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.3a9.7 9.7 0 0 0-8.4 14.6L2.3 21.7l4.9-1.3A9.7 9.7 0 1 0 12 2.3z" fill="#fff"/><path d="M8.6 7.2c.2-.4.4-.4.7-.4h.5c.2 0 .4 0 .6.5l.7 1.7c.1.2.1.4 0 .6l-.4.6c-.1.2-.2.3 0 .6.6 1 1.4 1.8 2.4 2.4.3.2.5.1.6 0l.6-.7c.2-.2.4-.2.6-.1l1.7.8c.2.1.4.2.4.4 0 .5-.1 1.2-.6 1.6-.5.4-1.2.7-2 .6-1.6-.3-3.4-1.3-4.7-2.7-1.2-1.3-2.1-2.9-2.2-4.2 0-.6.2-1.2.5-1.7z" fill="#25d366"/></svg></a>
+<div class="hg-toast" id="hgToast"></div>
+<script>
+document.documentElement.classList.add('js');
+(function(){
+var els=document.querySelectorAll('.rv');
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.remove('pre');io.unobserve(e.target);}});},{threshold:.1});
+els.forEach(function(el){if(el.getBoundingClientRect().top>innerHeight){el.classList.add('pre');io.observe(el);}});}
+var t=document.getElementById('hgToast'),tm;
+window.hgToast=function(){t.innerHTML='This is a sample site, so nothing is sent. On your real site, inquiries go straight to your email and WhatsApp. <a href="https://hngproduction.com/#en">Want a site like this?</a>';t.classList.add('on');clearTimeout(tm);tm=setTimeout(function(){t.classList.remove('on')},6500);};
+document.querySelectorAll('form[data-demo]').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();hgToast();});});
+document.querySelectorAll('[data-menu]').forEach(function(b){b.addEventListener('click',function(){document.body.classList.toggle('menu-open');});});
+document.querySelectorAll('[data-close]').forEach(function(a){a.addEventListener('click',function(){document.body.classList.remove('menu-open');});});
+})();
+</script>
+</body></html>

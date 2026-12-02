@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Boneh Bayit · Renovations & Construction · Sample Site</title>
+<meta name="description" content="A sample site built by H&amp;G Productions. The business and details are fictional.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Karantina:wght@400;700&family=Heebo:wght@400;500;700;800;900&family=Heebo:wght@500;700&display=swap">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;overflow-x:clip}body{-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}svg{display:block}button{font:inherit;cursor:pointer}
+input,select,textarea{font:inherit}
+.hg-demo{background:#0b0f1f;color:#e8ecff;font:500 13.5px/1.4 'Heebo',system-ui,sans-serif;text-align:center;padding:8px 14px;position:relative;z-index:200}
+.hg-demo a{color:#5fd6ff;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.hg-wa{position:fixed;bottom:20px;right:20px;z-index:190;width:60px;height:60px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 12px 30px -8px rgba(0,0,0,.45);animation:hgp 2.6s infinite}
+.hg-wa svg{width:32px;height:32px}
+@keyframes hgp{0%{box-shadow:0 0 0 0 rgba(37,211,102,.55)}70%{box-shadow:0 0 0 18px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+.hg-toast{position:fixed;bottom:96px;right:50%;transform:translate(50%,30px);opacity:0;pointer-events:none;z-index:210;background:#0b0f1f;color:#fff;font:500 15px/1.5 'Heebo',sans-serif;padding:14px 20px;border-radius:14px;max-width:min(92vw,460px);text-align:center;box-shadow:0 20px 50px -15px rgba(0,0,0,.5);transition:.35s}
+.hg-toast.on{opacity:1;transform:translate(50%,0);pointer-events:auto}.hg-toast a{color:#5fd6ff;font-weight:700}
+.rv{transition:opacity .8s ease,transform .8s ease}.js .rv.pre{opacity:0;transform:translateY(28px)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<style>
+:root{--ink:#16191c;--ink2:#22272b;--y:#f5b700;--con:#ecebe6;--bp:#1d4e89;--muted:#6b7177}
+body{background:var(--con);color:var(--ink);font:400 17px/1.65 'Heebo',sans-serif}
+.w{max-width:1260px;margin:auto;padding-inline:22px}
+.k{font-family:'Karantina',sans-serif;font-weight:700;line-height:.9;letter-spacing:.01em}
+.haz{height:12px;background:repeating-linear-gradient(-45deg,var(--y) 0 18px,var(--ink) 18px 36px)}
+.hd{background:var(--ink);color:#fff;position:sticky;top:0;z-index:50}
+.hd .w{display:flex;align-items:stretch;height:78px;gap:34px}
+.logo{display:flex;align-items:center;gap:12px;background:var(--y);color:var(--ink);padding:0 22px;margin-inline-start:-22px}
+.logo b{font-family:'Karantina';font-size:44px;line-height:1}.logo svg{width:34px;height:34px}
+.hd nav{display:flex;align-items:center;gap:28px;font-weight:700;font-size:15px}.hd nav a{opacity:.75}.hd nav a:hover{opacity:1;color:var(--y)}
+.ph{margin-inline-start:auto;display:flex;align-items:center;gap:12px}
+.ph small{display:block;font-size:12px;opacity:.6;line-height:1}.ph b{font-size:22px;font-weight:900;direction:ltr;display:block}
+.ph .ic{width:46px;height:46px;border:2px solid var(--y);display:grid;place-items:center;color:var(--y)}
+.burger{display:none;background:var(--y);border:0;width:52px;margin-block:13px;margin-inline-start:auto}
+.mob{display:none}
+/* hero */
+.hero{background:var(--ink);color:#fff;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(#ffffff0d 1px,transparent 1px),linear-gradient(90deg,#ffffff0d 1px,transparent 1px);background-size:40px 40px}
+.hero::after{content:"";position:absolute;top:0;bottom:0;right:0;width:42%;background:var(--y);clip-path:polygon(28% 0,100% 0,100% 100%,0 100%)}
+.hero .w{position:relative;z-index:2;display:grid;grid-template-columns:1.15fr .85fr;gap:50px;padding-block:80px 90px;align-items:center}
+.lbl{display:inline-flex;gap:10px;align-items:center;font-weight:800;font-size:14px;letter-spacing:.12em;color:var(--y)}
+.lbl::before{content:"";width:34px;height:3px;background:var(--y)}
+.hero h1{font-size:clamp(80px,11vw,170px);margin-top:16px}
+.hero h1 span{color:var(--y);display:block}
+.hero p{font-size:19px;opacity:.8;max-width:520px;margin-top:18px}
+.hero .bs{display:flex;gap:14px;margin-top:32px;flex-wrap:wrap}
+.bt{display:inline-flex;align-items:center;gap:10px;padding:17px 30px;font-weight:900;font-size:16px;border:3px solid var(--y);transition:.2s}
+.bt.y{background:var(--y);color:var(--ink)}.bt.y:hover{background:#fff;border-color:#fff}.bt.o{color:#fff}.bt.o:hover{background:var(--y);color:var(--ink)}
+.calc{background:#fff;color:var(--ink);padding:30px;box-shadow:16px 16px 0 var(--ink2);position:relative}
+.calc::before{content:"Estimate calculator";position:absolute;top:-16px;left:24px;background:var(--ink);color:var(--y);font-weight:800;font-size:13px;padding:6px 12px;letter-spacing:.08em}
+.calc h3{font-size:24px;font-weight:900}
+.calc label{display:block;font-weight:700;font-size:14px;margin:18px 0 8px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opts button{background:var(--con);border:2px solid transparent;padding:12px 8px;font-weight:700;font-size:15px;display:flex;gap:8px;align-items:center;justify-content:center}
+.opts button.on{border-color:var(--ink);background:var(--y)}
+.rg{display:flex;align-items:center;gap:14px}.rg input{flex:1;accent-color:var(--ink)}.rg output{font-weight:900;font-size:20px;min-width:70px;text-align:right}
+.tier{display:flex;gap:0;border:2px solid var(--ink)}.tier button{flex:1;background:#fff;border:0;padding:10px;font-weight:700}.tier button.on{background:var(--ink);color:var(--y)}
+.res{margin-top:22px;background:var(--ink);color:#fff;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.res small{opacity:.7;font-size:13px}.res b{font-family:'Karantina';font-size:44px;color:var(--y);line-height:1;direction:ltr}
+.calc .note{font-size:12.5px;color:var(--muted);margin-top:10px}
+.calc .bt{width:100%;justify-content:center;margin-top:12px}
+/* numbers */
+.nums{background:var(--y)}.nums .w{display:grid;grid-template-columns:repeat(4,1fr)}
+.nums div{padding:34px 20px;border-right:3px solid var(--ink)}.nums div:last-child{border-right:0}
+.nums b{font-family:'Karantina';font-size:76px;display:block;line-height:.85;direction:ltr;text-align:left}.nums span{font-weight:700}
+/* before after */
+.ba{padding:110px 0}
+.ttl{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:40px;flex-wrap:wrap}
+.ttl h2{font-size:clamp(60px,7vw,100px)}.ttl p{max-width:420px;color:var(--muted)}
+.cmp{position:relative;aspect-ratio:16/8;overflow:hidden;border:6px solid var(--ink);user-select:none}
+.cmp svg{position:absolute;inset:0;width:100%;height:100%}
+.cmp .aft{clip-path:inset(0 50% 0 0)}
+.cmp .bar{position:absolute;top:0;bottom:0;right:50%;width:6px;margin-right:-3px;background:var(--y);pointer-events:none}
+.cmp .bar i{position:absolute;top:50%;right:50%;transform:translate(50%,-50%);width:64px;height:64px;background:var(--y);border:4px solid var(--ink);display:grid;place-items:center;font-style:normal;font-weight:900;font-size:20px}
+.cmp input{position:absolute;inset:0;width:100%;opacity:0;cursor:ew-resize;height:100%}
+.cmp .t{position:absolute;top:20px;background:var(--ink);color:#fff;font-weight:900;padding:8px 16px;font-size:15px}.cmp .t.l{right:20px;background:var(--y);color:var(--ink)}.cmp .t.r{left:20px}
+/* services rows */
+.sv{background:#fff;padding:110px 0}
+.srow{display:grid;grid-template-columns:110px 1fr 1fr 60px;gap:30px;align-items:center;padding:30px 0;border-top:3px solid var(--ink);transition:.3s}
+.srow:last-child{border-bottom:3px solid var(--ink)}
+.srow .n{font-family:'Karantina';font-size:80px;line-height:.8;color:transparent;-webkit-text-stroke:2px var(--ink)}
+.srow h3{font-family:'Karantina';font-size:58px;line-height:.9}.srow p{color:var(--muted)}
+.srow .ar{width:60px;height:60px;border:3px solid var(--ink);display:grid;place-items:center;font-size:24px;transition:.3s}
+.srow:hover{background:var(--y);padding-inline:20px}.srow:hover .n{color:var(--ink)}.srow:hover .ar{background:var(--ink);color:var(--y);transform:rotate(-45deg)}
+/* timeline */
+.pr{background:var(--ink);color:#fff;padding:110px 0}
+.pr .w{display:grid;grid-template-columns:.8fr 1.2fr;gap:70px}
+.pr h2{font-size:clamp(60px,7vw,100px);position:sticky;top:110px}
+.pr h2 span{color:var(--y)}
+.tl{list-style:none;position:relative;padding-left:50px}
+.tl::before{content:"";position:absolute;left:15px;top:10px;bottom:10px;width:4px;background:repeating-linear-gradient(var(--y) 0 14px,transparent 14px 22px)}
+.tl li{position:relative;padding-bottom:50px}
+.tl li::before{content:attr(data-n);position:absolute;left:-50px;top:0;width:34px;height:34px;background:var(--y);color:var(--ink);display:grid;place-items:center;font-weight:900}
+.tl h3{font-size:26px;font-weight:900}.tl p{opacity:.75;margin-top:6px}.tl .d{display:inline-block;margin-top:10px;border:1px solid #ffffff40;padding:4px 12px;font-size:13.5px;font-weight:700;color:var(--y)}
+/* projects */
+.pj{padding:110px 0}
+.flt{display:flex;gap:8px;flex-wrap:wrap}.flt button{background:none;border:3px solid var(--ink);padding:10px 20px;font-weight:800}.flt button.on{background:var(--ink);color:var(--y)}
+.pg{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:30px}
+.pc{background:#fff;transition:.3s}.pc.hide{display:none}
+.pc .im{aspect-ratio:4/3;position:relative;overflow:hidden}.pc .im svg{width:100%;height:100%;transition:.5s}.pc:hover .im svg{transform:scale(1.06)}
+.pc .im span{position:absolute;top:14px;left:14px;background:var(--y);font-weight:900;font-size:13px;padding:4px 10px}
+.pc .bd{padding:18px 20px;display:flex;justify-content:space-between;gap:10px;align-items:center;border-top:4px solid var(--ink)}
+.pc h3{font-weight:900;font-size:19px}.pc small{color:var(--muted)}.pc em{font-style:normal;font-weight:900}
+/* reviews */
+.rv2{padding:0 0 110px}.rg2{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.rc{background:#fff;padding:30px;border-left:8px solid var(--y)}.rc .s{color:var(--y);font-size:20px;letter-spacing:3px}.rc p{margin-top:10px;font-size:18px}.rc b{display:block;margin-top:14px}.rc small{color:var(--muted)}
+/* cta */
+.cta{background:var(--y);padding:80px 0;position:relative}
+.cta .w{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.cta h2{font-size:clamp(64px,8vw,120px)}
+.cta form{background:var(--ink);padding:30px;display:grid;gap:12px}
+.cta input,.cta select,.cta textarea{background:#fff;border:0;padding:15px;font-size:16px;width:100%}.cta textarea{min-height:90px}
+.cta .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+footer{background:var(--ink);color:#9ba1a7;padding:34px 0;font-size:14.5px}footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}footer a{color:var(--y);font-weight:700}
+@media (max-width:1020px){.hd nav,.ph{display:none}.burger{display:block}
+body.menu-open .mob{display:flex}.mob{position:fixed;top:90px;inset-inline:0;bottom:0;z-index:60;background:var(--ink);flex-direction:column;padding:30px 22px;gap:4px}.mob a{font-family:'Karantina';font-size:54px;color:#fff;border-bottom:2px solid #ffffff20}.mob a.y{color:var(--y)}
+.hero::after{display:none}.hero .w{grid-template-columns:1fr}.nums .w{grid-template-columns:1fr 1fr}.nums div:nth-child(2){border-right:0}.nums div:nth-child(-n+2){border-bottom:3px solid var(--ink)}
+.srow{grid-template-columns:70px 1fr 50px}.srow p{grid-column:2/4}.srow .ar{grid-row:1;grid-column:3;width:50px;height:50px}.srow .n{font-size:60px}.srow h3{font-size:46px}
+.pr .w,.cta .w{grid-template-columns:1fr;gap:40px}.pr h2{position:static}.pg,.rg2{grid-template-columns:1fr 1fr}.cmp{aspect-ratio:4/3}}
+@media (max-width:600px){.pg,.rg2{grid-template-columns:1fr}.cta .two,.opts{grid-template-columns:1fr 1fr}.calc{box-shadow:8px 8px 0 var(--ink2);padding:24px 18px}.nums b{font-size:60px}.logo b{font-size:38px}}
+</style>
+</head>
+<body>
+<div class="hg-demo">A sample site built by <b>H&amp;G Productions</b> · The business and details are fictional · <a href="https://hngproduction.com/#en">Want a site like this for your business?</a> · <a href="./">עברית</a></div>
+<header class="hd"><div class="w">
+ <a class="logo" href="#top"><svg viewBox="0 0 34 34" fill="none" stroke="#16191c" stroke-width="3.4" stroke-linejoin="round"><path d="M3 16L17 4l14 12"/><path d="M7 13v17h20V13"/><path d="M14 30v-9h6v9"/></svg><b>Boneh Bayit</b></a>
+ <nav><a href="#calc">Calculator</a><a href="#ba">Before & after</a><a href="#services">Services</a><a href="#process">Process</a><a href="#projects">Projects</a></nav>
+ <div class="ph"><span class="ic">☎</span><span><small>Quote by phone</small><b>050-000-0000</b></span></div>
+ <button class="burger" data-menu aria-label="Menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#16191c" stroke-width="3"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+</div></header>
+<div class="haz"></div>
+<div class="mob"><a data-close href="#calc">Calculator</a><a data-close href="#ba">Before & after</a><a data-close href="#services">Services</a><a data-close href="#process">Process</a><a data-close href="#projects">Projects</a><a data-close class="y" href="#quote">Get a quote</a></div>
+
+<main id="top">
+<section class="hero" id="calc"><div class="w">
+ <div class="rv">
+  <span class="lbl">End-to-end renovations · since 2010</span>
+  <h1 class="k">We renovate.<span>Without the headache.</span></h1>
+  <p>Apartments, kitchens and bathrooms. A dedicated site manager, a detailed written quote and a schedule we stick to. And if we don’t, we pay.</p>
+  <div class="bs"><a class="bt y" href="#quote">Get a quote →</a><a class="bt o" href="#projects">Our projects</a></div>
+ </div>
+ <div class="calc rv">
+  <h3>How much will my renovation cost?</h3>
+  <label>Type of work</label>
+  <div class="opts" id="type"><button class="on" data-p="2200" data-a="80">🏠 Full renovation</button><button data-p="9000" data-a="12">🍳 Kitchen</button><button data-p="8500" data-a="6">🚿 Bathroom</button><button data-p="650" data-a="60">⬛ Flooring</button></div>
+  <label>Area in m²</label>
+  <div class="rg"><input dir="ltr" type="range" id="sqm" min="5" max="150" value="80"><output id="sqv">80 m²</output></div>
+  <label>Finish level</label>
+  <div class="tier" id="tier"><button data-m="0.85">Basic</button><button class="on" data-m="1">Standard</button><button data-m="1.35">Premium</button></div>
+  <div class="res"><div><small>Initial estimate</small><div style="font-weight:700">Including labor and materials</div></div><b id="out">₪0</b></div>
+  <p class="note">* Sample estimate only. The final price is set after a visit and measurement.</p>
+  <a class="bt y" href="#quote">Send me an exact quote</a>
+ </div>
+</div></section>
+
+<section class="nums"><div class="w">
+ <div><b>+350</b><span>Projects we’ve delivered</span></div><div><b>15</b><span>Years in the field</span></div><div><b>5</b><span>Years of written warranty</span></div><div><b>₪0</b><span>Extras charged mid-job</span></div>
+</div></section>
+
+<section class="ba" id="ba"><div class="w">
+ <div class="ttl rv"><h2 class="k">Before & after</h2><p>A kitchen in Givatayim: 6 weeks, from a closed wall to an open kitchen. Drag the yellow bar to see the difference.</p></div>
+ <div class="cmp rv" id="cmp">
+  <svg viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+   <rect width="1200" height="600" fill="#b5ae9f"/><rect y="440" width="1200" height="160" fill="#8c8474"/>
+   <g stroke="#7a7262" stroke-width="3"><path d="M0 470h1200M0 510h1200M0 550h1200M100 440v160M260 440v160M420 440v160M580 440v160M740 440v160M900 440v160M1060 440v160"/></g>
+   <path d="M210 90l30 60-20 40 26 50" stroke="#6b6354" stroke-width="4" fill="none"/>
+   <path d="M900 130l-20 50 24 30-14 60" stroke="#6b6354" stroke-width="4" fill="none"/>
+   <rect x="140" y="250" width="560" height="190" fill="#9e9686" stroke="#5c5548" stroke-width="5"/>
+   <g fill="#c9c2b2" stroke="#5c5548" stroke-width="4"><rect x="160" y="300" width="120" height="120"/><rect x="300" y="300" width="120" height="120"/><rect x="440" y="300" width="120" height="120"/></g>
+   <rect x="140" y="80" width="560" height="110" fill="#a69e8e" stroke="#5c5548" stroke-width="5"/>
+   <path d="M280 80v110M420 80v110M560 80v110" stroke="#5c5548" stroke-width="4"/>
+   <rect x="800" y="120" width="220" height="180" fill="#c3cdd1" stroke="#5c5548" stroke-width="8"/><path d="M910 120v180M800 210h220" stroke="#5c5548" stroke-width="6"/>
+   <circle cx="600" cy="40" r="16" fill="#e6e0cc"/><path d="M600 0v24" stroke="#5c5548" stroke-width="3"/>
+   <g fill="#5c5548" opacity=".3"><circle cx="350" cy="230" r="30"/><circle cx="980" cy="380" r="40"/></g>
+  </svg>
+  <svg class="aft" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+   <rect width="1200" height="600" fill="#f4f1ea"/><rect y="440" width="1200" height="160" fill="#d9c3a2"/>
+   <g stroke="#c8ae88" stroke-width="2"><path d="M0 480h1200M0 520h1200M0 560h1200"/></g>
+   <rect x="140" y="80" width="600" height="110" fill="#1f3b4d"/><path d="M290 80v110M440 80v110M590 80v110" stroke="#16303f" stroke-width="3"/>
+   <g fill="#d4a857"><rect x="270" y="125" width="10" height="24" rx="3"/><rect x="420" y="125" width="10" height="24" rx="3"/><rect x="570" y="125" width="10" height="24" rx="3"/></g>
+   <rect x="140" y="205" width="600" height="40" fill="#fff" opacity=".8"/><g fill="#e9e4da"><rect x="150" y="212" width="40" height="26"/><rect x="200" y="212" width="40" height="26"/><rect x="250" y="212" width="40" height="26"/></g>
+   <rect x="120" y="250" width="640" height="22" fill="#e8e5df"/>
+   <rect x="140" y="272" width="600" height="168" fill="#1f3b4d"/><path d="M290 272v168M440 272v168M590 272v168" stroke="#16303f" stroke-width="3"/>
+   <path d="M380 250v-60c0-20 30-20 30 0" stroke="#2b2b2b" stroke-width="7" fill="none"/>
+   <rect x="830" y="300" width="240" height="140" fill="#d4a857"/><rect x="810" y="285" width="280" height="22" fill="#e8e5df"/>
+   <g fill="#1f3b4d"><rect x="860" y="400" width="12" height="40"/><rect x="1030" y="400" width="12" height="40"/></g>
+   <g stroke="#2b2b2b" stroke-width="3"><path d="M900 0v120M1000 0v120"/></g><g fill="#2b2b2b"><path d="M880 120h40l10 30h-60z"/><path d="M980 120h40l10 30h-60z"/></g>
+   <g fill="#fff3c4" opacity=".45"><path d="M870 150l-30 130h120l-30-130z"/><path d="M970 150l-30 130h120l-30-130z"/></g>
+   <g fill="#5e8c61"><circle cx="1110" cy="250" r="24"/><circle cx="1130" cy="226" r="18"/></g><rect x="1096" y="250" width="40" height="36" fill="#fff"/>
+   <rect x="800" y="60" width="0" height="0"/>
+  </svg>
+  <div class="bar"><i>⇆</i></div><span class="t r">Before</span><span class="t l">After</span>
+  <input dir="ltr" type="range" min="0" max="100" value="50" aria-label="Before & after">
+ </div>
+</div></section>
+
+<section class="sv" id="services"><div class="w">
+ <div class="ttl rv"><h2 class="k">What we do</h2><p>One team for the whole job: contractor, electrician, plumber and carpenter. You don’t chase anyone.</p></div>
+ <div class="srow rv"><span class="n k">01</span><h3>Full apartment renovation</h3><p>From demolition to the final clean. Planning, electrical, plumbing, flooring, paint and finishing.</p><span class="ar">→</span></div>
+ <div class="srow rv"><span class="n k">02</span><h3>Kitchens</h3><p>Kitchen design, custom carpentry, stone countertops and lighting.</p><span class="ar">→</span></div>
+ <div class="srow rv"><span class="n k">03</span><h3>Bathrooms</h3><p>Waterproofing with a warranty, tiling and cladding, glass shower enclosures and sanitary fixtures.</p><span class="ar">→</span></div>
+ <div class="srow rv"><span class="n k">04</span><h3>Drywall & lighting</h3><p>Drop ceilings, niches, cornices and recessed lighting.</p><span class="ar">→</span></div>
+ <div class="srow rv"><span class="n k">05</span><h3>Flooring & parquet</h3><p>Large-format porcelain, wood parquet and SPC.</p><span class="ar">→</span></div>
+</div></section>
+
+<section class="pr" id="process"><div class="w">
+ <h2 class="k">How<br>it <span>works</span></h2>
+ <ol class="tl">
+  <li class="rv" data-n="1"><h3>We come to your home</h3><p>We measure, take photos and understand what you want. Free and with no commitment.</p><span class="d">Day 1</span></li>
+  <li class="rv" data-n="2"><h3>A detailed quote</h3><p>Every item priced. What’s written is what you pay.</p><span class="d">Within 3 days</span></li>
+  <li class="rv" data-n="3"><h3>Contract & schedule</h3><p>A start date, a handover date and compensation for every day of delay.</p><span class="d">Before we start</span></li>
+  <li class="rv" data-n="4"><h3>Work with updates</h3><p>One site manager and photos from the site on WhatsApp every day.</p><span class="d">4–10 weeks</span></li>
+  <li class="rv" data-n="5"><h3>Handover & warranty</h3><p>We go over every detail together and you get a 5-year warranty certificate.</p><span class="d">Handover day</span></li>
+ </ol>
+</div></section>
+
+<section class="pj" id="projects"><div class="w">
+ <div class="ttl rv"><h2 class="k">Recent projects</h2><div class="flt"><button class="on" data-f="all">All</button><button data-f="k">Kitchens</button><button data-f="b">Bathrooms</button><button data-f="h">Apartments</button></div></div>
+ <div class="pg">
+  <div class="pc rv" data-c="k"><div class="im"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><rect width="400" height="300" fill="#efe9df"/><rect y="230" width="400" height="70" fill="#c9a77a"/><rect x="40" y="40" width="200" height="60" fill="#3d5a40"/><rect x="40" y="130" width="200" height="100" fill="#3d5a40"/><rect x="30" y="122" width="220" height="10" fill="#fff"/><rect x="270" y="150" width="100" height="80" fill="#fff" stroke="#3d5a40" stroke-width="4"/><path d="M300 0v80M340 0v80" stroke="#222" stroke-width="2"/><circle cx="300" cy="90" r="12" fill="#d4a857"/><circle cx="340" cy="90" r="12" fill="#d4a857"/></svg><span>Kitchen</span></div><div class="bd"><div><h3>Olive green kitchen</h3><small>Givatayim · 5 weeks</small></div><em>→</em></div></div>
+  <div class="pc rv" data-c="b"><div class="im"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><rect width="400" height="300" fill="#e7ecef"/><g stroke="#cfd7dc" stroke-width="2"><path d="M0 50h400M0 100h400M0 150h400M0 200h400M80 0v300M160 0v300M240 0v300M320 0v300"/></g><rect x="40" y="60" width="140" height="200" fill="#bcd3dd" opacity=".5" stroke="#8aa" stroke-width="3"/><path d="M110 70v40" stroke="#555" stroke-width="5"/><circle cx="110" cy="116" r="14" fill="#555"/><rect x="230" y="160" width="130" height="60" fill="#fff" stroke="#999" stroke-width="3"/><rect x="250" y="60" width="90" height="80" rx="40" fill="#fff" stroke="#c9a77a" stroke-width="5"/></svg><span>Bathroom</span></div><div class="bd"><div><h3>Walk-in shower</h3><small>Holon · 12 days</small></div><em>→</em></div></div>
+  <div class="pc rv" data-c="h"><div class="im"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><rect width="400" height="300" fill="#f3efe8"/><rect y="220" width="400" height="80" fill="#b89068"/><rect x="250" y="40" width="120" height="140" fill="#cfe3ec" stroke="#fff" stroke-width="8"/><rect x="40" y="150" width="190" height="70" rx="14" fill="#5a6e8c"/><rect x="40" y="130" width="190" height="40" rx="14" fill="#6c82a3"/><circle cx="90" cy="70" r="30" fill="#f5b700" opacity=".7"/><path d="M260 220l14-40h60l14 40" fill="#5e8c61"/></svg><span>Apartment</span></div><div class="bd"><div><h3>4-room apartment</h3><small>Ramat Gan · 9 weeks</small></div><em>→</em></div></div>
+  <div class="pc rv" data-c="b"><div class="im"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><rect width="400" height="300" fill="#2f3437"/><rect x="60" y="150" width="280" height="90" rx="40" fill="#f4f1ea"/><path d="M300 150v-80c0-20 30-20 30 0" stroke="#d4a857" stroke-width="7" fill="none"/><rect x="0" y="240" width="400" height="60" fill="#1f2326"/></svg><span>Bathroom</span></div><div class="bd"><div><h3>Dark bathroom</h3><small>Herzliya · 3 weeks</small></div><em>→</em></div></div>
+  <div class="pc rv" data-c="k"><div class="im"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><rect width="400" height="300" fill="#fbf8f3"/><rect y="220" width="400" height="80" fill="#e6dccb"/><rect x="100" y="150" width="200" height="70" fill="#fff" stroke="#ddd" stroke-width="3"/><rect x="90" y="140" width="220" height="14" fill="#2b2b2b"/><g stroke="#2b2b2b" stroke-width="2"><path d="M150 0v70M250 0v70"/></g><path d="M134 70h32l6 22h-44zM234 70h32l6 22h-44z" fill="#2b2b2b"/><rect x="20" y="40" width="60" height="180" fill="#fff" stroke="#ddd" stroke-width="3"/><rect x="320" y="40" width="60" height="180" fill="#fff" stroke="#ddd" stroke-width="3"/></svg><span>Kitchen</span></div><div class="bd"><div><h3>White kitchen with an island</h3><small>Rishon LeZion · 6 weeks</small></div><em>→</em></div></div>
+  <div class="pc rv" data-c="h"><div class="im"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><rect width="400" height="300" fill="#e9eef2"/><rect y="0" width="400" height="40" fill="#fff"/><g fill="#fff3c4"><circle cx="100" cy="40" r="8"/><circle cx="200" cy="40" r="8"/><circle cx="300" cy="40" r="8"/></g><rect y="230" width="400" height="70" fill="#a8acb0"/><rect x="60" y="90" width="120" height="140" fill="#fff"/><rect x="220" y="120" width="130" height="110" fill="#c9a77a"/><circle cx="285" cy="100" r="26" fill="#5e8c61"/></svg><span>Apartment</span></div><div class="bd"><div><h3>Drywall ceilings & lighting</h3><small>Tel Aviv · 2 weeks</small></div><em>→</em></div></div>
+ </div>
+</div></section>
+
+<section class="rv2"><div class="w"><div class="rg2">
+ <div class="rc rv"><div class="s">★★★★★</div><p>"We renovated a whole apartment and they kept to the schedule to the day. Rare in this industry."</p><b>Avi & Naama S.</b><small>Ramat Gan</small></div>
+ <div class="rc rv"><div class="s">★★★★★</div><p>"The kitchen came out exactly like the rendering. Clean, organized work."</p><b>Rachel K.</b><small>Givatayim</small></div>
+ <div class="rc rv"><div class="s">★★★★★</div><p>"A clear quote, no extras along the way. Highly recommend."</p><b>Gil A.</b><small>Holon</small></div>
+</div><p style="font-size:13px;color:var(--muted);margin-top:16px">* Sample reviews and projects</p></div></section>
+
+<div class="haz"></div>
+<section class="cta" id="quote"><div class="w">
+ <h2 class="k">Ready<br>to renovate?</h2>
+ <form data-demo>
+  <div class="two"><input required placeholder="Full name"><input required type="tel" placeholder="Phone"></div>
+  <div class="two"><select><option>Full renovation</option><option>Kitchen</option><option>Bathroom</option><option>Flooring</option><option>Other</option></select><input placeholder="City"></div>
+  <textarea placeholder="Tell us briefly what you’d like to do"></textarea>
+  <button class="bt y" type="submit" style="justify-content:center">Send me a quote →</button>
+ </form>
+</div></section>
+</main>
+<footer><div class="w"><span>© Boneh Bayit Renovations (fictional sample business) · Industrial Zone, Holon</span><span>Design & development: <a href="https://hngproduction.com/#en">H&amp;G Productions</a></span></div></footer>
+<script>
+(function(){
+var type=document.getElementById('type'),tier=document.getElementById('tier'),sq=document.getElementById('sqm'),out=document.getElementById('out'),sv=document.getElementById('sqv');
+function sel(g){g.querySelectorAll('button').forEach(function(b){b.onclick=function(){g.querySelectorAll('button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');if(b.dataset.a)sq.value=b.dataset.a;calc();};});}
+function calc(){var p=+type.querySelector('.on').dataset.p,m=+tier.querySelector('.on').dataset.m,a=+sq.value;sv.textContent=a+' m²';var v=p*a*m;var lo=Math.round(v*.9/1000)*1000,hi=Math.round(v*1.1/1000)*1000;out.textContent='₪'+lo.toLocaleString('en-US')+'–'+hi.toLocaleString('en-US');}
+sel(type);sel(tier);sq.oninput=calc;calc();
+var c=document.getElementById('cmp'),r=c.querySelector('input'),a=c.querySelector('.aft'),bar=c.querySelector('.bar');
+function u(){var v=r.value;a.style.clipPath='inset(0 '+(100-v)+'% 0 0)';bar.style.left=v+'%';}r.oninput=u;u();
+document.querySelectorAll('.flt button').forEach(function(b){b.onclick=function(){document.querySelectorAll('.flt button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');var f=b.dataset.f;document.querySelectorAll('.pc').forEach(function(p){p.classList.toggle('hide',f!=='all'&&p.dataset.c!==f);});};});
+})();
+</script>
+<a class="hg-wa" href="https://wa.me/972526552657?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%A8%D7%90%D7%99%D7%AA%D7%99%20%D7%90%D7%AA%20%D7%94%D7%90%D7%AA%D7%A8%20%D7%9C%D7%93%D7%95%D7%92%D7%9E%D7%94%20%D7%A9%D7%9C%20%D7%91%D7%95%D7%A0%D7%94%20%D7%91%D7%99%D7%AA%20%D7%A9%D7%99%D7%A4%D7%95%D7%A6%D7%99%D7%9D%20%D7%91%D7%90%D7%AA%D7%A8%20H%26G%20Productions%20%D7%95%D7%90%D7%A0%D7%99%20%D7%A8%D7%95%D7%A6%D7%94%20%D7%90%D7%AA%D7%A8%20%D7%9B%D7%96%D7%94%20%D7%9C%D7%A2%D7%A1%D7%A7%20%D7%A9%D7%9C%D7%99" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.3a9.7 9.7 0 0 0-8.4 14.6L2.3 21.7l4.9-1.3A9.7 9.7 0 1 0 12 2.3z" fill="#fff"/><path d="M8.6 7.2c.2-.4.4-.4.7-.4h.5c.2 0 .4 0 .6.5l.7 1.7c.1.2.1.4 0 .6l-.4.6c-.1.2-.2.3 0 .6.6 1 1.4 1.8 2.4 2.4.3.2.5.1.6 0l.6-.7c.2-.2.4-.2.6-.1l1.7.8c.2.1.4.2.4.4 0 .5-.1 1.2-.6 1.6-.5.4-1.2.7-2 .6-1.6-.3-3.4-1.3-4.7-2.7-1.2-1.3-2.1-2.9-2.2-4.2 0-.6.2-1.2.5-1.7z" fill="#25d366"/></svg></a>
+<div class="hg-toast" id="hgToast"></div>
+<script>
+document.documentElement.classList.add('js');
+(function(){
+var els=document.querySelectorAll('.rv');
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.remove('pre');io.unobserve(e.target);}});},{threshold:.1});
+els.forEach(function(el){if(el.getBoundingClientRect().top>innerHeight){el.classList.add('pre');io.observe(el);}});}
+var t=document.getElementById('hgToast'),tm;
+window.hgToast=function(){t.innerHTML='This is a sample site, so nothing is sent. On your real site, inquiries go straight to your email and WhatsApp. <a href="https://hngproduction.com/#en">Want a site like this?</a>';t.classList.add('on');clearTimeout(tm);tm=setTimeout(function(){t.classList.remove('on')},6500);};
+document.querySelectorAll('form[data-demo]').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();hgToast();});});
+document.querySelectorAll('[data-menu]').forEach(function(b){b.addEventListener('click',function(){document.body.classList.toggle('menu-open');});});
+document.querySelectorAll('[data-close]').forEach(function(a){a.addEventListener('click',function(){document.body.classList.remove('menu-open');});});
+})();
+</script>
+</body></html>

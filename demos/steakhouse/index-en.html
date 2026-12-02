@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gachelet | Luxury Steakhouse — Tel Aviv</title>
+<meta name="description" content="Gachelet — a luxury steakhouse in Tel Aviv. Cuts aged in our dry-aging chamber, an olive-wood grill, a wine cellar and a private room. Book online.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@300;400;600;800;900&family=Arimo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --char:#110D0C;
+    --char2:#1A1312;
+    --char3:#241A18;
+    --ox:#5B1414;
+    --ember:#E8631D;
+    --ember2:#FF9A3C;
+    --bone:#EEE4D4;
+    --bone-d:rgba(238,228,212,.6);
+    --bone-f:rgba(238,228,212,.12);
+    --serif:'Noto Serif',serif;
+    --sans:'Arimo',sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;overflow-x:clip}
+  body{font-family:var(--sans);background:var(--char);color:var(--bone);font-size:17px;line-height:1.75;overflow-x:clip}
+  a{color:inherit;text-decoration:none}
+  .wrap{width:min(1260px,90vw);margin-inline:auto}
+  h1,h2,h3{font-family:var(--serif);font-weight:900;line-height:1.05;letter-spacing:-.01em}
+  h2{font-size:clamp(44px,5.6vw,84px)}
+  h2 em{font-style:normal;color:var(--ember);font-weight:300}
+  .kick{display:inline-flex;align-items:center;gap:12px;font-size:13px;letter-spacing:.32em;color:var(--ember2);font-weight:600}
+  .kick::before,.kick::after{content:"";width:28px;height:1px;background:currentColor;opacity:.6}
+
+  /* grain overlay */
+  body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:200;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+  /* buttons — heat glow */
+  .btn{position:relative;display:inline-flex;align-items:center;gap:14px;padding:18px 36px;background:linear-gradient(180deg,#F07126,#C9480F);color:#fff;font-family:var(--sans);font-weight:700;font-size:15px;letter-spacing:.14em;border:0;cursor:pointer;transition:box-shadow .5s,transform .3s;box-shadow:0 0 0 rgba(232,99,29,0)}
+  .btn::after{content:"";position:absolute;inset:-1px;border:1px solid rgba(255,190,120,.5);pointer-events:none}
+  .btn:hover{box-shadow:0 0 40px rgba(232,99,29,.55),0 0 90px rgba(232,99,29,.25);transform:translateY(-2px)}
+  .btn.out{background:transparent;color:var(--bone)}
+  .btn.out::after{border-color:var(--bone-d)}
+  .btn.out:hover{color:var(--ember2);box-shadow:inset 0 0 30px rgba(232,99,29,.25)}
+
+  /* header */
+  header{position:fixed;inset:0 0 auto;z-index:60;transition:.5s}
+  header.s{background:rgba(17,13,12,.88);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--bone-f)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:92px}
+  .logo{display:flex;align-items:center;gap:14px}
+  .logo b{font-family:var(--serif);font-weight:900;font-size:32px;line-height:1;display:block}
+  .logo small{font-size:10px;letter-spacing:.4em;color:var(--bone-d)}
+  .menu{display:flex;gap:36px;font-size:14px;letter-spacing:.14em;font-weight:600}
+  .menu a{color:var(--bone-d);transition:.3s}
+  .menu a:hover{color:var(--ember2);text-shadow:0 0 14px rgba(232,99,29,.7)}
+  .burger{display:none;width:48px;height:48px;border:1px solid var(--bone-d);background:none;color:var(--bone);font-size:20px;cursor:pointer}
+
+  /* hero */
+  .hero{position:relative;height:clamp(680px,100vh,960px);overflow:hidden;display:grid;place-items:center;text-align:center}
+  .hero canvas{position:absolute;inset:0;width:100%;height:100%}
+  .fire{position:absolute;inset:auto -10% -30% -10%;height:70%;background:radial-gradient(ellipse 50% 60% at 50% 100%,rgba(255,120,40,.55),rgba(160,40,10,.35) 40%,transparent 72%);filter:blur(10px);animation:flick 3.2s ease-in-out infinite}
+  @keyframes flick{0%,100%{opacity:.85;transform:scaleY(1)}30%{opacity:1;transform:scaleY(1.05)}60%{opacity:.75;transform:scaleY(.97)}}
+  .vign{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,transparent 30%,rgba(17,13,12,.9) 85%)}
+  .heat{position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(255,140,60,.16),transparent 60%);pointer-events:none;transform:translate(50%,-50%);right:50%;top:50%;transition:left .6s ease-out,top .6s ease-out}
+  .hero-in{position:relative;z-index:3;padding:0 5vw}
+  .hero h1{font-size:clamp(64px,11vw,176px);margin:24px 0 10px;text-shadow:0 0 60px rgba(232,99,29,.35)}
+  .hero h1 span{display:block;font-weight:300;font-size:.42em;letter-spacing:.02em;color:var(--bone-d);margin-top:10px}
+  .hero p{max-width:540px;margin:18px auto 40px;color:var(--bone-d);font-size:19px}
+  .hero .acts{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+  .hero-foot{position:absolute;bottom:34px;inset-inline:0;z-index:3;display:flex;justify-content:space-between;padding:0 5vw;font-size:13px;letter-spacing:.2em;color:var(--bone-d)}
+  .hero-foot b{color:var(--ember2);font-weight:600}
+
+  section{padding:140px 0;position:relative}
+
+  /* intro */
+  .intro{display:grid;grid-template-columns:1fr 1fr;gap:90px;align-items:center}
+  .intro p.big{font-family:var(--serif);font-weight:300;font-size:clamp(24px,2.4vw,34px);line-height:1.55;margin-top:24px}
+  .intro p.big b{font-weight:800;color:var(--ember2)}
+  .nums{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:50px;border-top:1px solid var(--bone-f)}
+  .nums div{padding:26px 0 0}
+  .nums b{display:block;font-family:var(--serif);font-weight:900;font-size:52px;line-height:1}
+  .nums span{font-size:13px;letter-spacing:.14em;color:var(--bone-d)}
+  .plate{position:relative;aspect-ratio:1}
+  .plate svg{width:100%;height:100%}
+  .smoke path{animation:smoke 6s ease-in-out infinite;opacity:0}
+  .smoke path:nth-child(2){animation-delay:2s}.smoke path:nth-child(3){animation-delay:4s}
+  @keyframes smoke{0%{opacity:0;transform:translateY(20px)}30%{opacity:.5}100%{opacity:0;transform:translateY(-80px)}}
+
+  /* doneness */
+  .done{background:linear-gradient(180deg,var(--char),var(--char2) 30%,var(--char2) 70%,var(--char))}
+  .dn-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:80px;align-items:center;margin-top:70px}
+  .cut-stage{position:relative;aspect-ratio:1.25;border:1px solid var(--bone-f);background:radial-gradient(circle at 50% 45%,#2B1F1C,#120D0C 75%)}
+  .cut-stage svg{width:100%;height:100%}
+  .temp{position:absolute;top:24px;right:24px;text-align:right}
+  .temp b{display:block;font-family:var(--serif);font-weight:900;font-size:54px;line-height:1;color:var(--ember2);direction:ltr}
+  .temp small{font-size:12px;letter-spacing:.2em;color:var(--bone-d)}
+  .dn-name{font-family:var(--serif);font-weight:900;font-size:clamp(42px,4.4vw,64px);line-height:1;transition:color .6s}
+  .dn-sub{color:var(--bone-d);font-size:14px;letter-spacing:.24em;margin-top:6px}
+  .dn-desc{margin:24px 0 36px;color:var(--bone-d);min-height:84px}
+  .heatbar{position:relative;height:56px;margin-bottom:12px}
+  .heatbar .track{position:absolute;top:24px;inset-inline:0;height:8px;background:linear-gradient(to right,#B3263A,#D4566A 25%,#C98370 50%,#9A6A55 75%,#5E3F2F)}
+  .heatbar input{position:absolute;inset:0;width:100%;-webkit-appearance:none;appearance:none;background:transparent;cursor:grab}
+  .heatbar input::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:34px;border-radius:50%;background:var(--bone);border:6px solid var(--ember);box-shadow:0 0 24px rgba(232,99,29,.8)}
+  .heatbar input::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--bone);border:6px solid var(--ember);box-shadow:0 0 24px rgba(232,99,29,.8)}
+  .dn-labels{display:flex;justify-content:space-between;font-size:12px;letter-spacing:.1em;color:var(--bone-d)}
+  .chef{margin-top:34px;padding:20px 24px;border-inline-start:3px solid var(--ember);background:rgba(232,99,29,.06);font-family:var(--serif);font-size:17px}
+  .chef small{display:block;font-family:var(--sans);font-size:12px;letter-spacing:.2em;color:var(--ember2);margin-bottom:6px}
+
+  /* cuts map */
+  .cuts-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:60px;align-items:center;margin-top:60px}
+  .cow svg{width:100%;height:auto}
+  .cow .rg{fill:#2A1E1B;stroke:var(--bone-d);stroke-width:1.2;cursor:pointer;transition:fill .35s}
+  .cow .rg:hover{fill:#4A2A22}
+  .cow .rg.on{fill:var(--ember)}
+  .cow text{font-family:var(--sans);font-size:13px;font-weight:700;fill:var(--bone);pointer-events:none;letter-spacing:.06em}
+  .cutcard{border:1px solid var(--bone-f);padding:40px;position:relative;background:var(--char2)}
+  .cutcard::before{content:"";position:absolute;top:-1px;left:-1px;width:60px;height:3px;background:var(--ember)}
+  .cutcard .en{font-size:13px;letter-spacing:.3em;color:var(--ember2);font-weight:600}
+  .cutcard h3{font-size:46px;margin:6px 0 14px}
+  .cutcard p{color:var(--bone-d);min-height:84px}
+  .specs{display:grid;grid-template-columns:repeat(3,1fr);margin:24px 0 28px;border-block:1px solid var(--bone-f)}
+  .specs div{padding:16px 0;text-align:center;border-inline-start:1px solid var(--bone-f)}
+  .specs div:first-child{border:0}
+  .specs b{display:block;font-family:var(--serif);font-weight:900;font-size:26px}
+  .specs small{font-size:11px;letter-spacing:.14em;color:var(--bone-d)}
+  .cutcard .row{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+  .cutcard .pr{font-family:var(--serif);font-weight:900;font-size:40px}
+  .cutcard .pr small{font-family:var(--sans);font-size:13px;font-weight:400;color:var(--bone-d)}
+  .pair{margin-top:20px;font-size:14px;color:var(--bone-d)}
+  .pair b{color:var(--bone)}
+
+  /* aging */
+  .aging{background:var(--ox);overflow:hidden}
+  .aging::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 120px,rgba(0,0,0,.08) 120px 121px)}
+  .ag-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:80px;align-items:center;position:relative}
+  .ag-grid h2 em{color:var(--ember2)}
+  .locker{background:#0C0908;border:1px solid rgba(238,228,212,.18);padding:34px;font-family:var(--sans);box-shadow:0 40px 80px -40px #000}
+  .lk-top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--bone-f);padding-bottom:18px;margin-bottom:24px;font-size:12px;letter-spacing:.24em;color:var(--bone-d)}
+  .lk-top i{font-style:normal;color:#4ADE80;display:flex;align-items:center;gap:8px}
+  .lk-top i::before{content:"";width:8px;height:8px;border-radius:50%;background:#4ADE80;box-shadow:0 0 10px #4ADE80}
+  .lk-read{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:26px}
+  .lk-read div{border:1px solid var(--bone-f);padding:14px;text-align:center}
+  .lk-read b{display:block;font-family:'Courier New',monospace;font-size:28px;color:var(--ember2);direction:ltr}
+  .lk-read small{font-size:11px;letter-spacing:.14em;color:var(--bone-d)}
+  .days{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--bone-f);margin-bottom:24px}
+  .days button{background:none;border:0;border-inline-start:1px solid var(--bone-f);padding:16px 6px;color:var(--bone);font-family:var(--serif);font-weight:900;font-size:26px;cursor:pointer;transition:.3s;line-height:1.1}
+  .days button:first-child{border:0}
+  .days button small{display:block;font-family:var(--sans);font-weight:400;font-size:11px;letter-spacing:.14em;color:var(--bone-d)}
+  .days button.on{background:var(--ember);color:#fff}
+  .days button.on small{color:#fff}
+  .notes{display:grid;gap:14px}
+  .note{display:grid;grid-template-columns:110px 1fr;align-items:center;gap:14px;font-size:14px}
+  .note .bar{height:6px;background:rgba(238,228,212,.1);position:relative}
+  .note .bar i{position:absolute;inset:0 auto 0 0;background:linear-gradient(to right,var(--ember),var(--ember2));transition:width .9s cubic-bezier(.7,0,.2,1)}
+  .lk-desc{margin-top:22px;font-family:var(--serif);font-size:18px;color:var(--bone);min-height:56px}
+
+  /* menu */
+  .mn-tabs{display:flex;justify-content:center;gap:0;margin:50px 0 60px;border-bottom:1px solid var(--bone-f);flex-wrap:wrap}
+  .mn-tabs button{background:none;border:0;color:var(--bone-d);font-family:var(--serif);font-weight:600;font-size:20px;padding:14px 26px;cursor:pointer;position:relative;transition:.3s}
+  .mn-tabs button::after{content:"";position:absolute;bottom:-1px;inset-inline:26px;height:2px;background:var(--ember);transform:scaleX(0);transition:.4s}
+  .mn-tabs button.on{color:var(--bone)}
+  .mn-tabs button.on::after{transform:none}
+  .mn-list{display:grid;grid-template-columns:1fr 1fr;gap:10px 80px;max-width:1080px;margin:0 auto}
+  .dish{padding:18px 0;border-bottom:1px dashed var(--bone-f)}
+  .dish .t{display:flex;align-items:baseline;gap:12px}
+  .dish h4{font-family:var(--serif);font-weight:800;font-size:22px;white-space:nowrap}
+  .dish .dots{flex:1;border-bottom:1px dotted var(--bone-d);transform:translateY(-6px);opacity:.5}
+  .dish .p{font-family:var(--serif);font-weight:800;font-size:22px;color:var(--ember2)}
+  .dish p{font-size:14px;color:var(--bone-d);margin-top:4px}
+  .dish .sig{font-size:11px;letter-spacing:.14em;color:#fff;background:var(--ox);padding:2px 8px;margin-inline-start:6px;vertical-align:middle;font-family:var(--sans);font-weight:600}
+  .mn-in{animation:mnin .6s ease}
+  @keyframes mnin{from{opacity:0;transform:translateY(14px)}}
+
+  /* private room */
+  .priv{display:grid;grid-template-columns:1fr 1fr;min-height:560px;border-block:1px solid var(--bone-f)}
+  .priv-art{position:relative;overflow:hidden;background:#0D0A09}
+  .priv-art svg{width:100%;height:100%;display:block}
+  .priv-txt{padding:90px 7vw;display:flex;flex-direction:column;justify-content:center;background:var(--char2)}
+  .priv-txt p{color:var(--bone-d);margin:22px 0 30px}
+  .feat{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:36px}
+  .feat div{border-top:1px solid var(--bone-f);padding-top:12px}
+  .feat b{font-family:var(--serif);font-weight:900;font-size:28px;display:block;color:var(--ember2)}
+  .feat span{font-size:13px;color:var(--bone-d)}
+
+  /* reviews */
+  .press{text-align:center}
+  .pq{font-family:var(--serif);font-weight:300;font-size:clamp(28px,3.4vw,48px);line-height:1.4;max-width:1000px;margin:30px auto 0;min-height:200px;transition:opacity .6s}
+  .pq b{font-weight:900;color:var(--ember2)}
+  .pcite{margin-top:20px;font-size:13px;letter-spacing:.24em;color:var(--bone-d)}
+  .stars{color:var(--ember2);letter-spacing:.4em}
+
+  /* reserve */
+  .reserve{background:radial-gradient(ellipse 70% 60% at 50% 100%,rgba(232,99,29,.18),transparent 70%)}
+  .rs-box{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:start}
+  .rs-info{display:grid;gap:18px;margin-top:34px}
+  .rs-info div{display:grid;grid-template-columns:100px 1fr;border-bottom:1px solid var(--bone-f);padding-bottom:14px}
+  .rs-info b{font-size:12px;letter-spacing:.2em;color:var(--ember2);font-weight:600;padding-top:4px}
+  .ticket{border:1px solid rgba(238,228,212,.22);padding:44px;background:rgba(26,19,18,.8);backdrop-filter:blur(6px)}
+  .ticket h3{font-size:30px;margin-bottom:26px}
+  .lbl{display:block;font-size:12px;letter-spacing:.2em;color:var(--bone-d);margin-bottom:10px;font-weight:600}
+  .guests{display:flex;gap:8px;margin-bottom:26px;flex-wrap:wrap}
+  .guests button,.times button,.occ button{background:none;border:1px solid var(--bone-f);color:var(--bone);padding:10px 0;width:48px;font-family:var(--serif);font-weight:800;font-size:18px;cursor:pointer;transition:.25s}
+  .guests button.on,.times button.on,.occ button.on{background:var(--ember);border-color:var(--ember);color:#fff}
+  .times{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:26px}
+  .times button{width:auto;font-family:var(--sans);font-weight:600;font-size:15px}
+  .times button:disabled{opacity:.25;text-decoration:line-through;cursor:not-allowed}
+  .occ{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
+  .occ button{width:auto;padding:10px 16px;font-family:var(--sans);font-weight:500;font-size:14px}
+  .f2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:26px}
+  .f2 input{background:transparent;border:0;border-bottom:1px solid var(--bone-d);color:var(--bone);font-family:var(--sans);font-size:17px;padding:10px 0;outline:none;color-scheme:dark}
+  .f2 input:focus{border-color:var(--ember)}
+  .conf{display:none;text-align:center;padding:30px 0}
+  .conf h3{font-size:44px;margin-bottom:10px}
+  .conf .seal{width:110px;height:110px;margin:0 auto 20px}
+
+  footer{border-top:1px solid var(--bone-f);padding:60px 0 40px;text-align:center;color:var(--bone-d);font-size:14px}
+  footer .links{display:flex;justify-content:center;gap:30px;margin:22px 0;flex-wrap:wrap;letter-spacing:.1em}
+
+  .wa{position:fixed;bottom:24px;right:24px;z-index:60;width:58px;height:58px;border-radius:50%;background:var(--char3);border:1px solid rgba(232,99,29,.5);display:grid;place-items:center;transition:.4s}
+  .wa:hover{box-shadow:0 0 30px rgba(232,99,29,.6)}
+
+  .sm{opacity:0;transform:translateY(30px);filter:blur(8px);transition:opacity 1.1s,transform 1.1s,filter 1.1s}
+  .sm.in{opacity:1;transform:none;filter:none}
+
+  .mm{position:fixed;inset:92px 0 auto;z-index:59;background:rgba(17,13,12,.97);padding:20px 6vw 40px;display:none;flex-direction:column;gap:6px;border-bottom:1px solid var(--bone-f)}
+  .mm.open{display:flex}
+  .mm a{font-family:var(--serif);font-weight:900;font-size:34px}
+
+  @media (max-width:1020px){
+    .menu,.nav .btn{display:none}
+    .burger{display:block}
+    .intro,.dn-grid,.cuts-grid,.ag-grid,.priv,.rs-box{grid-template-columns:1fr;gap:50px}
+    .mn-list{grid-template-columns:1fr}
+    .plate{max-width:460px;margin:0 auto;width:100%}
+    .priv-txt{padding:70px 6vw}
+    .priv-art{min-height:380px}
+    section{padding:100px 0}
+  }
+  @media (max-width:600px){
+    .hero-foot{display:none}
+    .cutcard,.locker,.ticket{padding:26px 20px}
+    .times{grid-template-columns:repeat(3,1fr)}
+    .f2{grid-template-columns:1fr}
+    .note{grid-template-columns:90px 1fr}
+    .days button{font-size:20px}
+    .dish h4{white-space:normal}
+    .temp b{font-size:40px}
+  }
+</style>
+<meta name="robots" content="noindex">
+<style>.hg-demo{background:#0b0f1f;color:#e8ecff;font:500 13.5px/1.4 'Heebo',system-ui,sans-serif;text-align:center;padding:8px 14px;position:relative;z-index:9999}
+.hg-demo b{font-weight:700}.hg-demo a{color:#5fd6ff;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.hg-wa{position:fixed;bottom:20px;left:20px;z-index:9998;width:60px;height:60px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 12px 30px -8px rgba(0,0,0,.45);animation:hgp 2.6s infinite}
+.hg-wa svg{width:32px;height:32px;display:block}
+@keyframes hgp{0%{box-shadow:0 0 0 0 rgba(37,211,102,.55)}70%{box-shadow:0 0 0 18px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}</style>
+</head>
+<body>
+<div class="hg-demo" dir="ltr">A sample site built by <b>H&amp;G Productions</b> · The business and details are fictional · <a href="https://hngproduction.com/#en">Want a site like this for your business?</a> · <a href="./">עברית</a></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="brand" viewBox="0 0 60 60">
+      <circle cx="30" cy="30" r="28" fill="none" stroke="currentColor" stroke-width="1.6"/>
+      <circle cx="30" cy="30" r="23" fill="none" stroke="currentColor" stroke-width=".8" stroke-dasharray="1.5 3"/>
+      <path d="M30 13c3 6 9 9 9 17a9 9 0 0 1-18 0c0-4 2-7 4-9 0 3 1 5 3 6-1-5 0-10 2-14Z" fill="#E8631D"/>
+      <path d="M30 26c2 3 4 5 4 8a4 4 0 0 1-8 0c0-2 1-3 2-4 0 1 1 2 2 2 0-2 0-4 0-6Z" fill="#FFC27A"/>
+      <path d="M17 46h26" stroke="currentColor" stroke-width="1.6"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header id="hdr">
+  <div class="wrap nav">
+    <a href="#" class="logo" aria-label="Gachelet"><svg width="54" height="54" style="color:#EEE4D4"><use href="#brand"/></svg><span><b>Gachelet</b><small>STEAKHOUSE · TLV</small></span></a>
+    <nav class="menu"><a href="#doneness">Doneness</a><a href="#cuts">The cuts</a><a href="#aging">Aging chamber</a><a href="#menu">Menu</a><a href="#private">Private room</a></nav>
+    <a href="#reserve" class="btn">Reserve</a>
+    <button class="burger" id="burger" aria-label="Menu">☰</button>
+  </div>
+</header>
+<div class="mm" id="mm"><a href="#doneness">Doneness</a><a href="#cuts">The cuts</a><a href="#aging">Aging chamber</a><a href="#menu">Menu</a><a href="#private">Private room</a><a href="#reserve">Reserve</a></div>
+
+<!-- HERO -->
+<section class="hero" id="hero" style="padding:0">
+  <div class="fire"></div>
+  <canvas id="embers"></canvas>
+  <div class="vign"></div>
+  <div class="heat" id="heat"></div>
+  <div class="hero-in">
+    <span class="kick sm">Olive-wood grill · since 2014</span>
+    <h1 class="sm">Gachelet<span>Fire. Time. Meat.</span></h1>
+    <p class="sm">Cuts aged up to 45 days in our aging chamber, grilled over olive-wood embers and served exactly the way you like them. An unforgettable evening starts here.</p>
+    <div class="acts sm"><a href="#reserve" class="btn">Book a table</a><a href="#menu" class="btn out">View menu</a></div>
+  </div>
+  <div class="hero-foot"><span>Tonight · <b id="tonight">--</b> tables available</span><span>Tue–Sat · 18:00–00:00</span></div>
+</section>
+
+<!-- INTRO -->
+<section>
+  <div class="wrap intro">
+    <div>
+      <span class="kick">The philosophy</span>
+      <p class="big sm">We have no secrets. There’s <b>great meat</b>, there’s <b>real fire</b>, and there’s patience. Every cut is hand-selected, aged in-house and carved in front of you — because a good steak is never in a hurry.</p>
+      <div class="nums sm"><div><b>45</b><span>Days of aging</span></div><div><b>800°</b><span>Ember heat</span></div><div><b>320</b><span>Wines in the cellar</span></div></div>
+    </div>
+    <div class="plate sm">
+      <svg viewBox="0 0 500 500">
+        <defs>
+          <radialGradient id="board" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#6B4430"/><stop offset="1" stop-color="#3A2418"/></radialGradient>
+          <linearGradient id="crust" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5A2A16"/><stop offset=".5" stop-color="#3B1A0E"/><stop offset="1" stop-color="#6A3519"/></linearGradient>
+          <radialGradient id="glowP"><stop offset="0" stop-color="#E8631D" stop-opacity=".35"/><stop offset="1" stop-color="#E8631D" stop-opacity="0"/></radialGradient>
+        </defs>
+        <circle cx="250" cy="260" r="240" fill="url(#glowP)"/>
+        <ellipse cx="250" cy="300" rx="210" ry="150" fill="url(#board)"/>
+        <ellipse cx="250" cy="300" rx="210" ry="150" fill="none" stroke="#1E120C" stroke-width="6"/>
+        <g stroke="#55361F" stroke-width="2" opacity=".6" fill="none"><path d="M70 280c60-20 120 30 180 10s120 10 180-10"/><path d="M80 330c60-10 120 20 170 0s110 10 170-6"/></g>
+        <!-- steak -->
+        <path d="M130 280c-10-50 40-90 110-92 70-2 140 18 150 70 8 44-30 86-110 92-80 6-140-20-150-70Z" fill="url(#crust)"/>
+        <path d="M155 278c-6-34 30-62 84-64 54-2 108 12 116 48 6 30-22 58-84 62-62 4-108-14-116-46Z" fill="#4A2010" opacity=".5"/>
+        <g stroke="#1A0A05" stroke-width="9" stroke-linecap="round" opacity=".75"><path d="M170 230l40 110"/><path d="M220 210l40 130"/><path d="M272 206l40 126"/><path d="M322 214l30 96"/></g>
+        <!-- slices -->
+        <g transform="translate(340 300) rotate(12)">
+          <rect x="0" y="0" width="34" height="96" rx="6" fill="#3B1A0E"/><rect x="4" y="4" width="26" height="88" rx="4" fill="#C9505F"/><rect x="8" y="10" width="18" height="76" rx="3" fill="#D9707C"/>
+          <rect x="40" y="6" width="34" height="96" rx="6" fill="#3B1A0E"/><rect x="44" y="10" width="26" height="88" rx="4" fill="#C9505F"/><rect x="48" y="16" width="18" height="76" rx="3" fill="#D9707C"/>
+        </g>
+        <!-- rosemary + salt -->
+        <g stroke="#56703A" stroke-width="3" stroke-linecap="round"><path d="M110 360l70-30"/></g>
+        <g fill="#6E8A4A"><ellipse cx="125" cy="350" rx="7" ry="2.5" transform="rotate(-60 125 350)"/><ellipse cx="140" cy="346" rx="7" ry="2.5" transform="rotate(50 140 346)"/><ellipse cx="155" cy="338" rx="7" ry="2.5" transform="rotate(-60 155 338)"/><ellipse cx="168" cy="334" rx="7" ry="2.5" transform="rotate(50 168 334)"/></g>
+        <g fill="#F4EDE2"><circle cx="210" cy="250" r="2"/><circle cx="260" cy="240" r="1.6"/><circle cx="300" cy="262" r="2"/><circle cx="240" cy="290" r="1.4"/><circle cx="190" cy="300" r="1.8"/></g>
+        <g class="smoke" stroke="#EEE4D4" stroke-width="5" fill="none" stroke-linecap="round" opacity=".3">
+          <path d="M220 190c-14-20 14-30 0-56s14-34 0-56"/><path d="M260 186c-14-20 14-30 0-56s14-34 0-56"/><path d="M300 192c-14-20 14-30 0-56s14-34 0-56"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- DONENESS -->
+<section class="done" id="doneness">
+  <div class="wrap">
+    <div style="text-align:center"><span class="kick">Doneness</span><h2 class="sm" style="margin-top:18px">How do you <em>like</em> it?</h2></div>
+    <div class="dn-grid">
+      <div class="cut-stage sm">
+        <svg viewBox="0 0 500 400">
+          <defs>
+            <radialGradient id="core" cx="50%" cy="50%" r="55%"><stop id="c0" offset="0"/><stop id="c1" offset=".7"/><stop id="c2" offset="1"/></radialGradient>
+          </defs>
+          <ellipse cx="250" cy="300" rx="200" ry="40" fill="#000" opacity=".45"/>
+          <!-- outer steak top -->
+          <path d="M60 210c0-70 80-120 190-120s190 50 190 120c0 30-20 46-40 54H100c-20-8-40-24-40-54Z" fill="#3B1A0E"/>
+          <g stroke="#1A0A05" stroke-width="10" stroke-linecap="round" opacity=".7"><path d="M120 150l50 90"/><path d="M190 115l60 120"/><path d="M270 110l60 120"/><path d="M350 130l40 80"/></g>
+          <!-- cut face -->
+          <path d="M70 230h360c0 0 6 62-30 70H100c-36-8-30-70-30-70Z" fill="#3B1A0E"/>
+          <path d="M84 238h332c0 0 4 50-24 56H108c-28-6-24-56-24-56Z" fill="url(#core)"/>
+          <path d="M200 246c20 4 40 2 60-2M150 270c30 6 60 6 90 0M270 262c30 4 60 4 80-4" stroke="#F4E4D8" stroke-width="2.4" opacity=".55" fill="none" stroke-linecap="round" id="marble"/>
+          <g id="juice" fill="#9C1E2A" opacity=".8"><ellipse cx="160" cy="306" rx="26" ry="5"/><ellipse cx="330" cy="304" rx="18" ry="4"/></g>
+        </svg>
+        <div class="temp"><small>Internal temp</small><b id="tC">52°C</b></div>
+      </div>
+      <div>
+        <div class="dn-name sm" id="dName">Medium rare</div>
+        <div class="dn-sub" id="dEn">MEDIUM RARE</div>
+        <p class="dn-desc" id="dDesc"></p>
+        <div class="heatbar"><div class="track"></div><input type="range" id="dRange" min="0" max="4" value="1" step="1" aria-label="Doneness"></div>
+        <div class="dn-labels"><span>Rare</span><span>Medium rare</span><span>Medium</span><span>Medium well</span><span>Well done</span></div>
+        <div class="chef" id="chef"><small>The chef recommends</small><span id="chefT"></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CUTS MAP -->
+<section id="cuts">
+  <div class="wrap">
+    <div style="text-align:center"><span class="kick">The cuts map</span><h2 class="sm" style="margin-top:18px">Choose <em>a cut.</em></h2><p style="color:var(--bone-d);margin-top:14px">Click a part of the cow to discover the cut, its weight, aging and the wine that suits it.</p></div>
+    <div class="cuts-grid">
+      <div class="cow sm">
+        <svg viewBox="0 0 700 400">
+          <!-- body regions (facing right in source; flipped visually via RTL not needed) -->
+          <path class="rg" data-c="4" d="M560 120l60-20 40 10 20 40-10 30-40 10-40-10-30-20Z"/>
+          <path class="rg" data-c="5" d="M470 110l90 10 0 40 30 20-20 70-90-10-20-60Z"/>
+          <path class="rg" data-c="0" d="M370 100l100 10 10 70-10 60-100-10-10-70Z"/>
+          <path class="rg" data-c="1" d="M260 100l110 0 0 130-110-10-10-60Z"/>
+          <path class="rg" data-c="2" d="M260 220l110 10 0 40-110 0Z"/>
+          <path class="rg" data-c="3" d="M150 110l110-10-10 60 10 60-110 10-30-50 10-50Z"/>
+          <path class="rg" data-c="6" d="M140 230l120-10 0 50-30 40-80 0-20-40Z"/>
+          <path class="rg" data-c="7" d="M370 230l90 10 20 60-100 10-10-40Z"/>
+          <!-- legs, tail, horns (non-interactive) -->
+          <g fill="#1E1513" stroke="rgba(238,228,212,.35)" stroke-width="1.2">
+            <path d="M160 310l20 0 6 70-26 0Z"/><path d="M215 310l20 0 4 70-26 0Z"/><path d="M420 300l20 0 6 80-26 0Z"/><path d="M470 300l20 0 4 80-26 0Z"/>
+            <path d="M120 140c-30 10-40 60-30 110" fill="none" stroke-width="6"/>
+          </g>
+          <path d="M630 100c10-30 30-40 40-38" stroke="#EEE4D4" stroke-width="5" fill="none" stroke-linecap="round" opacity=".6"/>
+          <circle cx="648" cy="140" r="4" fill="#EEE4D4"/>
+          <text x="415" y="178" text-anchor="middle">Ribeye</text>
+          <text x="315" y="168" text-anchor="middle">Sirloin</text>
+          <text x="315" y="252" text-anchor="middle">Fillet</text>
+          <text x="200" y="175" text-anchor="middle">Picanha</text>
+          <text x="512" y="190" text-anchor="middle">Tomahawk</text>
+          <text x="612" y="148" text-anchor="middle">Chuck</text>
+          <text x="200" y="272" text-anchor="middle">Top sirloin</text>
+          <text x="425" y="278" text-anchor="middle">Short rib</text>
+        </svg>
+      </div>
+      <div class="cutcard sm" id="cutcard"></div>
+    </div>
+  </div>
+</section>
+
+<!-- AGING -->
+<section class="aging" id="aging">
+  <div class="wrap ag-grid">
+    <div>
+      <span class="kick">Aging chamber</span>
+      <h2 class="sm" style="margin-top:18px">Time is<br><em>the spice.</em></h2>
+      <p style="color:var(--bone-d);margin-top:24px;max-width:460px">Dry aging evaporates water from the meat and concentrates the flavor, while enzymes make it tender and deeper. Choose the number of days — and see what happens to the cut.</p>
+    </div>
+    <div class="locker sm">
+      <div class="lk-top"><span>DRY AGE CHAMBER · 03</span><i>Active</i></div>
+      <div class="lk-read"><div><b>1.5°C</b><small>Temperature</small></div><div><b>82%</b><small>Humidity</small></div><div><b id="lkLoss">-12%</b><small>Weight loss</small></div></div>
+      <div class="days" id="days"><button data-d="0">14<small>days</small></button><button class="on" data-d="1">28<small>days</small></button><button data-d="2">35<small>days</small></button><button data-d="3">45<small>days</small></button></div>
+      <div class="notes">
+        <div class="note"><span>Tenderness</span><div class="bar"><i data-k="0"></i></div></div>
+        <div class="note"><span>Depth of flavor</span><div class="bar"><i data-k="1"></i></div></div>
+        <div class="note"><span>Nuttiness</span><div class="bar"><i data-k="2"></i></div></div>
+        <div class="note"><span>Funky aroma</span><div class="bar"><i data-k="3"></i></div></div>
+      </div>
+      <div class="lk-desc" id="lkDesc"></div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu">
+  <div class="wrap">
+    <div style="text-align:center"><span class="kick">The menu</span><h2 class="sm" style="margin-top:18px">From the grill <em>to the table.</em></h2></div>
+    <div class="mn-tabs" id="mnTabs"><button class="on" data-t="0">Starters</button><button data-t="1">Cuts</button><button data-t="2">Sides</button><button data-t="3">Desserts</button></div>
+    <div class="mn-list" id="mnList"></div>
+  </div>
+</section>
+
+<!-- PRIVATE -->
+<section class="priv" id="private" style="padding:0">
+  <div class="priv-art">
+    <svg viewBox="0 0 600 560" preserveAspectRatio="xMidYMid slice">
+      <defs><radialGradient id="cand" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#E8631D" stop-opacity=".35"/><stop offset="1" stop-color="#0D0A09" stop-opacity="0"/></radialGradient></defs>
+      <rect width="600" height="560" fill="#0D0A09"/>
+      <!-- wine racks -->
+      <g opacity=".9">
+        <rect x="40" y="40" width="520" height="250" fill="#1A1210"/>
+        <g id="bottles"></g>
+      </g>
+      <rect width="600" height="560" fill="url(#cand)"/>
+      <!-- table -->
+      <rect x="60" y="400" width="480" height="20" fill="#3A2418"/>
+      <rect x="90" y="420" width="14" height="140" fill="#2A1A12"/><rect x="496" y="420" width="14" height="140" fill="#2A1A12"/>
+      <!-- candles -->
+      <g><rect x="220" y="350" width="12" height="50" fill="#EEE4D4"/><path d="M226 330c6 8 6 14 0 20-6-6-6-12 0-20Z" fill="#FFB04A"><animate attributeName="d" values="M226 330c6 8 6 14 0 20-6-6-6-12 0-20Z;M226 326c7 10 5 16 0 24-5-8-7-14 0-24Z;M226 330c6 8 6 14 0 20-6-6-6-12 0-20Z" dur="1.4s" repeatCount="indefinite"/></path></g>
+      <g><rect x="368" y="340" width="12" height="60" fill="#EEE4D4"/><path d="M374 320c6 8 6 14 0 20-6-6-6-12 0-20Z" fill="#FFB04A"><animate attributeName="d" values="M374 320c6 8 6 14 0 20-6-6-6-12 0-20Z;M374 316c7 10 5 16 0 24-5-8-7-14 0-24Z;M374 320c6 8 6 14 0 20-6-6-6-12 0-20Z" dur="1.1s" repeatCount="indefinite"/></path></g>
+      <!-- glasses -->
+      <g stroke="#EEE4D4" stroke-opacity=".7" fill="none" stroke-width="2"><path d="M140 360c0 20 12 30 22 30s22-10 22-30Z"/><path d="M162 390v10M150 400h24"/><path d="M420 360c0 20 12 30 22 30s22-10 22-30Z"/><path d="M442 390v10M430 400h24"/></g>
+      <path d="M142 368c4 12 14 18 20 18s16-6 20-18Z" fill="#7A1420"/><path d="M422 368c4 12 14 18 20 18s16-6 20-18Z" fill="#7A1420"/>
+    </svg>
+  </div>
+  <div class="priv-txt">
+    <span class="kick">The private wine room</span>
+    <h2 class="sm" style="margin-top:18px">One table.<br><em>320 bottles.</em></h2>
+    <p>An intimate room in the heart of the wine cellar, for events of up to 16 guests. A tailored tasting menu, a dedicated sommelier and a tomahawk carved in front of everyone.</p>
+    <div class="feat"><div><b>16</b><span>Guests at most</span></div><div><b>7</b><span>Courses in the tasting menu</span></div><div><b>1</b><span>Dedicated sommelier</span></div><div><b>∞</b><span>Memories</span></div></div>
+    <div><a href="#reserve" class="btn out" id="privBtn">Check a date for the room</a></div>
+  </div>
+</section>
+
+<!-- PRESS -->
+<section class="press">
+  <div class="wrap">
+    <div class="stars">★★★★★</div>
+    <div class="pq" id="pq"></div>
+    <div class="pcite" id="pc"></div>
+  </div>
+</section>
+
+<!-- RESERVE -->
+<section class="reserve" id="reserve">
+  <div class="wrap rs-box">
+    <div>
+      <span class="kick">Reserve</span>
+      <h2 class="sm" style="margin-top:18px">The embers<br>are already <em>hot.</em></h2>
+      <div class="rs-info">
+        <div><b>Address</b><span>9 HaNagarim St., Tel Aviv</span></div>
+        <div><b>Hours</b><span>Tue–Sat · 18:00–00:00 · Sun–Mon private events</span></div>
+        <div><b>Phone</b><span style="direction:ltr;text-align:left">03-000-0000</span></div>
+        <div><b>Dress code</b><span>Smart casual</span></div>
+      </div>
+    </div>
+    <div class="ticket sm">
+      <form id="rf">
+        <h3>Book a table</h3>
+        <span class="lbl">How many guests?</span>
+        <div class="guests" id="guests"></div>
+        <div class="f2"><input type="date" id="rDate" required aria-label="Date"><input type="tel" placeholder="Phone" required></div>
+        <span class="lbl">Time</span>
+        <div class="times" id="times"></div>
+        <span class="lbl">Special occasion?</span>
+        <div class="occ" id="occ"><button type="button" class="on">Just a good evening</button><button type="button">Birthday</button><button type="button">Anniversary</button><button type="button">Business</button><button type="button">Proposal 💍</button></div>
+        <div class="f2"><input placeholder="Full name" required><input placeholder="Notes (allergies, accessibility...)"></div>
+        <button class="btn" type="submit" style="width:100%;justify-content:center">Confirm reservation</button>
+      </form>
+      <div class="conf" id="conf">
+        <svg class="seal" style="color:#E8631D"><use href="#brand"/></svg>
+        <h3>See you by the fire.</h3>
+        <p style="color:var(--bone-d)" id="confT"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <svg width="60" height="60" style="color:#EEE4D4;margin:0 auto;display:block"><use href="#brand"/></svg>
+  <div class="links"><a href="#menu">Menu</a><a href="#private">Events</a><a href="#">Gift vouchers</a><a href="#">Instagram</a><a href="#">Accessibility</a></div>
+  <div>© 2026 Gachelet Steakhouse · All rights reserved</div>
+</footer>
+
+<a href="#reserve" class="wa" aria-label="WhatsApp"><svg width="26" height="26" viewBox="0 0 24 24" fill="#FF9A3C"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2s.2-1.1.2-1.2-.2-.2-.4-.3Z"/></svg></a>
+
+<script>
+  const $=id=>document.getElementById(id);
+  addEventListener('scroll',()=>$('hdr').classList.toggle('s',scrollY>40),{passive:true});
+  $('burger').onclick=()=>$('mm').classList.toggle('open');$('mm').querySelectorAll('a').forEach(a=>a.onclick=()=>$('mm').classList.remove('open'));
+  $('tonight').textContent=2+new Date().getDate()%4;
+
+  /* embers */
+  const cv=$('embers'),cx=cv.getContext('2d');let W,H,parts=[];
+  const size=()=>{W=cv.width=cv.offsetWidth*devicePixelRatio;H=cv.height=cv.offsetHeight*devicePixelRatio};size();addEventListener('resize',size);
+  const spawn=()=>({x:Math.random()*W,y:H+10,r:(Math.random()*2.2+.6)*devicePixelRatio,vy:-(Math.random()*1.4+.5)*devicePixelRatio,vx:(Math.random()-.5)*.6,life:0,max:180+Math.random()*220,h:20+Math.random()*25});
+  for(let i=0;i<90;i++){const p=spawn();p.y=Math.random()*H;parts.push(p)}
+  (function loop(){
+    cx.clearRect(0,0,W,H);
+    parts.forEach((p,i)=>{p.life++;p.x+=p.vx+Math.sin((p.life+i)*.03)*.5;p.y+=p.vy;
+      const a=Math.max(0,1-p.life/p.max);cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);
+      cx.fillStyle=`hsla(${p.h},100%,${55+a*15}%,${a})`;cx.shadowBlur=12;cx.shadowColor=`hsla(${p.h},100%,55%,${a})`;cx.fill();
+      if(p.life>p.max||p.y<-10)parts[i]=spawn();});
+    requestAnimationFrame(loop);
+  })();
+  const hero=$('hero'),heat=$('heat');
+  hero.addEventListener('mousemove',e=>{const r=hero.getBoundingClientRect();heat.style.left=(e.clientX-r.left)+'px';heat.style.top=(e.clientY-r.top)+'px'});
+
+  /* doneness */
+  const dn=[
+    {n:'Rare',e:'RARE',t:'49°C',c:['#B3263A','#B83042','#7A3424'],d:'A red, cool center with a very soft texture. For purists, especially with fillet.',j:1,chef:'Fillet in rare with coarse salt and olive oil only.'},
+    {n:'Medium rare',e:'MEDIUM RARE',t:'54°C',c:['#D4566A','#C9505F','#7A3424'],d:'A warm, pinkish-red center. The perfect balance of juiciness and flavor — most chefs’ choice.',j:.9,chef:'Ribeye aged 35 days — only this way. The fat melts at exactly the right point.'},
+    {n:'Medium',e:'MEDIUM',t:'60°C',c:['#E08A8E','#C98370','#6E3A26'],d:'A pink, firmer center with less juice. Especially suited to fatty cuts like tomahawk.',j:.6,chef:'Tomahawk on the bone at medium, with bone marrow butter.'},
+    {n:'Medium well',e:'MEDIUM WELL',t:'66°C',c:['#C9A08E','#9A6A55','#5A3220'],d:'Just a touch of pink in the center. A firmer texture — we’ll ask the chef to keep it juicy.',j:.35,chef:'Thinly sliced picanha with fresh chimichurri.'},
+    {n:'Well done',e:'WELL DONE',t:'71°C',c:['#9A7A66','#7A5A48','#4A2A1A'],d:'Cooked through, no pink. We roast it slowly and serve it with sauce on the side so it stays delicious.',j:.15,chef:'Slow-roasted short rib — the only cut that truly loves well done.'}
+  ];
+  function setDn(i){const d=dn[i];$('dName').textContent=d.n;$('dEn').textContent=d.e;$('tC').textContent=d.t;$('dDesc').textContent=d.d;$('chefT').textContent=d.chef;
+    ['c0','c1','c2'].forEach((id,k)=>$(id).setAttribute('stop-color',d.c[k]));$('juice').setAttribute('opacity',d.j);$('dName').style.color=d.c[0]}
+  $('dRange').oninput=e=>setDn(+e.target.value);setDn(1);
+
+  /* cuts */
+  const cuts=[
+    {n:'Ribeye',e:'RIB EYE',d:'Perfect marbling: intramuscular fat that melts over the embers and leaves a deep, buttery flavor. Our most requested cut.',w:'400 g',a:'35 days',m:'Medium rare',p:'₪289',wine:'Cabernet Sauvignon, Upper Galilee'},
+    {n:'Sirloin',e:'SIRLOIN',d:'A cut with character — a bit more muscular, with a strip of grilled fat you mustn’t skip.',w:'350 g',a:'28 days',m:'Medium rare',p:'₪219',wine:'Merlot, Judean Hills'},
+    {n:'Fillet',e:'TENDERLOIN',d:'The most tender cut of the cow. Delicate and lean, it cuts with a butter knife. Served with green peppercorn sauce.',w:'250 g',a:'14 days',m:'Rare',p:'₪259',wine:'Pinot Noir, Burgundy'},
+    {n:'Picanha',e:'PICANHA',d:'Brazil’s favorite — a thick fat cap that caramelizes over the fire. Served sliced.',w:'350 g',a:'21 days',m:'Medium',p:'₪189',wine:'Malbec, Argentina'},
+    {n:'Chuck',e:'CHUCK',d:'A working cut with deep flavor. Here it becomes our house burger and grilled kebabs.',w:'220 g',a:'—',m:'Medium',p:'₪98',wine:'Syrah, Samaria'},
+    {n:'Tomahawk',e:'TOMAHAWK',d:'Tomahawk on a long bone — a sharing cut carved at the table. An experience, not just a meal.',w:'1.2 kg',a:'45 days',m:'Medium rare',p:'₪690',wine:'Bordeaux blend, Napa Valley'},
+    {n:'Top sirloin',e:'TOP SIRLOIN',d:'Lean and tasty, perfect for our house carpaccio or a light lunchtime steak.',w:'300 g',a:'14 days',m:'Medium rare',p:'₪169',wine:'Dry rosé, Galilee'},
+    {n:'Short rib',e:'SHORT RIB',d:'Ribs roasted for 12 hours over olive wood, until the meat falls off the bone.',w:'600 g',a:'—',m:'Well done',p:'₪238',wine:'Zinfandel, California'}
+  ];
+  const card=$('cutcard');
+  function showCut(i){const c=cuts[i];document.querySelectorAll('.rg').forEach(r=>r.classList.toggle('on',+r.dataset.c===i));
+    card.innerHTML=`<div class="mn-in"><span class="en">${c.e}</span><h3>${c.n}</h3><p>${c.d}</p><div class="specs"><div><b>${c.w}</b><small>Weight</small></div><div><b>${c.a}</b><small>Aging</small></div><div><b style="font-size:18px">${c.m}</b><small>Recommended</small></div></div><div class="row"><span class="pr">${c.p}</span><a href="#reserve" class="btn">Save me one</a></div><div class="pair">🍷 Recommended wine: <b>${c.wine}</b></div></div>`}
+  document.querySelectorAll('.rg').forEach(r=>{r.addEventListener('click',()=>showCut(+r.dataset.c));r.addEventListener('mouseenter',()=>showCut(+r.dataset.c))});
+  showCut(0);
+
+  /* aging */
+  const ag=[{l:'-6%',b:[55,40,20,5],d:'Tender and clean, pure beef flavor. A first introduction to aging.'},{l:'-12%',b:[75,65,45,20],d:'Our balance: full tenderness and deep flavor with a nutty touch.'},{l:'-16%',b:[85,80,65,40],d:'Deep and concentrated, with notes of hazelnut and mushroom.'},{l:'-22%',b:[95,95,85,70],d:'For connoisseurs only: the intensity of aged cheese, almost like brandy.'}];
+  function setAg(i){const a=ag[i];$('lkLoss').textContent=a.l;$('lkDesc').textContent=a.d;document.querySelectorAll('.note .bar i').forEach(b=>b.style.width=a.b[+b.dataset.k]+'%')}
+  document.querySelectorAll('#days button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#days button').forEach(x=>x.classList.remove('on'));b.classList.add('on');setAg(+b.dataset.d)});
+  setAg(1);
+
+  /* menu */
+  const menu=[
+    [['Top sirloin carpaccio','Truffle oil, parmesan, arugula','₪78',1],['Roasted bone marrow','Sourdough toast, sea salt, parsley','₪68'],['Beef tartare','Cured yolk, capers, sweet potato chips','₪74'],['Liver crème brûlée','Brioche, onion jam','₪64'],['Wedge salad','Iceberg lettuce, Roquefort, beef bacon','₪56'],['Rich beef broth','Simmered 48 hours, ricotta gnocchi','₪52']],
+    [['Tomahawk 1.2 kg','Aged 45 days, for two to three','₪690',1],['Ribeye 400 g','Aged 35 days','₪289',1],['Filet mignon 250 g','Green peppercorn sauce','₪259'],['Sirloin 350 g','Garlic & herb butter','₪219'],['Picanha 350 g','Chimichurri','₪189'],['12-hour short rib','Olive wood, beef jus','₪238']],
+    [['Butter mash','French butter, chives','₪36'],['Beef-fat fries','Sea salt & rosemary','₪34',1],['Creamed spinach','Nutmeg','₪38'],['Wild mushrooms','Garlic confit & thyme','₪42'],['Roasted asparagus','Hollandaise','₪44'],['Ember-roasted potato','Sour cream & green onion','₪32']],
+    [['Chocolate fondant','Madagascar vanilla ice cream','₪58',1],['Crème brûlée','Vanilla & olive oil','₪48'],['New York cheesecake','Berry sauce','₪52'],['Tarte Tatin','Crème fraîche, Calvados','₪56'],['Aged cheeses','Honey & grapes','₪78'],['Espresso martini','Finish in style','₪54']]
+  ];
+  function showMenu(t){$('mnList').innerHTML=menu[t].map(m=>`<div class="dish mn-in"><div class="t"><h4>${m[0]}${m[3]?'<span class="sig">Signature</span>':''}</h4><span class="dots"></span><span class="p">${m[2]}</span></div><p>${m[1]}</p></div>`).join('')}
+  document.querySelectorAll('#mnTabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#mnTabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');showMenu(+b.dataset.t)});
+  showMenu(0);
+
+  /* wine bottles */
+  const bg=$('bottles');let html='';
+  for(let r=0;r<5;r++)for(let c=0;c<13;c++){const x=56+c*38,y=56+r*46;html+=`<circle cx="${x+12}" cy="${y+16}" r="14" fill="#0A0706" stroke="#3A2A22"/><circle cx="${x+12}" cy="${y+16}" r="6" fill="${['#5A1418','#3A2A10','#2A1A0E','#6A2028'][(r*13+c)%4]}" opacity="${.5+((r*7+c*3)%5)/10}"/>`}
+  bg.innerHTML=html;
+
+  /* press quotes */
+  const pq=[['“The ribeye at Gachelet is <b>one of the best I’ve had in Israel</b> — or anywhere else.”','Restaurant critic · Culinary magazine'],['“The aging chamber is no gimmick. <b>You can taste every day</b> the meat spent in there.”','Food & culture blog'],['“We celebrated our 20th anniversary in the wine room. <b>The team turned a good evening into an unforgettable one.</b>”','Rachel & Avi · Google review']];
+  let pi=0;const showP=()=>{$('pq').style.opacity=0;setTimeout(()=>{$('pq').innerHTML=pq[pi][0];$('pc').textContent='— '+pq[pi][1];$('pq').style.opacity=1},500)};
+  showP();setInterval(()=>{pi=(pi+1)%pq.length;showP()},6500);
+
+  /* reservation */
+  const gs=$('guests');for(let i=1;i<=8;i++){const b=document.createElement('button');b.type='button';b.textContent=i===8?'8+':i;if(i===2)b.classList.add('on');b.onclick=()=>{gs.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on')};gs.appendChild(b)}
+  const ts=$('times');['18:00','18:30','19:00','19:30','20:00','20:30','21:00','21:30','22:00','22:30'].forEach((t,i)=>{const b=document.createElement('button');b.type='button';b.textContent=t;if([4,5].includes(i))b.disabled=true;if(i===2)b.classList.add('on');b.onclick=()=>{ts.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on')};ts.appendChild(b)});
+  document.querySelectorAll('#occ button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#occ button').forEach(x=>x.classList.remove('on'));b.classList.add('on')});
+  const rd=$('rDate');const t=new Date();rd.min=t.toISOString().split('T')[0];rd.value=rd.min;
+  $('rf').onsubmit=e=>{e.preventDefault();const g=gs.querySelector('.on').textContent,tm=ts.querySelector('.on')?.textContent||'',oc=document.querySelector('#occ .on').textContent;
+    e.target.style.display='none';$('conf').style.display='block';$('confT').textContent=`${g} guests · ${rd.value.split('-').reverse().join('.')} · ${tm}${oc!=='Just a good evening'?' · '+oc+' — we’ll arrange a little surprise':''}`};
+
+  /* reveal */
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+  document.querySelectorAll('.sm').forEach((el,i)=>{el.style.transitionDelay=(i%3)*.12+'s';io.observe(el)});
+</script>
+<a class="hg-wa" href="https://wa.me/972526552657?text=Hi%2C%20I%20saw%20the%20Gachelet%20sample%20site%20on%20H%26G%20Productions%20and%20I%27d%20like%20a%20site%20like%20this%20for%20my%20business" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.3a9.7 9.7 0 0 0-8.4 14.6L2.3 21.7l4.9-1.3A9.7 9.7 0 1 0 12 2.3z" fill="#fff"/><path d="M8.6 7.2c.2-.4.4-.4.7-.4h.5c.2 0 .4 0 .6.5l.7 1.7c.1.2.1.4 0 .6l-.4.6c-.1.2-.2.3 0 .6.6 1 1.4 1.8 2.4 2.4.3.2.5.1.6 0l.6-.7c.2-.2.4-.2.6-.1l1.7.8c.2.1.4.2.4.4 0 .5-.1 1.2-.6 1.6-.5.4-1.2.7-2 .6-1.6-.3-3.4-1.3-4.7-2.7-1.2-1.3-2.1-2.9-2.2-4.2 0-.6.2-1.2.5-1.7z" fill="#25d366"/></svg></a>
+<script>/* H&G demo ribbon: keep pinned top menus just below the ribbon */
+(function(){var r=document.querySelector('.hg-demo');if(!r)return;var els=[];
+function find(){els=[];document.querySelectorAll('body *').forEach(function(el){if(el===r||r.contains(el)||el.classList.contains('hg-wa'))return;var cs=getComputedStyle(el);
+if(cs.position==='fixed'&&cs.top!=='auto'&&parseFloat(cs.top)<=30&&el.offsetHeight>0&&el.offsetHeight<220&&el.offsetWidth>innerWidth*0.5)els.push(el);});}
+function place(){var h=Math.max(0,r.getBoundingClientRect().bottom);els.forEach(function(el){if(el._t0===undefined)el._t0=parseFloat(getComputedStyle(el).top)||0;el.style.top=(h+el._t0)+'px';});}
+function init(){find();place();}
+if(document.readyState==='complete')init();else addEventListener('load',init);
+addEventListener('scroll',place,{passive:true});addEventListener('resize',init);setTimeout(init,1500);})();
+</script>
+</body>
+</html>

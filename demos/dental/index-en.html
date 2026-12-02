@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Smile Dental Clinic · Sample Site</title>
+<meta name="description" content="A sample site built by H&amp;G Productions. The business and details are fictional.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600;700;800&family=Heebo:wght@500;700&display=swap">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;overflow-x:clip}body{-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}svg{display:block}button{font:inherit;cursor:pointer}
+input,select,textarea{font:inherit}
+.hg-demo{background:#0b0f1f;color:#e8ecff;font:500 13.5px/1.4 'Heebo',system-ui,sans-serif;text-align:center;padding:8px 14px;position:relative;z-index:200}
+.hg-demo a{color:#5fd6ff;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.hg-wa{position:fixed;bottom:20px;right:20px;z-index:190;width:60px;height:60px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 12px 30px -8px rgba(0,0,0,.45);animation:hgp 2.6s infinite}
+.hg-wa svg{width:32px;height:32px}
+@keyframes hgp{0%{box-shadow:0 0 0 0 rgba(37,211,102,.55)}70%{box-shadow:0 0 0 18px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+.hg-toast{position:fixed;bottom:96px;right:50%;transform:translate(50%,30px);opacity:0;pointer-events:none;z-index:210;background:#0b0f1f;color:#fff;font:500 15px/1.5 'Heebo',sans-serif;padding:14px 20px;border-radius:14px;max-width:min(92vw,460px);text-align:center;box-shadow:0 20px 50px -15px rgba(0,0,0,.5);transition:.35s}
+.hg-toast.on{opacity:1;transform:translate(50%,0);pointer-events:auto}.hg-toast a{color:#5fd6ff;font-weight:700}
+.rv{transition:opacity .8s ease,transform .8s ease}.js .rv.pre{opacity:0;transform:translateY(28px)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<style>
+:root{--bg:#f5f9fc;--navy:#0b2545;--teal:#0fa3b1;--teal2:#0b8793;--mint:#dff5f3;--muted:#55708c;--line:#dfe9f1;--red:#ef476f}
+body{background:#fff;color:var(--navy);font:400 16.5px/1.65 'Rubik',sans-serif}
+.w{max-width:1220px;margin:auto;padding-inline:22px}
+h1,h2,h3{font-weight:700;line-height:1.15;letter-spacing:-.01em}
+.ub{background:var(--navy);color:#cfe1f2;font-size:14px}
+.ub .w{display:flex;justify-content:space-between;align-items:center;height:42px;gap:20px}
+.ub .l{display:flex;gap:26px}.ub span{display:inline-flex;gap:8px;align-items:center}
+.em{color:#fff;font-weight:600}.em i{width:9px;height:9px;border-radius:50%;background:var(--red);box-shadow:0 0 0 0 #ef476f99;animation:pl 1.6s infinite}
+@keyframes pl{70%{box-shadow:0 0 0 9px #ef476f00}}
+.hd{position:sticky;top:0;z-index:50;background:#fff;box-shadow:0 1px 0 var(--line)}
+.hd .w{display:flex;align-items:center;height:80px;gap:40px}
+.logo{display:flex;align-items:center;gap:12px}.logo svg{width:46px;height:46px}.logo b{font-size:24px;font-weight:800;display:block;line-height:1}.logo small{font-size:12.5px;color:var(--muted)}
+.hd nav{display:flex;gap:6px}.hd nav a{padding:10px 16px;border-radius:10px;font-weight:500;color:var(--muted)}.hd nav a:hover{background:var(--bg);color:var(--navy)}
+.hd .acts{margin-inline-start:auto;display:flex;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 24px;border-radius:12px;font-weight:600;font-size:15.5px;border:0;transition:.2s}
+.btn.t{background:var(--teal);color:#fff}.btn.t:hover{background:var(--teal2)}.btn.g{background:var(--bg);color:var(--navy)}
+.burger{display:none;margin-inline-start:auto;background:var(--bg);border:0;width:46px;height:46px;border-radius:12px}
+/* hero */
+.hero{background:linear-gradient(180deg,#f2f9fd,#fff);padding:70px 0 90px;position:relative;overflow:hidden}
+.hero .w{display:grid;grid-template-columns:1fr 470px;gap:60px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:99px;padding:6px 6px 6px 14px;font-size:14px;font-weight:500}
+.pill b{background:var(--mint);color:var(--teal2);border-radius:99px;padding:3px 10px;font-weight:600}
+.hero h1{font-size:clamp(40px,5.2vw,68px);margin-top:20px}.hero h1 span{color:var(--teal)}
+.hero p{font-size:19px;color:var(--muted);margin-top:18px;max-width:540px}
+.checks{display:flex;flex-wrap:wrap;gap:12px 24px;margin-top:26px;list-style:none;font-weight:500}
+.checks li{display:flex;gap:8px;align-items:center}.checks svg{width:22px;height:22px}
+.rating{display:flex;align-items:center;gap:14px;margin-top:34px}
+.avs{display:flex}.avs i{width:42px;height:42px;border-radius:50%;border:3px solid #fff;margin-inline-start:-12px;display:grid;place-items:center;font-style:normal;color:#fff;font-weight:600;font-size:14px}
+.avs i:first-child{margin:0}
+.rating b{font-size:20px}.rating small{color:var(--muted);display:block}
+.bw{background:#fff;border-radius:24px;box-shadow:0 30px 70px -30px #0b254555,0 0 0 1px var(--line);padding:30px;position:relative;z-index:2}
+.bw h3{font-size:22px}.bw p{color:var(--muted);font-size:14.5px;margin:4px 0 18px}
+.bw label{display:block;font-size:13.5px;font-weight:600;margin-bottom:6px;color:var(--muted)}
+.bw select,.bw input{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;font-size:15.5px;background:#fbfdff;color:var(--navy);margin-bottom:14px}
+.bw select:focus,.bw input:focus{outline:none;border-color:var(--teal)}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:16px}
+.slots button{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:9px 0;font-weight:500;color:var(--navy)}
+.slots button.on{background:var(--navy);color:#fff;border-color:var(--navy)}.slots button.x{opacity:.35;text-decoration:line-through;pointer-events:none}
+.bw .btn{width:100%;justify-content:center;padding:15px}
+.bw .ok{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--muted);margin-top:12px;justify-content:center}
+.tooth-deco{position:absolute;right:-60px;bottom:-60px;width:300px;opacity:.9;z-index:1}
+/* trust */
+.trust{border-block:1px solid var(--line);background:#fff}
+.trust .w{display:grid;grid-template-columns:repeat(4,1fr)}
+.trust div{display:flex;gap:14px;align-items:center;padding:26px 18px}.trust div+div{border-left:1px solid var(--line)}
+.trust svg{width:44px;height:44px;flex:none}.trust b{display:block}.trust span{font-size:14px;color:var(--muted)}
+/* services tabs */
+.sv{padding:110px 0;background:var(--bg)}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:44px;flex-wrap:wrap}
+.sh h2{font-size:clamp(32px,4vw,48px)}.sh p{color:var(--muted);max-width:420px}
+.tag{color:var(--teal);font-weight:600;font-size:14.5px;display:block;margin-bottom:8px}
+.tw{display:grid;grid-template-columns:340px 1fr;gap:24px}
+.tl{display:flex;flex-direction:column;gap:8px}
+.tl button{display:flex;align-items:center;gap:14px;text-align:left;background:#fff;border:1.5px solid transparent;border-radius:16px;padding:16px 18px;font-weight:600;font-size:16.5px;color:var(--navy);transition:.2s}
+.tl button svg{width:40px;height:40px;flex:none;border-radius:12px;background:var(--bg);padding:8px}
+.tl button.on{border-color:var(--teal);box-shadow:0 14px 30px -20px #0fa3b1}.tl button.on svg{background:var(--teal);stroke:#fff}
+.tl button span{margin-inline-start:auto;color:var(--muted);font-weight:400;font-size:20px}
+.tp{display:none;background:#fff;border-radius:24px;padding:40px;grid-template-columns:1fr 280px;gap:40px;align-items:center}.tp.on{display:grid}
+.tp h3{font-size:30px}.tp p{color:var(--muted);margin-top:10px}
+.tp ul{list-style:none;margin-top:22px;display:grid;gap:10px}.tp li{display:flex;gap:10px;align-items:center}.tp li::before{content:"✓";width:24px;height:24px;border-radius:50%;background:var(--mint);color:var(--teal2);display:grid;place-items:center;font-size:13px;font-weight:700;flex:none}
+.tp .meta{display:flex;gap:28px;margin-top:26px;padding-top:22px;border-top:1px solid var(--line)}.tp .meta b{display:block;font-size:20px}.tp .meta span{font-size:13.5px;color:var(--muted)}
+.tp .il{background:var(--mint);border-radius:20px;aspect-ratio:1;display:grid;place-items:center}.tp .il svg{width:70%}
+/* timeline */
+.tm{padding:110px 0}
+.tm h2{font-size:clamp(32px,4vw,48px);text-align:center}.tm .tag{text-align:center}
+.tsteps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:60px;position:relative;list-style:none}
+.tsteps::before{content:"";position:absolute;top:32px;left:12%;right:12%;height:2px;background:repeating-linear-gradient(90deg,var(--teal) 0 10px,transparent 10px 18px)}
+.tsteps li{text-align:center;position:relative}
+.tsteps .n{width:64px;height:64px;border-radius:50%;background:#fff;border:2px solid var(--teal);display:grid;place-items:center;margin:auto;font-weight:700;font-size:22px;color:var(--teal);position:relative;z-index:1}
+.tsteps li:first-child .n{background:var(--teal);color:#fff}
+.tsteps h3{font-size:20px;margin-top:18px}.tsteps p{color:var(--muted);font-size:15px;margin-top:6px;padding-inline:10px}
+/* team */
+.tea{padding:110px 0;background:var(--bg)}
+.tg{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.doc{background:#fff;border-radius:24px;overflow:hidden;transition:.3s}.doc:hover{transform:translateY(-6px);box-shadow:0 30px 50px -30px #0b254566}
+.doc .ph{aspect-ratio:4/3.2;position:relative}.doc .ph svg{width:100%;height:100%}
+.doc .bd{padding:22px 24px 26px}.doc h3{font-size:21px}.doc p{color:var(--muted);font-size:15px}
+.doc .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}.doc .tags span{background:var(--bg);border-radius:8px;padding:4px 10px;font-size:13px;font-weight:500}
+/* counters */
+.cnt{background:var(--navy);color:#fff;padding:70px 0;position:relative;overflow:hidden}
+.cnt::after{content:"";position:absolute;width:500px;height:500px;border-radius:50%;background:var(--teal);opacity:.18;right:-150px;top:-200px}
+.cnt .w{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center;position:relative;z-index:1}
+.cnt b{font-size:clamp(40px,5vw,60px);font-weight:800;display:block;color:#7fe3e9;direction:ltr}.cnt span{opacity:.8}
+/* faq grid */
+.fq{padding:110px 0}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+details{border:1.5px solid var(--line);border-radius:16px;padding:20px 22px;transition:.2s}details[open]{border-color:var(--teal);background:#fbfefe}
+summary{list-style:none;cursor:pointer;font-weight:600;font-size:17px;display:flex;justify-content:space-between;gap:12px}summary::-webkit-details-marker{display:none}
+summary::after{content:"+";width:28px;height:28px;border-radius:50%;background:var(--bg);display:grid;place-items:center;flex:none;font-size:20px;color:var(--teal)}
+details[open] summary::after{content:"−";background:var(--teal);color:#fff}
+details p{color:var(--muted);margin-top:10px}
+/* contact */
+.ct{padding:0 0 110px}
+.cb{display:grid;grid-template-columns:1fr 1fr;border-radius:28px;overflow:hidden;background:var(--teal);color:#fff}
+.cb .i{padding:50px}.cb h2{font-size:clamp(30px,3.6vw,44px)}.cb p{opacity:.9;margin-top:10px}
+.cb ul{list-style:none;margin-top:26px;display:grid;gap:14px}.cb li{display:flex;gap:12px;align-items:center}.cb li i{width:40px;height:40px;border-radius:12px;background:#ffffff26;display:grid;place-items:center;font-style:normal}
+.cb .btn{background:#fff;color:var(--navy);margin-top:28px}
+.cb .mp{min-height:360px;position:relative;background:#e6f2f5}.cb .mp svg{position:absolute;inset:0;width:100%;height:100%}
+footer{background:var(--navy);color:#9fb6cc;padding:40px 0;font-size:14.5px}footer .w{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}footer a{color:#7fe3e9;font-weight:600}
+.mob{display:none}
+@media (max-width:1000px){.hd nav,.hd .acts{display:none}.burger{display:block}.hero .w{grid-template-columns:1fr}.trust .w{grid-template-columns:1fr 1fr}.trust div:nth-child(3){border-left:0}.tw{grid-template-columns:1fr}.tl{flex-direction:row;overflow-x:auto;scrollbar-width:none}.tl button{flex:none}.tl button span{display:none}.tp{grid-template-columns:1fr}.tp .il{max-width:240px}.tsteps,.tg,.cnt .w{grid-template-columns:1fr 1fr}.tsteps::before{display:none}.fg,.cb{grid-template-columns:1fr}.ub .l{display:none}.ub .w{justify-content:center}
+body.menu-open .mob{display:flex}.mob{position:fixed;top:122px;inset-inline:0;z-index:60;background:#fff;flex-direction:column;padding:16px 22px 24px;gap:4px;box-shadow:0 20px 30px -20px #0004}.mob a{padding:14px 0;border-bottom:1px solid var(--line);font-weight:600}}
+@media (max-width:560px){.tsteps,.tg,.trust .w{grid-template-columns:1fr}.trust div+div{border-left:0;border-top:1px solid var(--line)}.cb .i{padding:32px}.tp{padding:26px}.slots{grid-template-columns:repeat(4,1fr)}.ub .w{font-size:12.5px}}
+</style>
+</head>
+<body>
+<div class="hg-demo">A sample site built by <b>H&amp;G Productions</b> · The business and details are fictional · <a href="https://hngproduction.com/#en">Want a site like this for your business?</a> · <a href="./">עברית</a></div>
+<div class="ub"><div class="w"><div class="l"><span>📍 40 Herzl St., Petah Tikva</span><span>🕗 Sun–Thu 8:00–20:00 · Fri 8:00–13:00</span></div><span class="em"><i></i>Emergency line 7 days: <span dir="ltr">03-000-0000</span></span></div></div>
+<header class="hd"><div class="w">
+ <a class="logo" href="#top"><svg viewBox="0 0 46 46"><rect width="46" height="46" rx="14" fill="#0fa3b1"/><path d="M17 12c-5 0-7 4-6 10l2 10c.6 3 3.4 3 4 0l1-5c.3-1.4 2-1.4 2.4 0l1 5c.6 3 3.4 3 4 0l2-10c1-6-1-10-6-10-2 0-2.6 1.2-4.2 1.2S19 12 17 12z" fill="#fff"/><path d="M27 33a8 8 0 0 0 8-8" stroke="#0b2545" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg><span><b>Smile</b><small>Dental clinic for the whole family</small></span></a>
+ <nav><a href="#services">Treatments</a><a href="#visit">How it works</a><a href="#team">Team</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav>
+ <div class="acts"><a class="btn g" href="#contact" dir="ltr">03-000-0000</a><a class="btn t" href="#top">Book now</a></div>
+ <button class="burger" data-menu aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0b2545" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</div></header>
+<div class="mob"><a data-close href="#services">Treatments</a><a data-close href="#visit">How it works</a><a data-close href="#team">Team</a><a data-close href="#faq">FAQ</a><a data-close href="#contact">Contact</a></div>
+
+<main id="top">
+<section class="hero">
+ <svg class="tooth-deco" viewBox="0 0 300 300" aria-hidden="true"><circle cx="150" cy="150" r="140" fill="#dff5f3"/><circle cx="150" cy="150" r="140" fill="none" stroke="#0fa3b1" stroke-dasharray="5 10" opacity=".5"/></svg>
+ <div class="w">
+  <div class="rv">
+   <span class="pill"><b>New</b>Clear aligners with 3D digital scanning</span>
+   <h1>Dental care <span>without stress,</span><br>for the whole family.</h1>
+   <p>A team of 6 specialist dentists, advanced digital equipment and a clear treatment plan with a price at your very first visit.</p>
+   <ul class="checks"><li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#dff5f3"/><path d="M7 12l3.5 3.5L17 9" stroke="#0fa3b1" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>Evening appointments</li><li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#dff5f3"/><path d="M7 12l3.5 3.5L17 9" stroke="#0fa3b1" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>Easy installments</li><li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#dff5f3"/><path d="M7 12l3.5 3.5L17 9" stroke="#0fa3b1" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>A special room for kids</li></ul>
+   <div class="rating"><div class="avs"><i style="background:#0fa3b1">Y</i><i style="background:#0b2545">M</i><i style="background:#f4a261">R</i><i style="background:#7b8ce0">D</i></div><div><b>4.9 ★★★★★</b><small>Over 2,000 happy patients*</small></div></div>
+  </div>
+  <form class="bw rv" data-demo>
+   <h3>Book online</h3><p>Choose a treatment and a time, and we’ll confirm within an hour.</p>
+   <label>Type of visit</label><select><option>Checkup & scaling</option><option>Teeth whitening</option><option>Clear aligner consultation</option><option>Implant consultation</option><option>Pain / urgent treatment</option></select>
+   <label>Date</label><input type="date" required>
+   <label>Available time</label>
+   <div class="slots"><button type="button">08:30</button><button type="button" class="x">09:15</button><button type="button" class="on">10:00</button><button type="button">11:30</button><button type="button" class="x">13:00</button><button type="button">16:45</button><button type="button">18:00</button><button type="button">19:15</button></div>
+   <label>Mobile phone</label><input type="tel" required placeholder="050-0000000" dir="ltr" style="text-align:left">
+   <button class="btn t" type="submit">Confirm booking</button>
+   <div class="ok">🔒 Your details are stored securely</div>
+  </form>
+ </div>
+</section>
+<section class="trust"><div class="w">
+ <div><svg viewBox="0 0 44 44"><rect width="44" height="44" rx="12" fill="#dff5f3"/><path d="M22 11l8 3v7c0 5-3.4 8.4-8 10-4.6-1.6-8-5-8-10v-7z" fill="none" stroke="#0fa3b1" stroke-width="2.2"/></svg><span><b>All insurers</b><span>Agreements with most dental insurers</span></span></div>
+ <div><svg viewBox="0 0 44 44"><rect width="44" height="44" rx="12" fill="#dff5f3"/><rect x="12" y="15" width="20" height="14" rx="3" fill="none" stroke="#0fa3b1" stroke-width="2.2"/><path d="M12 20h20" stroke="#0fa3b1" stroke-width="2.2"/></svg><span><b>Up to 12 installments</b><span>Interest-free</span></span></div>
+ <div><svg viewBox="0 0 44 44"><rect width="44" height="44" rx="12" fill="#dff5f3"/><circle cx="22" cy="22" r="9" fill="none" stroke="#0fa3b1" stroke-width="2.2"/><path d="M22 17v5l3 2" stroke="#0fa3b1" stroke-width="2.2" fill="none"/></svg><span><b>No waiting</b><span>We start on time, really</span></span></div>
+ <div><svg viewBox="0 0 44 44"><rect width="44" height="44" rx="12" fill="#dff5f3"/><path d="M14 30V18l8-5 8 5v12z" fill="none" stroke="#0fa3b1" stroke-width="2.2"/><path d="M20 30v-6h4v6" stroke="#0fa3b1" stroke-width="2.2" fill="none"/></svg><span><b>Free parking</b><span>For all patients</span></span></div>
+</div></section>
+
+<section class="sv" id="services"><div class="w">
+ <div class="sh rv"><div><span class="tag">Our treatments</span><h2>Everything your mouth needs,<br>under one roof</h2></div><p>Choose a treatment to see what’s included, how long it takes and what to expect.</p></div>
+ <div class="tw rv">
+  <div class="tl">
+   <button class="on" data-i="0"><svg viewBox="0 0 24 24" fill="none" stroke="#0fa3b1" stroke-width="1.8" stroke-linecap="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>Checkup & cleaning<span>‹</span></button>
+   <button data-i="1"><svg viewBox="0 0 24 24" fill="none" stroke="#0fa3b1" stroke-width="1.8" stroke-linecap="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg>Teeth whitening<span>‹</span></button>
+   <button data-i="2"><svg viewBox="0 0 24 24" fill="none" stroke="#0fa3b1" stroke-width="1.8" stroke-linecap="round"><path d="M4 12c3 4 13 4 16 0"/><path d="M4 12c3-3 13-3 16 0"/><path d="M8 11v2M12 10v4M16 11v2"/></svg>Clear aligners<span>‹</span></button>
+   <button data-i="3"><svg viewBox="0 0 24 24" fill="none" stroke="#0fa3b1" stroke-width="1.8" stroke-linecap="round"><path d="M8 4h8l-1 6H9z"/><path d="M10 10l1 10h2l1-10M9 14h6M9 17h6"/></svg>Implants<span>‹</span></button>
+   <button data-i="4"><svg viewBox="0 0 24 24" fill="none" stroke="#0fa3b1" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="7" r="3.5"/><path d="M5 21c0-4 3-7 7-7s7 3 7 7"/></svg>Pediatric dentistry<span>‹</span></button>
+  </div>
+  <div>
+   <div class="tp on"><div><h3>Periodic checkup & scaling</h3><p>The foundation of a healthy smile. A thorough exam, low-radiation digital X-rays and professional cleaning by a hygienist.</p><ul><li>Digital X-rays</li><li>Scaling and polishing</li><li>Personal home-care recommendations</li></ul><div class="meta"><div><b>45 min</b><span>Visit length</span></div><div><b>Twice a year</b><span>Recommended</span></div></div></div><div class="il"><svg viewBox="0 0 200 200"><path d="M74 40c-30 0-40 26-31 64l14 60c4 17 22 17 26 0l8-34c3-9 14-9 17 0l8 34c4 17 22 17 26 0l14-60c9-38-1-64-31-64-14 0-19 9-26 9s-11-9-25-9z" fill="#fff" stroke="#0b2545" stroke-width="6"/><path d="M140 30l5 13 13 5-13 5-5 13-5-13-13-5 13-5z" fill="#0fa3b1"/></svg></div></div>
+   <div class="tp"><div><h3>Teeth whitening</h3><p>A smile several shades whiter, with a supervised in-clinic treatment or a custom at-home kit.</p><ul><li>In-clinic whitening in one visit</li><li>At-home kit with custom trays</li><li>Protecting tooth sensitivity</li></ul><div class="meta"><div><b>60 min</b><span>In clinic</span></div><div><b>Up to 8 shades</b><span>Depending on the case</span></div></div></div><div class="il"><svg viewBox="0 0 200 200"><rect x="30" y="80" width="140" height="50" rx="25" fill="#fff" stroke="#0b2545" stroke-width="6"/><path d="M65 80v50M100 80v50M135 80v50" stroke="#0b2545" stroke-width="4"/><g fill="#0fa3b1"><path d="M40 40l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/><path d="M160 150l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/></g></svg></div></div>
+   <div class="tp"><div><h3>Clear aligners</h3><p>Comfortable clear aligners that are almost invisible. We start with a 3D scan, and you see the expected result before we begin.</p><ul><li>Digital scanning instead of impressions</li><li>Preview of the final result</li><li>Checkups every 6–8 weeks</li></ul><div class="meta"><div><b>6–18 months</b><span>Treatment length</span></div><div><b>22 hours</b><span>a day</span></div></div></div><div class="il"><svg viewBox="0 0 200 200"><path d="M30 110c30 40 110 40 140 0" fill="none" stroke="#0b2545" stroke-width="8" stroke-linecap="round"/><path d="M30 110c30-30 110-30 140 0" fill="#ffffff" stroke="#0fa3b1" stroke-width="5" stroke-dasharray="8 6"/></svg></div></div>
+   <div class="tp"><div><h3>Implants & oral rehabilitation</h3><p>Replacing missing teeth with stable implants, with computer-guided planning that shortens recovery time.</p><ul><li>3D software planning</li><li>Specialist oral & maxillofacial surgeon</li><li>Written warranty</li></ul><div class="meta"><div><b>3–6 months</b><span>Full process</span></div><div><b>Free consultation</b><span>At your first visit</span></div></div></div><div class="il"><svg viewBox="0 0 200 200"><path d="M70 40h60l-6 50H76z" fill="#fff" stroke="#0b2545" stroke-width="6"/><path d="M84 90l6 80h20l6-80" fill="#cfd8e3" stroke="#0b2545" stroke-width="6"/><path d="M86 110h28M88 130h24M90 150h20" stroke="#0b2545" stroke-width="5"/></svg></div></div>
+   <div class="tp"><div><h3>Pediatric dentistry</h3><p>A colorful treatment room, a dentist who talks at eye level, and a little prize at the end of every visit.</p><ul><li>A first get-to-know visit with no treatment</li><li>Fissure sealants and fluoride</li><li>Brushing guidance for parents and kids</li></ul><div class="meta"><div><b>From age one</b><span>First checkup</span></div><div><b>30 min</b><span>A short, pleasant visit</span></div></div></div><div class="il"><svg viewBox="0 0 200 200"><circle cx="100" cy="80" r="34" fill="#fff" stroke="#0b2545" stroke-width="6"/><path d="M86 86c8 8 20 8 28 0" stroke="#0b2545" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="88" cy="74" r="4" fill="#0b2545"/><circle cx="112" cy="74" r="4" fill="#0b2545"/><path d="M50 170c0-30 22-50 50-50s50 20 50 50" fill="#0fa3b1"/><path d="M150 40l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" fill="#f4a261"/></svg></div></div>
+  </div>
+ </div>
+</div></section>
+
+<section class="tm" id="visit"><div class="w">
+ <span class="tag">How it works</span><h2>Your first visit, step by step</h2>
+ <ol class="tsteps">
+  <li class="rv"><div class="n">1</div><h3>Book an appointment</h3><p>Online, on WhatsApp or by phone. Get a reminder the day before.</p></li>
+  <li class="rv"><div class="n">2</div><h3>Exam & X-ray</h3><p>A thorough exam and digital X-ray on the spot.</p></li>
+  <li class="rv"><div class="n">3</div><h3>Plan & price</h3><p>Get a written treatment plan and a clear price before we begin.</p></li>
+  <li class="rv"><div class="n">4</div><h3>Start treatment</h3><p>At a pace that suits you, with follow-up at every stage.</p></li>
+ </ol>
+</div></section>
+
+<section class="tea" id="team"><div class="w">
+ <div class="sh rv"><div><span class="tag">Team</span><h2>Our dentists</h2></div><p>Every dentist at the clinic specializes in a different field, so you always get the right expert.</p></div>
+ <div class="tg">
+  <div class="doc rv"><div class="ph"><svg viewBox="0 0 400 320" preserveAspectRatio="xMidYMid slice"><rect width="400" height="320" fill="#dff5f3"/><circle cx="320" cy="60" r="70" fill="#bfeae6"/><path d="M110 320c0-70 40-110 90-110s90 40 90 110z" fill="#fff"/><path d="M170 214l30 40 30-40" fill="#0fa3b1"/><path d="M110 320c0-70 40-110 90-110" fill="none" stroke="#0b2545" stroke-width="5"/><path d="M290 320c0-70-40-110-90-110" fill="none" stroke="#0b2545" stroke-width="5"/><circle cx="200" cy="150" r="52" fill="#f2c9a8" stroke="#0b2545" stroke-width="5"/><path d="M146 150c-6-60 40-80 70-70 30 8 46 40 38 72-10-28-40-40-70-34-20 4-30 16-38 32z" fill="#5a3a2a"/><path d="M146 150c-8 40 0 80-10 110M254 150c8 40 4 80 12 110" stroke="#5a3a2a" stroke-width="14" fill="none" stroke-linecap="round"/><path d="M186 170c8 6 20 6 28 0" stroke="#0b2545" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M160 250c20 20 60 20 80 0" stroke="#0b2545" stroke-width="5" fill="none"/><circle cx="240" cy="270" r="10" fill="none" stroke="#0b2545" stroke-width="4"/></svg></div><div class="bd"><h3>Dr. Ronit Alon</h3><p>Dentist and clinic director</p><div class="tags"><span>Aesthetics</span><span>Whitening</span><span>20 years of experience</span></div></div></div>
+  <div class="doc rv"><div class="ph"><svg viewBox="0 0 400 320" preserveAspectRatio="xMidYMid slice"><rect width="400" height="320" fill="#e4ebf7"/><circle cx="80" cy="70" r="60" fill="#d2ddf0"/><path d="M110 320c0-70 40-110 90-110s90 40 90 110z" fill="#0b2545"/><path d="M180 212l20 30 20-30" fill="#fff"/><circle cx="200" cy="150" r="52" fill="#d9a882" stroke="#0b2545" stroke-width="5"/><path d="M150 140c0-40 30-56 56-54 28 2 46 20 44 52-10-18-30-26-52-26-22 0-38 10-48 28z" fill="#2b2b2b"/><path d="M168 186c10 14 54 14 64 0" fill="#2b2b2b" opacity=".85"/><path d="M188 168c8 4 16 4 24 0" stroke="#0b2545" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M150 260l-10 40M250 260l10 40" stroke="#0fa3b1" stroke-width="6"/></svg></div><div class="bd"><h3>Dr. Amir Haddad</h3><p>Implant & oral rehabilitation specialist</p><div class="tags"><span>Implants</span><span>Surgery</span><span>Rehabilitation</span></div></div></div>
+  <div class="doc rv"><div class="ph"><svg viewBox="0 0 400 320" preserveAspectRatio="xMidYMid slice"><rect width="400" height="320" fill="#fdeedd"/><circle cx="330" cy="250" r="80" fill="#fbdcc0"/><path d="M110 320c0-70 40-110 90-110s90 40 90 110z" fill="#f4a261"/><path d="M175 214l25 34 25-34" fill="#fff"/><circle cx="200" cy="150" r="52" fill="#f5d2b6" stroke="#0b2545" stroke-width="5"/><path d="M144 160c-10-60 30-86 66-80 34 6 52 40 44 80-8-30-30-46-60-46-24 0-40 18-50 46z" fill="#b5532f"/><circle cx="262" cy="110" r="20" fill="#b5532f"/><path d="M186 172c8 6 20 6 28 0" stroke="#0b2545" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="175" cy="166" r="8" fill="#f2a0a0" opacity=".5"/><circle cx="225" cy="166" r="8" fill="#f2a0a0" opacity=".5"/></svg></div><div class="bd"><h3>Dr. Shani Peretz</h3><p>Pediatric dentistry</p><div class="tags"><span>Kids</span><span>Preventive care</span><span>Endless patience</span></div></div></div>
+ </div>
+</div></section>
+
+<section class="cnt"><div class="w">
+ <div><b data-n="20">20</b><span>Years of experience</span></div><div><b data-n="6">6</b><span>Specialist dentists</span></div><div><b data-n="12000" data-s="+">12,000+</b><span>Treatments a year</span></div><div><b data-n="98" data-s="%">98%</b><span>Recommend us to friends*</span></div>
+</div></section>
+
+<section class="fq" id="faq"><div class="w">
+ <div class="sh rv"><div><span class="tag">FAQ</span><h2>Got a question? There’s probably an answer</h2></div></div>
+ <div class="fg">
+  <details class="rv" open><summary>Are there same-day urgent appointments?</summary><p>Yes. Our emergency line is available 7 days a week, and we always keep time free for pain.</p></details>
+  <details class="rv"><summary>Can I pay in installments?</summary><p>Yes, up to 12 interest-free installments for major treatments.</p></details>
+  <details class="rv"><summary>At what age should I bring my kids?</summary><p>We recommend a first visit around age one, or when the first teeth appear.</p></details>
+  <details class="rv"><summary>How long do clear aligners take?</summary><p>Usually 6 to 18 months. You’ll get an accurate estimate at the first scan.</p></details>
+  <details class="rv"><summary>Are the X-rays safe?</summary><p>We use digital X-rays with significantly reduced radiation.</p></details>
+  <details class="rv"><summary>I’m afraid of dentists. What can I do?</summary><p>Tell us in advance. We’ll explain every step, stop whenever you ask, and light sedation is also available.</p></details>
+ </div>
+</div></section>
+
+<section class="ct" id="contact"><div class="w"><div class="cb rv">
+ <div class="i"><h2>Waiting for your smile</h2><p>40 Herzl St., Petah Tikva · 2nd floor · Wheelchair accessible</p>
+  <ul><li><i>☎</i><span dir="ltr">03-000-0000</span></li><li><i>✉</i>info@example.co.il</li><li><i>🕗</i>Sun–Thu 8:00–20:00 · Fri 8:00–13:00</li></ul>
+  <a class="btn" href="#top">Book online</a></div>
+ <div class="mp"><svg viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice"><rect width="600" height="400" fill="#e6f2f5"/><g fill="#d3e7ec"><rect x="20" y="20" width="200" height="140" rx="12"/><rect x="260" y="20" width="140" height="140" rx="12"/><rect x="440" y="20" width="150" height="140" rx="12"/><rect x="20" y="220" width="200" height="170" rx="12"/><rect x="440" y="220" width="150" height="170" rx="12"/></g><rect x="260" y="220" width="140" height="170" rx="12" fill="#bfe3da"/><path d="M0 190h600M240 0v400M420 0v400" stroke="#fff" stroke-width="22"/><g transform="translate(330 150)"><circle r="34" fill="#0fa3b1" opacity=".2"/><circle r="18" fill="#0fa3b1" stroke="#fff" stroke-width="5"/></g><rect x="268" y="96" width="124" height="34" rx="17" fill="#0b2545"/><text x="330" y="118" text-anchor="middle" font-family="Rubik" font-size="14" font-weight="600" fill="#fff">Smile Clinic</text></svg></div>
+</div></div></section>
+</main>
+<footer><div class="w"><span>© Smile Dental Clinic (fictional sample business) · * Sample figures and ratings</span><span>Design & development: <a href="https://hngproduction.com/#en">H&amp;G Productions</a></span></div></footer>
+<script>
+(function(){
+var bs=document.querySelectorAll('.tl button'),ps=document.querySelectorAll('.tp');
+bs.forEach(function(b){b.onclick=function(){bs.forEach(function(x){x.classList.remove('on')});ps.forEach(function(x){x.classList.remove('on')});b.classList.add('on');ps[+b.dataset.i].classList.add('on');};});
+document.querySelectorAll('.slots button').forEach(function(b){b.onclick=function(){document.querySelectorAll('.slots button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');};});
+var done=false,c=document.querySelector('.cnt');
+function run(){if(done)return;done=true;c.querySelectorAll('b').forEach(function(b){var n=+b.dataset.n,s=b.dataset.s||'',t0=performance.now();(function f(t){var k=Math.min(1,(t-t0)/1600);k=1-Math.pow(1-k,3);b.textContent=Math.round(n*k).toLocaleString('en-US')+s;if(k<1)requestAnimationFrame(f);})(t0);});}
+if('IntersectionObserver' in window){new IntersectionObserver(function(e){if(e[0].isIntersecting)run();}).observe(c);}else run();
+})();
+</script>
+<a class="hg-wa" href="https://wa.me/972526552657?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%A8%D7%90%D7%99%D7%AA%D7%99%20%D7%90%D7%AA%20%D7%94%D7%90%D7%AA%D7%A8%20%D7%9C%D7%93%D7%95%D7%92%D7%9E%D7%94%20%D7%A9%D7%9C%20%D7%9E%D7%A8%D7%A4%D7%90%D7%AA%20%D7%A9%D7%99%D7%A0%D7%99%D7%99%D7%9D%20%D7%97%D7%99%D7%95%D7%9A%20%D7%91%D7%90%D7%AA%D7%A8%20H%26G%20Productions%20%D7%95%D7%90%D7%A0%D7%99%20%D7%A8%D7%95%D7%A6%D7%94%20%D7%90%D7%AA%D7%A8%20%D7%9B%D7%96%D7%94%20%D7%9C%D7%A2%D7%A1%D7%A7%20%D7%A9%D7%9C%D7%99" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.3a9.7 9.7 0 0 0-8.4 14.6L2.3 21.7l4.9-1.3A9.7 9.7 0 1 0 12 2.3z" fill="#fff"/><path d="M8.6 7.2c.2-.4.4-.4.7-.4h.5c.2 0 .4 0 .6.5l.7 1.7c.1.2.1.4 0 .6l-.4.6c-.1.2-.2.3 0 .6.6 1 1.4 1.8 2.4 2.4.3.2.5.1.6 0l.6-.7c.2-.2.4-.2.6-.1l1.7.8c.2.1.4.2.4.4 0 .5-.1 1.2-.6 1.6-.5.4-1.2.7-2 .6-1.6-.3-3.4-1.3-4.7-2.7-1.2-1.3-2.1-2.9-2.2-4.2 0-.6.2-1.2.5-1.7z" fill="#25d366"/></svg></a>
+<div class="hg-toast" id="hgToast"></div>
+<script>
+document.documentElement.classList.add('js');
+(function(){
+var els=document.querySelectorAll('.rv');
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.remove('pre');io.unobserve(e.target);}});},{threshold:.1});
+els.forEach(function(el){if(el.getBoundingClientRect().top>innerHeight){el.classList.add('pre');io.observe(el);}});}
+var t=document.getElementById('hgToast'),tm;
+window.hgToast=function(){t.innerHTML='This is a sample site, so nothing is sent. On your real site, inquiries go straight to your email and WhatsApp. <a href="https://hngproduction.com/#en">Want a site like this?</a>';t.classList.add('on');clearTimeout(tm);tm=setTimeout(function(){t.classList.remove('on')},6500);};
+document.querySelectorAll('form[data-demo]').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();hgToast();});});
+document.querySelectorAll('[data-menu]').forEach(function(b){b.addEventListener('click',function(){document.body.classList.toggle('menu-open');});});
+document.querySelectorAll('[data-close]').forEach(function(a){a.addEventListener('click',function(){document.body.classList.remove('menu-open');});});
+})();
+</script>
+</body></html>

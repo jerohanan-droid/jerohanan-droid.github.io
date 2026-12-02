@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gate 7 | Boutique Travel Agency — Tailor-Made Vacations</title>
+<meta name="description" content="Gate 7 — a boutique travel agency. Tailor-made trips, flights, hotels and itineraries, with 24/7 support throughout your trip.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Karantina:wght@400;700&family=Noto+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ultra:#2B3BFF;
+    --ultra-d:#1A24B8;
+    --navy:#0D1530;
+    --coral:#FF6447;
+    --mint:#2ED3A5;
+    --sky:#DCE6FF;
+    --paper:#F5F7FB;
+    --ink:#0D1530;
+    --mute:#5D6582;
+    --amber:#FFC24B;
+    --disp:'Karantina',sans-serif;
+    --sans:'Noto Sans',sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;overflow-x:clip}
+  body{font-family:var(--sans);background:var(--paper);color:var(--ink);font-size:17px;line-height:1.65;overflow-x:clip}
+  .strip-wrap{overflow:hidden;padding:14px 0;margin-top:-14px}
+  a{color:inherit;text-decoration:none}
+  .wrap{width:min(1260px,92vw);margin-inline:auto}
+  h1,h2,h3{font-family:var(--disp);font-weight:700;line-height:.92;letter-spacing:.01em}
+  h2{font-size:clamp(64px,8vw,120px)}
+  .label{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:13px;letter-spacing:.14em;color:var(--ultra)}
+  .label::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--coral);box-shadow:0 0 0 4px rgba(255,100,71,.2)}
+
+  /* ticket-shaped button */
+  .btn{--c:var(--coral);position:relative;display:inline-flex;align-items:center;gap:12px;padding:17px 34px;background:var(--c);color:#fff;font-family:var(--sans);font-weight:700;font-size:16px;border:0;cursor:pointer;
+    -webkit-mask:radial-gradient(circle 9px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 9px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat;
+            mask:radial-gradient(circle 9px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 9px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat;
+    transition:background .3s,transform .3s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn .pl{display:inline-block;transition:transform .5s cubic-bezier(.6,0,.3,1)}
+  .btn:hover .pl{transform:translate(14px,-6px) rotate(-12deg)}
+  .btn.blue{--c:var(--ultra)}
+  .btn.blue:hover{--c:var(--ultra-d)}
+  .btn:hover{background:#E84E31}
+  .btn.blue:hover{background:var(--ultra-d)}
+  .btn.ghost{background:transparent;color:var(--ink);-webkit-mask:none;mask:none;border:2px solid var(--ink);border-radius:999px;padding:14px 28px}
+  .btn.ghost:hover{background:var(--ink);color:#fff}
+
+  /* nav */
+  header{position:sticky;top:0;z-index:50;background:rgba(245,247,251,.86);backdrop-filter:blur(14px);border-bottom:1px solid rgba(13,21,48,.08)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:80px;gap:20px}
+  .logo{display:flex;align-items:center;gap:12px}
+  .gate{display:flex;align-items:center;height:48px;border-radius:10px;overflow:hidden;font-family:var(--disp);font-weight:700}
+  .gate .g1{background:var(--navy);color:#fff;padding:0 12px;font-size:28px;height:100%;display:grid;place-items:center}
+  .gate .g2{background:var(--amber);color:var(--navy);padding:0 12px;font-size:40px;height:100%;display:grid;place-items:center;position:relative}
+  .logo-t b{display:block;font-family:var(--disp);font-size:30px;line-height:.9;white-space:nowrap}
+  .logo-t small{font-size:11px;letter-spacing:.2em;color:var(--mute);font-weight:600}
+  .menu{display:flex;gap:30px;font-weight:600;font-size:15px}
+  .menu a{position:relative}
+  .menu a::after{content:"✈";position:absolute;left:50%;transform:translateX(-50%);top:-18px;font-size:12px;color:var(--coral);opacity:0;transition:.3s}
+  .menu a:hover::after{opacity:1;top:-14px}
+  .menu a:hover{color:var(--ultra)}
+  .burger{display:none;border:0;background:var(--navy);color:#fff;width:46px;height:46px;border-radius:12px;font-size:20px;cursor:pointer}
+
+  /* hero */
+  .hero{padding:70px 0 90px;position:relative;overflow:hidden}
+  .hero::before{content:"";position:absolute;inset:0;background:
+    radial-gradient(circle at 85% 10%,rgba(43,59,255,.12),transparent 40%),
+    radial-gradient(circle at 10% 90%,rgba(46,211,165,.14),transparent 40%)}
+  .hero-top{position:relative;display:grid;grid-template-columns:1fr auto;gap:40px;align-items:end;margin-bottom:40px}
+  .hero h1{font-size:clamp(90px,14vw,210px);color:var(--navy)}
+  .hero h1 span{color:var(--ultra);position:relative}
+  .hero h1 .q{color:var(--coral)}
+  .hero-side{max-width:380px}
+  .hero-side p{color:var(--mute);font-size:18px;margin-bottom:24px}
+  .hero-side .row{display:flex;gap:14px;flex-wrap:wrap}
+
+  /* split-flap board */
+  .board{position:relative;background:var(--navy);border-radius:22px;padding:22px 24px 26px;box-shadow:0 40px 80px -40px rgba(13,21,48,.7);overflow:hidden}
+  .board::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.05),transparent 30%);pointer-events:none}
+  .b-head{display:flex;justify-content:space-between;align-items:center;color:#8C96BE;font-weight:700;font-size:13px;letter-spacing:.18em;margin-bottom:16px;padding:0 4px}
+  .b-head .clock{font-family:var(--disp);font-size:34px;color:var(--amber);letter-spacing:.05em}
+  .b-head .t{display:flex;align-items:center;gap:12px;color:#fff;font-size:15px;letter-spacing:.2em}
+  .b-cols,.b-row{display:grid;grid-template-columns:3.2fr 1.6fr 1.2fr 1.6fr 2.2fr;gap:18px;align-items:center}
+  .b-cols{color:#8C96BE;font-size:12px;font-weight:700;letter-spacing:.16em;padding:0 4px 10px;border-bottom:1px solid rgba(255,255,255,.08)}
+  .b-row{padding:9px 4px;border-bottom:1px solid rgba(255,255,255,.05)}
+  .flap{display:flex;gap:3px;direction:ltr}
+  .flap.ltr{direction:ltr;justify-content:flex-end}
+  .c{position:relative;width:clamp(18px,1.9vw,28px);height:clamp(28px,2.8vw,42px);background:#1B2546;border-radius:4px;display:grid;place-items:center;font-family:var(--disp);font-weight:700;font-size:clamp(22px,2.3vw,34px);color:#F3F5FF;overflow:hidden;box-shadow:inset 0 -2px 0 rgba(0,0,0,.35)}
+  .c::after{content:"";position:absolute;inset:50% 0 auto;height:1px;background:rgba(0,0,0,.55)}
+  .c.f{animation:flip .09s linear}
+  @keyframes flip{0%{transform:scaleY(1)}50%{transform:scaleY(.1);filter:brightness(.6)}100%{transform:scaleY(1)}}
+  .st .c{color:var(--amber)}
+  .st.go .c{color:var(--mint)}
+  .st.late .c{color:var(--coral)}
+
+  /* marquee strip */
+  .strip{background:var(--ultra);color:#fff;overflow:hidden;transform:rotate(-1.5deg);margin:0 -2vw;position:relative;z-index:2}
+  .strip .in{display:flex;gap:46px;width:max-content;padding:16px 0;animation:mq 34s linear infinite;font-family:var(--disp);font-size:34px;white-space:nowrap}
+  .strip span{display:flex;align-items:center;gap:46px}
+  .strip span::after{content:"✈";font-size:20px;color:var(--amber)}
+  @keyframes mq{to{transform:translateX(-50%)}}
+
+  section{padding:130px 0}
+
+  /* trip machine */
+  .machine{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+  .machine::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px);background-size:26px 26px}
+  .machine .wrap{position:relative}
+  .machine .label{color:var(--amber)}
+  .m-head{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:60px}
+  .m-head p{max-width:380px;color:#A9B1D6}
+  .m-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:40px}
+  .panel{background:#141E3E;border:1px solid rgba(255,255,255,.08);border-radius:26px;padding:34px}
+  .q-t{font-weight:700;font-size:14px;letter-spacing:.12em;color:#A9B1D6;margin-bottom:14px;display:flex;justify-content:space-between}
+  .q-t b{color:var(--amber);font-weight:700;letter-spacing:.04em}
+  .q-b{margin-bottom:34px}
+  .vibes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .vibe{border:1.5px solid rgba(255,255,255,.14);background:transparent;color:#fff;border-radius:16px;padding:16px 8px;font-family:var(--sans);font-weight:600;font-size:15px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;transition:.25s}
+  .vibe i{font-style:normal;font-size:28px}
+  .vibe:hover{border-color:var(--ultra);background:rgba(43,59,255,.12)}
+  .vibe.on{background:var(--ultra);border-color:var(--ultra)}
+  .months{display:flex;gap:6px;flex-wrap:wrap}
+  .mo{border:1.5px solid rgba(255,255,255,.14);background:none;color:#fff;border-radius:999px;padding:7px 14px;font-family:var(--sans);font-size:14px;cursor:pointer;transition:.2s}
+  .mo.on{background:#fff;color:var(--navy);border-color:#fff}
+  input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:6px;background:linear-gradient(to right,var(--coral) var(--p,40%),rgba(255,255,255,.15) var(--p,40%));outline:none}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:#fff;border:6px solid var(--coral);cursor:grab}
+  input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff;border:6px solid var(--coral);cursor:grab}
+  .pax{display:flex;align-items:center;gap:16px}
+  .pax button{width:44px;height:44px;border-radius:12px;border:1.5px solid rgba(255,255,255,.2);background:none;color:#fff;font-size:22px;cursor:pointer}
+  .pax b{font-family:var(--disp);font-size:44px;min-width:40px;text-align:center}
+  .result{display:flex;flex-direction:column;gap:22px}
+  .r-board{background:#0A1026;border-radius:20px;padding:24px}
+  .r-board small{color:#8C96BE;font-size:12px;letter-spacing:.18em;font-weight:700}
+  .r-board .flap{margin-top:10px}
+  .r-board .c{width:clamp(26px,3vw,44px);height:clamp(40px,4.4vw,64px);font-size:clamp(32px,3.6vw,54px)}
+  .r-card{background:#fff;color:var(--ink);border-radius:20px;padding:28px;position:relative}
+  .r-card .top{display:flex;justify-content:space-between;align-items:start;gap:20px}
+  .r-card h3{font-size:48px}
+  .r-card .price b{font-family:var(--disp);font-size:52px;color:var(--ultra);line-height:1}
+  .r-card .price small{display:block;font-size:12px;color:var(--mute);font-weight:600;text-align:right}
+  .r-meta{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 18px}
+  .r-meta span{background:var(--sky);color:var(--ultra-d);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:700}
+  .r-days{display:grid;gap:10px;margin-bottom:22px}
+  .r-days div{display:flex;gap:14px;align-items:baseline}
+  .r-days b{font-family:var(--disp);font-size:24px;color:var(--coral);min-width:56px}
+  .r-days span{color:var(--mute);font-size:15px}
+
+  /* flight path process */
+  .process{position:relative}
+  .route{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  .plane{position:absolute;top:0;right:0;width:54px;height:54px;margin:-27px -27px 0 0;z-index:3;pointer-events:none;filter:drop-shadow(0 10px 10px rgba(13,21,48,.25))}
+  .p-head{text-align:center;margin-bottom:80px}
+  .p-head h2{margin-top:14px}
+  .stops{position:relative;display:grid;gap:120px;z-index:2}
+  .stop{width:min(440px,100%);background:#fff;border-radius:24px;padding:30px 30px 28px;box-shadow:0 20px 50px -30px rgba(13,21,48,.35);position:relative}
+  .stop:nth-child(odd){justify-self:start}
+  .stop:nth-child(even){justify-self:end}
+  .stop .code{position:absolute;top:-22px;inset-inline-start:26px;background:var(--navy);color:#fff;font-family:var(--disp);font-size:28px;padding:2px 16px;border-radius:10px}
+  .stop .code b{color:var(--amber)}
+  .stop h3{font-size:46px;margin:6px 0 10px}
+  .stop p{color:var(--mute)}
+  .stop .tm{display:inline-block;margin-top:14px;font-weight:700;font-size:13px;color:var(--ultra);background:var(--sky);padding:4px 12px;border-radius:999px}
+
+  /* boarding passes */
+  .dest{background:var(--sky)}
+  .d-head{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:60px}
+  .filters{display:flex;gap:8px;flex-wrap:wrap}
+  .filters button{border:0;background:#fff;border-radius:999px;padding:10px 18px;font-family:var(--sans);font-weight:700;font-size:14px;cursor:pointer;transition:.2s}
+  .filters button.on{background:var(--navy);color:#fff}
+  .passes{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+  .pass{display:grid;grid-template-columns:1fr 150px;background:#fff;border-radius:22px;position:relative;transition:transform .4s,box-shadow .4s;overflow:hidden}
+  .pass:hover{transform:translateY(-6px) rotate(-.6deg);box-shadow:0 30px 50px -30px rgba(13,21,48,.45)}
+  .pass.hide{display:none}
+  .pass::before,.pass::after{content:"";position:absolute;right:150px;width:26px;height:26px;border-radius:50%;background:var(--sky);transform:translateX(50%);z-index:2}
+  .pass::before{top:-13px}
+  .pass::after{bottom:-13px}
+  .p-main{padding:0 0 22px}
+  .p-band{height:120px;position:relative;overflow:hidden}
+  .p-band svg{width:100%;height:100%}
+  .p-band .air{position:absolute;top:14px;left:18px;background:rgba(255,255,255,.92);border-radius:999px;padding:3px 12px;font-size:12px;font-weight:800;letter-spacing:.12em}
+  .p-body{padding:18px 24px 0}
+  .route-row{display:flex;align-items:center;justify-content:space-between;gap:10px;direction:ltr}
+  .iata{font-family:var(--disp);font-size:56px;line-height:.9}
+  .iata small{display:block;font-family:var(--sans);font-size:12px;color:var(--mute);font-weight:600;direction:ltr;text-align:center}
+  .dash{flex:1;border-top:2px dashed #C9D1EC;position:relative;margin:0 6px}
+  .dash::after{content:"✈";position:absolute;top:-15px;right:50%;transform:translateX(50%);color:var(--ultra);font-size:18px;background:#fff;padding:0 6px}
+  .p-info{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+  .p-info small{display:block;font-size:11px;color:var(--mute);font-weight:700;letter-spacing:.1em}
+  .p-info b{font-weight:700;font-size:15px}
+  .p-stub{border-left:2px dashed #C9D1EC;padding:20px 16px;display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center;gap:10px}
+  .p-stub .pr{font-family:var(--disp);font-size:40px;white-space:nowrap;line-height:.9;color:var(--ultra)}
+  .p-stub .pr small{display:block;font-family:var(--sans);font-size:11px;color:var(--mute);font-weight:600}
+  .barcode{width:100%;height:46px;background:repeating-linear-gradient(90deg,var(--navy) 0 2px,transparent 2px 4px,var(--navy) 4px 7px,transparent 7px 8px,var(--navy) 8px 9px,transparent 9px 12px)}
+  .p-stub .btn{padding:12px 18px;font-size:14px}
+
+  /* stats */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+  .st-card{border-radius:24px;padding:30px;min-height:210px;display:flex;flex-direction:column;justify-content:space-between}
+  .st-card b{font-family:var(--disp);font-size:clamp(70px,7vw,104px);line-height:.85}
+  .st-card span{font-weight:600}
+  .st-card:nth-child(1){background:var(--ultra);color:#fff}
+  .st-card:nth-child(2){background:var(--coral);color:#fff}
+  .st-card:nth-child(3){background:var(--mint);color:var(--navy)}
+  .st-card:nth-child(4){background:var(--navy);color:#fff}
+  .st-card:nth-child(4) b{color:var(--amber)}
+
+  /* passport stamps */
+  .passport{background:#EAF0E6;position:relative;overflow:hidden}
+  .passport::before{content:"";position:absolute;inset:0;opacity:.35;background:
+    repeating-radial-gradient(circle at 20% 30%,transparent 0 18px,rgba(46,120,100,.18) 18px 19px),
+    repeating-radial-gradient(circle at 80% 70%,transparent 0 22px,rgba(43,59,255,.12) 22px 23px)}
+  .passport .wrap{position:relative}
+  .stamps{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:60px}
+  .stamp{position:relative;padding:34px 30px;border:3px solid currentColor;border-radius:18px;transition:transform .4s;mix-blend-mode:multiply}
+  .stamp::before{content:"";position:absolute;inset:6px;border:1.5px dashed currentColor;border-radius:12px;opacity:.6;pointer-events:none}
+  .stamp:nth-child(1){color:#2B3BFF;transform:rotate(-4deg)}
+  .stamp:nth-child(2){color:#D6402A;transform:rotate(3deg);border-radius:50% 50% 18px 18px / 30% 30% 18px 18px}
+  .stamp:nth-child(3){color:#1F8A6C;transform:rotate(-2deg)}
+  .stamp:hover{transform:rotate(0) scale(1.03)}
+  .stamp .h{display:flex;justify-content:space-between;align-items:center;font-family:var(--disp);font-size:30px;line-height:1;margin-bottom:14px}
+  .stamp .h small{font-family:var(--sans);font-size:11px;font-weight:800;letter-spacing:.14em;border:1.5px solid currentColor;padding:2px 8px;border-radius:6px}
+  .stamp p{font-weight:500;color:#25304F;font-size:16px}
+  .stamp .who{margin-top:14px;font-weight:800;font-size:13px;letter-spacing:.08em}
+
+  /* check-in */
+  .checkin{padding-bottom:110px}
+  .ci{display:grid;grid-template-columns:.9fr 1.1fr;background:var(--navy);color:#fff;border-radius:34px;overflow:hidden}
+  .ci-l{padding:56px;position:relative;background:var(--ultra)}
+  .ci-l h2{font-size:clamp(60px,6.5vw,100px)}
+  .ci-l p{color:#D7DCFF;margin:18px 0 34px;max-width:380px}
+  .contact{display:grid;gap:12px;font-weight:600}
+  .contact a{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.12);border-radius:14px;padding:12px 16px;transition:.25s}
+  .contact a:hover{background:rgba(255,255,255,.22)}
+  .ci-r{padding:56px}
+  .ci form{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  .fl{display:flex;flex-direction:column;gap:6px}
+  .fl.full{grid-column:1/-1}
+  .fl label{font-size:12px;font-weight:700;letter-spacing:.14em;color:#8C96BE}
+  .fl input,.fl select,.fl textarea{background:#141E3E;border:1.5px solid rgba(255,255,255,.1);border-radius:14px;padding:14px 16px;color:#fff;font-family:var(--sans);font-size:16px;outline:none;transition:.2s;resize:none}
+  .fl input:focus,.fl select:focus,.fl textarea:focus{border-color:var(--amber)}
+  .ok{display:none;grid-column:1/-1;text-align:center;padding:40px 0}
+  .ok h3{font-size:70px;color:var(--amber)}
+
+  footer{padding:40px 0 60px}
+  footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;font-size:14px;color:var(--mute)}
+
+  .wa{position:fixed;bottom:24px;right:24px;z-index:60;width:62px;height:62px;border-radius:20px;background:var(--mint);display:grid;place-items:center;box-shadow:0 16px 30px -12px rgba(13,21,48,.45);transition:.3s}
+  .wa:hover{transform:rotate(-8deg) scale(1.05)}
+
+  .in-v{opacity:0;transform:translateY(40px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}
+  .in-v.on{opacity:1;transform:none}
+
+  .mm{position:fixed;inset:80px 0 auto;background:var(--navy);z-index:49;padding:20px 6vw 30px;display:none;flex-direction:column;gap:6px}
+  .mm.open{display:flex}
+  .mm a{color:#fff;font-family:var(--disp);font-size:44px}
+
+  @media (max-width:1020px){
+    .menu,.nav .btn{display:none}
+    .burger{display:block}
+    .hero-top,.m-grid,.ci{grid-template-columns:1fr}
+    .passes{grid-template-columns:1fr}
+    .stats{grid-template-columns:1fr 1fr}
+    .stamps{grid-template-columns:1fr}
+    .b-cols,.b-row{grid-template-columns:3fr 1.5fr 2.2fr}
+    .b-cols span:nth-child(2),.b-cols span:nth-child(3),.b-row>div:nth-child(2),.b-row>div:nth-child(3){display:none}
+    .stop{justify-self:center!important}
+    section{padding:100px 0}
+  }
+  @media (max-width:600px){
+    .board{padding:16px 12px 18px}
+    .b-cols,.b-row{gap:8px}
+    .c{width:15px;height:24px;font-size:19px;border-radius:3px}
+    .flap{gap:2px}
+    .b-head .t{font-size:12px}
+    .vibes{grid-template-columns:repeat(2,1fr)}
+    .pass{grid-template-columns:1fr 110px}
+    .pass::before,.pass::after{right:110px}
+    .iata{font-size:44px}
+    .p-stub .pr{font-size:34px}
+    .ci-l,.ci-r,.panel{padding:30px 22px}
+    .ci form{grid-template-columns:1fr}
+    .r-board .c{width:22px;height:34px;font-size:28px}
+    .b-cols,.b-row{grid-template-columns:1.5fr 1fr}
+    .b-cols span:nth-child(5),.b-row>div:nth-child(5){display:none}
+    .c{width:17px;height:27px;font-size:21px}
+    .logo-t small{display:none}
+    .logo-t b{font-size:24px}
+    .gate{height:40px}.gate .g1{font-size:22px}.gate .g2{font-size:32px}
+    .stats{grid-template-columns:1fr}
+  }
+.r-board .c{width:clamp(18px,2.3vw,36px)!important;font-size:clamp(26px,2.8vw,46px)!important}@media (max-width:600px){.r-board .c{width:19px!important;height:30px!important;font-size:23px!important}.r-board .flap{gap:2px}}</style>
+<meta name="robots" content="noindex">
+<style>.hg-demo{background:#0b0f1f;color:#e8ecff;font:500 13.5px/1.4 'Heebo',system-ui,sans-serif;text-align:center;padding:8px 14px;position:relative;z-index:9999}
+.hg-demo b{font-weight:700}.hg-demo a{color:#5fd6ff;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.hg-wa{position:fixed;bottom:20px;left:20px;z-index:9998;width:60px;height:60px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 12px 30px -8px rgba(0,0,0,.45);animation:hgp 2.6s infinite}
+.hg-wa svg{width:32px;height:32px;display:block}
+@keyframes hgp{0%{box-shadow:0 0 0 0 rgba(37,211,102,.55)}70%{box-shadow:0 0 0 18px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}</style>
+</head>
+<body>
+<div class="hg-demo" dir="ltr">A sample site built by <b>H&amp;G Productions</b> · The business and details are fictional · <a href="https://hngproduction.com/#en">Want a site like this for your business?</a> · <a href="./">עברית</a></div>
+
+<header>
+  <div class="wrap nav">
+    <a href="#" class="logo" aria-label="Gate 7">
+      <span class="gate"><span class="g1">Gate</span><span class="g2">7</span></span>
+      <span class="logo-t"><b>Travel agency</b><small>TRAVEL · SINCE 2011</small></span>
+    </a>
+    <nav class="menu">
+      <a href="#machine">Trip machine</a>
+      <a href="#how">How it works</a>
+      <a href="#dest">Destinations</a>
+      <a href="#stamps">Stamps</a>
+      <a href="#checkin">Check-in</a>
+    </nav>
+    <a href="#checkin" class="btn">Plan a trip <span class="pl">✈</span></a>
+    <button class="burger" id="burger" aria-label="Menu">☰</button>
+  </div>
+</header>
+<div class="mm" id="mm"><a href="#machine">Trip machine</a><a href="#how">How it works</a><a href="#dest">Destinations</a><a href="#stamps">Stamps</a><a href="#checkin">Check-in</a></div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-top">
+      <h1>Where to <span>now</span><span class="q">?</span></h1>
+      <div class="hero-side">
+        <p>We don’t sell packages. We tailor trips — flight, hotel, itinerary and car — and stay with you on WhatsApp from the moment you take off until you land back home.</p>
+        <div class="row"><a href="#machine" class="btn">Find me a destination <span class="pl">✈</span></a><a href="#dest" class="btn ghost">Hot destinations</a></div>
+      </div>
+    </div>
+
+    <div class="board" aria-label="Departures board">
+      <div class="b-head">
+        <span class="t">✈ DEPARTURES</span>
+        <span class="clock" id="clock">00:00</span>
+      </div>
+      <div class="b-cols"><span>Destination</span><span>Flight</span><span>Time</span><span>From</span><span>Status</span></div>
+      <div id="rows"></div>
+    </div>
+  </div>
+</section>
+
+<div class="strip-wrap"><div class="strip"><div class="in" id="strip">
+  <span>Greece getaway from ₪1,390</span><span>Skiing in Austria · January</span><span>Honeymoon in Thailand</span><span>Weekend in Rome from ₪1,190</span><span>Family trip to the Netherlands</span><span>Safari in Kenya</span>
+</div></div></div>
+
+<!-- TRIP MACHINE -->
+<section class="machine" id="machine">
+  <div class="wrap">
+    <div class="m-head">
+      <div><span class="label">Trip machine</span><h2 style="margin-top:14px">Tell us your vibe.<br>The board picks the place.</h2></div>
+      <p>Three questions, one answer. It’s just the start — after that one of our planners builds it exactly for you.</p>
+    </div>
+    <div class="m-grid">
+      <div class="panel">
+        <div class="q-b"><div class="q-t">1 · What’s the vibe?</div>
+          <div class="vibes" id="vibes">
+            <button class="vibe on" data-v="beach"><i>🏝️</i>Beach & sun</button>
+            <button class="vibe" data-v="city"><i>🏙️</i>City & culture</button>
+            <button class="vibe" data-v="nature"><i>🏔️</i>Nature & views</button>
+            <button class="vibe" data-v="food"><i>🍝</i>Food & wine</button>
+            <button class="vibe" data-v="love"><i>💞</i>Romantic</button>
+            <button class="vibe" data-v="adv"><i>🧗</i>Adventure</button>
+          </div>
+        </div>
+        <div class="q-b"><div class="q-t">2 · When are you flying?</div>
+          <div class="months" id="months">
+            <button class="mo" data-m="w">Dec–Feb</button><button class="mo on" data-m="s">Mar–May</button><button class="mo" data-m="u">Jun–Aug</button><button class="mo" data-m="a">Sep–Nov</button>
+          </div>
+        </div>
+        <div class="q-b"><div class="q-t">3 · Budget per person <b id="bVal">₪4,500</b></div>
+          <input type="range" id="budget" min="1500" max="15000" step="500" value="4500" aria-label="Budget">
+        </div>
+        <div class="q-b" style="margin-bottom:0"><div class="q-t">How many travelers?</div>
+          <div class="pax"><button id="pm" aria-label="Fewer">−</button><b id="paxN">2</b><button id="pp" aria-label="More">+</button></div>
+        </div>
+      </div>
+      <div class="result">
+        <div class="r-board"><small>Your destination</small><div class="flap" id="rDest"></div></div>
+        <div class="r-card">
+          <div class="top">
+            <div><h3 id="rName">—</h3><div class="r-meta" id="rMeta"></div></div>
+            <div class="price"><b id="rPrice">—</b><small id="rTotal"></small></div>
+          </div>
+          <div class="r-days" id="rDays"></div>
+          <a href="#checkin" class="btn blue" id="rCta">Build me this trip <span class="pl">✈</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS / FLIGHT PATH -->
+<section class="process" id="how">
+  <svg class="route" id="routeSvg" preserveAspectRatio="none"><path id="routePath" fill="none" stroke="#2B3BFF" stroke-width="3" stroke-dasharray="2 12" stroke-linecap="round" opacity=".5"/></svg>
+  <svg class="plane" id="plane" viewBox="0 0 54 54"><circle cx="27" cy="27" r="26" fill="#fff"/><path d="M14 29l8-1 7-12h4l-3 12 8-1 3-4h3l-2 6 2 6h-3l-3-4-8-1 3 12h-4l-7-12-8-1z" fill="#FF6447"/></svg>
+  <div class="wrap">
+    <div class="p-head"><span class="label">How it works</span><h2>From the idea<br>to touchdown.</h2></div>
+    <div class="stops" id="stops">
+      <div class="stop in-v"><span class="code">TLV <b>01</b></span><h3>Dream call</h3><p>20 minutes on the phone or over coffee. You tell us what you love, what you hate and your budget. No forms.</p><span class="tm">⏱ Day 1</span></div>
+      <div class="stop in-v"><span class="code">PLN <b>02</b></span><h3>Tailored itinerary</h3><p>Within 48 hours you get a day-by-day itinerary with 2–3 hotel and flight options. Change as much as you like.</p><span class="tm">⏱ Two days</span></div>
+      <div class="stop in-v"><span class="code">BKG <b>03</b></span><h3>We book everything</h3><p>Flights, hotels, car, tickets and restaurants. You get one app with all your documents.</p><span class="tm">⏱ One week</span></div>
+      <div class="stop in-v"><span class="code">24/<b>7</b></span><h3>Support all the way home</h3><p>Flight canceled? Suitcase lost? Send a message — and a real planner handles it, even at 3 a.m.</p><span class="tm">⏱ The whole trip</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- DESTINATIONS -->
+<section class="dest" id="dest">
+  <div class="wrap">
+    <div class="d-head">
+      <div><span class="label">Hot destinations</span><h2 style="margin-top:14px">Boarding<br>passes.</h2></div>
+      <div class="filters" id="filters"><button class="on" data-f="all">All</button><button data-f="short">Short flight</button><button data-f="long">Far & exciting</button><button data-f="love">For couples</button></div>
+    </div>
+    <div class="passes" id="passes"></div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section>
+  <div class="wrap">
+    <div class="stats">
+      <div class="st-card in-v"><b>14</b><span>Years of successful trips</span></div>
+      <div class="st-card in-v"><b>9,400+</b><span>Travelers came back smiling</span></div>
+      <div class="st-card in-v"><b>62</b><span>Countries we’ve planned trips to</span></div>
+      <div class="st-card in-v"><b>24/7</b><span>Human planner available during your trip</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- STAMPS -->
+<section class="passport" id="stamps">
+  <div class="wrap">
+    <span class="label" style="color:#1F8A6C">Passport stamps</span>
+    <h2 style="margin-top:14px">What travelers<br>say.</h2>
+    <div class="stamps">
+      <div class="stamp in-v"><div class="h">TOKYO · JAPAN<small>APPROVED</small></div><p>They planned 12 days in Japan for us with two kids. Every train, every hotel, every restaurant — worked like clockwork. We came back in love.</p><div class="who">The Gabay family · April 2026</div></div>
+      <div class="stamp in-v"><div class="h">SANTORINI<small>ARRIVED</small></div><p>A perfect honeymoon. When our flight was canceled in Athens, within 40 minutes we had a hotel and a new flight. We didn’t lift a finger.</p><div class="who">Rotem & Alon · June 2026</div></div>
+      <div class="stamp in-v"><div class="h">REYKJAVIK<small>ENTRY</small></div><p>I asked for northern lights and views without tourists. I got a cabin in the middle of nowhere and three nights of green lights. Wow.</p><div class="who">Maya S. · February 2026</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CHECK-IN -->
+<section class="checkin" id="checkin">
+  <div class="wrap">
+    <div class="ci">
+      <div class="ci-l">
+        <span class="label" style="color:#fff">Check-in</span>
+        <h2 style="margin-top:14px">Let’s start<br>packing.</h2>
+        <p>Leave your details and a trip planner will get back to you today. The first consultation is on us.</p>
+        <div class="contact">
+          <a href="#">💬 WhatsApp · 050-000-0000</a>
+          <a href="#">📍 7 HaBarzel St., Tel Aviv · Gate 7 :)</a>
+          <a href="#">🕘 Sun–Thu 09:00–19:00</a>
+        </div>
+      </div>
+      <div class="ci-r">
+        <form id="cf">
+          <div class="fl"><label>Passenger name</label><input required placeholder="Full name"></div>
+          <div class="fl"><label>Phone</label><input required type="tel" placeholder="050-0000000"></div>
+          <div class="fl"><label>Destination (if any)</label><input id="fDest" placeholder="Not sure yet? Great"></div>
+          <div class="fl"><label>When?</label><input type="month"></div>
+          <div class="fl"><label>Number of travelers</label><select><option>1</option><option selected>2</option><option>3–4</option><option>5+</option></select></div>
+          <div class="fl"><label>Trip type</label><select><option>Couple</option><option>Family</option><option>Friends</option><option>Business</option></select></div>
+          <div class="fl full"><label>Tell us more</label><textarea rows="3" placeholder="What matters most to you on a trip?"></textarea></div>
+          <div class="fl full"><button class="btn" type="submit" style="justify-content:center">Issue boarding pass <span class="pl">✈</span></button></div>
+          <div class="ok" id="ok"><h3>Bon voyage!</h3><p style="color:#A9B1D6">Got it. A planner will get back to you in the next few hours.</p></div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span class="gate" style="height:38px"><span class="g1" style="font-size:22px">Gate</span><span class="g2" style="font-size:30px">7</span></span>
+    <span>© 2026 Gate 7 Travel Agency · Ministry of Tourism license 00000 · Member of the Israel Travel Agents Association</span>
+    <span>Terms · Accessibility · Privacy</span>
+  </div>
+</footer>
+
+<a href="#checkin" class="wa" aria-label="WhatsApp"><svg width="28" height="28" viewBox="0 0 24 24" fill="#0D1530"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2s.2-1.1.2-1.2-.2-.2-.4-.3Z"/></svg></a>
+
+<script>
+  /* ---------- split-flap engine ---------- */
+  const CH='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+  function makeFlap(el,len,ltr){el.innerHTML='';if(ltr)el.classList.add('ltr');for(let i=0;i<len;i++){const c=document.createElement('span');c.className='c';c.textContent=' ';el.appendChild(c)}return el}
+  function setFlap(el,text,delay=0){
+    const cells=[...el.children];const chars=[...text.padEnd(cells.length,' ')].slice(0,cells.length);
+    cells.forEach((c,i)=>{
+      const target=chars[i];let n=target===' '?2:5+Math.floor(Math.random()*6);
+      setTimeout(function step(){
+        c.classList.remove('f');void c.offsetWidth;c.classList.add('f');
+        if(n--<=0){c.textContent=target;return}
+        c.textContent=CH[Math.floor(Math.random()*CH.length)];
+        setTimeout(step,55);
+      },delay+i*28);
+    });
+  }
+
+  /* ---------- departures board ---------- */
+  const flights=[
+    ['Rome','G7 214','06:40','₪1,190','Boarding','go'],
+    ['Athens','G7 088','07:15','₪890','On time',''],
+    ['Tokyo','G7 901','09:30','₪5,400','On time',''],
+    ['Barcelona','G7 330','11:05','₪1,450','Delayed','late'],
+    ['New York','G7 001','13:20','₪3,900','On time',''],
+    ['Bangkok','G7 777','16:45','₪3,300','Boarding','go'],
+    ['Prague','G7 412','18:10','₪990','On time',''],
+    ['Reykjavik','G7 560','20:30','₪4,200','On time',''],
+    ['Amsterdam','G7 245','22:00','₪1,350','Delayed','late'],
+    ['Batumi','G7 120','23:40','₪790','On time','']
+  ];
+  const rowsEl=document.getElementById('rows');const rowEls=[];
+  for(let r=0;r<5;r++){
+    const row=document.createElement('div');row.className='b-row';
+    const d=makeFlap(document.createElement('div'),10),f=makeFlap(document.createElement('div'),6,true),t=makeFlap(document.createElement('div'),5,true),p=makeFlap(document.createElement('div'),6,true),s=makeFlap(document.createElement('div'),10);
+    d.className+=' flap';f.className+=' flap';t.className+=' flap';p.className+=' flap';s.className='flap st';
+    [d,f,t,p,s].forEach(x=>{x.classList.add('flap');row.appendChild(x)});
+    rowsEl.appendChild(row);rowEls.push([d,f,t,p,s]);
+  }
+  let off=0;
+  function showFlights(){
+    rowEls.forEach((cols,r)=>{
+      const fl=flights[(off+r)%flights.length];
+      setFlap(cols[0],fl[0],r*180);setFlap(cols[1],fl[1],r*180+80);setFlap(cols[2],fl[2],r*180+120);setFlap(cols[3],fl[3],r*180+160);
+      cols[4].className='flap st '+fl[5];setFlap(cols[4],fl[4],r*180+200);
+    });
+    off=(off+5)%flights.length;
+  }
+  showFlights();setInterval(showFlights,7000);
+  const clk=document.getElementById('clock');const tick=()=>clk.textContent=new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});tick();setInterval(tick,15000);
+
+  // strip duplicate
+  const strip=document.getElementById('strip');strip.innerHTML+=strip.innerHTML;
+
+  /* ---------- trip machine ---------- */
+  const trips={
+    beach:{w:['Phuket','Thailand',4900,['Andaman beaches and island hopping','A beach hut in Ao Nang','Night markets and street food']],s:['Crete','Greece',2900,['Balos and Kedrodasos beaches','White mountain villages','Sunset in Chania']],u:['Zanzibar','Tanzania',6400,['Nungwi’s white beach','Snorkeling with dolphins','Stone Town at night']],a:['Mallorca','Spain',3400,['Hidden coves','The mountain village of Deià','Tapas in Palma']]},
+    city:{w:['New York','USA',5600,['Broadway and Manhattan at the holidays','Skating in Central Park','Brooklyn and real pizza']],s:['Lisbon','Portugal',2600,['Tram 28 and the Alfama','Pastel de nata in Belém','Sunset at a miradouro']],u:['Copenhagen','Denmark',3800,['Nyhavn and a canal cruise','Cycling like a local','A Nordic chef experience']],a:['Tokyo','Japan',6900,['Shibuya and Asakusa','Food markets and sushi','Bullet train to Kyoto']]},
+    nature:{w:['Lapland','Finland',6200,['Northern lights from a glass igloo','Husky sledding','Sauna and a frozen lake']],s:['Dolomites','Italy',3600,['Treks between the peaks','Lake Braies','Mountain huts and wine']],u:['Switzerland','The Alps',5200,['The Glacier Express','Lake Oeschinen','Waterfalls and breathtaking views']],a:['Iceland','Land of fire and ice',5900,['The Golden Circle','Black-sand beaches','Your first northern lights']]},
+    food:{w:['Naples','Italy',2400,['Pizza where it was born','The Amalfi Coast','Limoncello in Sorrento']],s:['Tuscany','Italy',3900,['Chianti wineries','Cooking on a farm','Florence on foot']],u:['San Sebastián','Spain',3700,['Pintxos in the old town','Michelin restaurants','La Concha beach']],a:['Burgundy','France',4600,['The grape harvest','Ancient wine cellars','Beaune market']]},
+    love:{w:['Maldives','The Indian Ocean',11500,['An overwater villa','A beach dinner for two','Snorkeling with turtles']],s:['Paris','France',3500,['An evening cruise on the Seine','Montmartre in the morning','A picnic facing the Eiffel Tower']],u:['Santorini','Greece',4800,['Sunset in Oia','A catamaran cruise','A hotel with an infinity pool']],a:['Kyoto','Japan',7200,['Autumn leaves at the temples','A ryokan with a hot spring','A kaiseki dinner']]},
+    adv:{w:['Patagonia','Argentina',9800,['The Perito Moreno glacier','The Fitz Roy trek','A night on the ice field']],s:['Nepal','The Himalayas',4300,['The Annapurna trek','Sunrise at Poon Hill','Old Kathmandu']],u:['Kenya','Africa',8700,['Safari in the Maasai Mara','The Great Migration','A night in a tent on the savanna']],a:['Vietnam','Southeast Asia',4100,['Motorbiking the Ha Giang loop','Ha Long Bay','Hoi An by lantern light']]}
+  };
+  let vibe='beach',season='s',budget=4500,pax=2;
+  const rDest=makeFlap(document.getElementById('rDest'),13);
+  const fmt=n=>'₪'+n.toLocaleString('en-US');
+  function pickTrip(){
+    let [name,country,base,days]=trips[vibe][season];
+    const factor=Math.max(.85,Math.min(1.35,budget/base));
+    const price=Math.round(base*factor/50)*50;
+    const nights=factor>1.15?9:factor<.95?5:7;
+    setFlap(rDest,name);
+    document.getElementById('rName').textContent=name+' · '+country;
+    document.getElementById('rMeta').innerHTML=`<span>${nights} nights</span><span>${factor>1.15?'5★ hotel':factor<.95?'3★ boutique hotel':'4★ hotel'}</span><span>Direct flight / short connection</span>`;
+    document.getElementById('rPrice').textContent=fmt(price);
+    document.getElementById('rTotal').textContent=`per person · ${fmt(price*pax)} for ${pax} travelers`;
+    document.getElementById('rDays').innerHTML=days.map((d,i)=>`<div><b>Day ${[1,Math.ceil(nights/2),nights][i]}</b><span>${d}</span></div>`).join('');
+    document.getElementById('fDest').value=name;
+  }
+  document.querySelectorAll('.vibe').forEach(b=>b.onclick=()=>{document.querySelectorAll('.vibe').forEach(x=>x.classList.remove('on'));b.classList.add('on');vibe=b.dataset.v;pickTrip()});
+  document.querySelectorAll('.mo').forEach(b=>b.onclick=()=>{document.querySelectorAll('.mo').forEach(x=>x.classList.remove('on'));b.classList.add('on');season=b.dataset.m;pickTrip()});
+  const bR=document.getElementById('budget');
+  const setB=()=>{budget=+bR.value;document.getElementById('bVal').textContent=fmt(budget)+(budget>=15000?'+':'');const pc=(budget-1500)/135;bR.style.background=`linear-gradient(to right,#FF6447 ${pc}%,rgba(255,255,255,.15) ${pc}%)`};
+  let bT;bR.oninput=()=>{setB();clearTimeout(bT);bT=setTimeout(pickTrip,250)};setB();
+  document.getElementById('pm').onclick=()=>{if(pax>1){pax--;document.getElementById('paxN').textContent=pax;pickTrip()}};
+  document.getElementById('pp').onclick=()=>{if(pax<9){pax++;document.getElementById('paxN').textContent=pax;pickTrip()}};
+  // flip the machine when it scrolls into view
+  let machineShown=false;
+  new IntersectionObserver(es=>{if(es[0].isIntersecting&&!machineShown){machineShown=true;pickTrip()}},{threshold:.3}).observe(document.getElementById('machine'));
+
+  /* ---------- boarding passes ---------- */
+  const passes=[
+    {to:'FCO',city:'Rome',ctry:'Italy',nights:4,price:2190,date:'14 Mar',seat:'12A',tag:'short love',g1:'#FF9A62',g2:'#FF6447',art:'rome'},
+    {to:'HND',city:'Tokyo',ctry:'Japan',nights:10,price:7400,date:'2 Apr',seat:'41K',tag:'long',g1:'#FFB4C6',g2:'#E3567E',art:'tokyo'},
+    {to:'KEF',city:'Reykjavik',ctry:'Iceland',nights:7,price:5900,date:'8 Feb',seat:'7C',tag:'long love',g1:'#1C2B5A',g2:'#2ED3A5',art:'aurora'},
+    {to:'JTR',city:'Santorini',ctry:'Greece',nights:5,price:3600,date:'20 Jun',seat:'3F',tag:'short love',g1:'#7FB7FF',g2:'#2B3BFF',art:'santorini'},
+    {to:'HKT',city:'Phuket',ctry:'Thailand',nights:9,price:4900,date:'6 Dec',seat:'28D',tag:'long',g1:'#FFD36E',g2:'#2ED3A5',art:'palm'},
+    {to:'PRG',city:'Prague',ctry:'Czechia',nights:4,price:1890,date:'18 Dec',seat:'15B',tag:'short',g1:'#9AA4D6',g2:'#3D4A8A',art:'prague'}
+  ];
+  const arts={
+    rome:`<circle cx="320" cy="80" r="40" fill="#FFE3A3"/><path d="M60 120V70h40v50M110 120V60h60v60M180 120V75h40v45" fill="#C8492F"/><path d="M110 60a30 30 0 0 1 60 0" fill="#C8492F"/><g fill="#FF9A62"><rect x="118" y="80" width="10" height="14" rx="5"/><rect x="136" y="80" width="10" height="14" rx="5"/><rect x="154" y="80" width="10" height="14" rx="5"/></g>`,
+    tokyo:`<circle cx="320" cy="64" r="34" fill="#fff" opacity=".9"/><path d="M40 120 120 40l80 80Z" fill="#fff" opacity=".85"/><path d="M98 62l22-22 22 22Z" fill="#fff"/><g stroke="#B23A5B" stroke-width="7" stroke-linecap="round"><path d="M230 60h90M240 74h70M250 60v60M300 60v60"/></g>`,
+    aurora:`<path d="M0 60C80 20 140 90 220 40s120 10 180-10" stroke="#2ED3A5" stroke-width="22" fill="none" opacity=".7"/><path d="M0 80C90 40 160 100 240 60s100 0 160-20" stroke="#8CF5D7" stroke-width="10" fill="none" opacity=".6"/><path d="M0 120l60-30 50 20 70-40 80 40 60-20 80 30Z" fill="#0D1530"/><g fill="#fff"><circle cx="60" cy="20" r="1.5"/><circle cx="300" cy="18" r="1.5"/><circle cx="180" cy="14" r="1"/></g>`,
+    santorini:`<rect y="90" width="400" height="30" fill="#1A24B8" opacity=".6"/><g fill="#fff"><rect x="60" y="60" width="44" height="34"/><rect x="110" y="70" width="36" height="24"/><rect x="250" y="64" width="50" height="30"/></g><path d="M66 60a16 16 0 0 1 32 0" fill="#2B3BFF"/><path d="M256 64a19 19 0 0 1 38 0" fill="#2B3BFF"/><circle cx="350" cy="44" r="22" fill="#FFE3A3"/>`,
+    palm:`<circle cx="90" cy="60" r="30" fill="#FFF3C8"/><path d="M0 108c100-16 300-16 400 0v12H0Z" fill="#fff" opacity=".7"/><path d="M290 120c4-40 0-70-12-96" stroke="#5A3A1E" stroke-width="6" fill="none"/><g fill="#0E8E68"><path d="M278 24c-30-6-50 6-60 20 22-8 40-10 60-20Z"/><path d="M278 24c20-20 46-20 62-10-22 0-42 4-62 10Z"/><path d="M278 24c-8-20-30-30-48-26 18 6 32 14 48 26Z"/><path d="M278 24c20 0 40 14 46 30-16-14-30-22-46-30Z"/></g>`,
+    prague:`<g fill="#25305E"><path d="M40 120V70l20-30 20 30v50"/><path d="M100 120V60l16-34 16 34v60"/><rect x="150" y="80" width="60" height="40"/><path d="M150 80l30-24 30 24"/><path d="M230 120V64l14-30 14 30v56"/><rect x="280" y="86" width="80" height="34"/></g><circle cx="330" cy="40" r="16" fill="#FFE3A3"/><g fill="#FFC24B"><rect x="160" y="92" width="6" height="8"/><rect x="176" y="92" width="6" height="8"/><rect x="194" y="92" width="6" height="8"/></g>`
+  };
+  const pEl=document.getElementById('passes');
+  pEl.innerHTML=passes.map((p,i)=>`
+    <div class="pass in-v" data-tag="${p.tag}">
+      <div class="p-main">
+        <div class="p-band" style="background:linear-gradient(120deg,${p.g1},${p.g2})"><svg viewBox="0 0 400 120" preserveAspectRatio="xMidYMax slice">${arts[p.art]}</svg><span class="air">GATE 7 · BOARDING PASS</span></div>
+        <div class="p-body">
+          <div class="route-row"><div class="iata">TLV<small>Tel Aviv</small></div><div class="dash"></div><div class="iata">${p.to}<small>${p.city}</small></div></div>
+          <div class="p-info"><div><small>Date</small><b>${p.date}</b></div><div><small>nights</small><b>${p.nights}</b></div><div><small>Seat</small><b>${p.seat}</b></div></div>
+        </div>
+      </div>
+      <div class="p-stub">
+        <div class="pr">${fmt(p.price)}<small>per person · ${p.ctry}</small></div>
+        <div class="barcode"></div>
+        <a href="#checkin" class="btn blue" onclick="document.getElementById('fDest').value='${p.city}'">Board <span class="pl">✈</span></a>
+      </div>
+    </div>`).join('');
+  document.querySelectorAll('#filters button').forEach(b=>b.onclick=()=>{
+    document.querySelectorAll('#filters button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+    document.querySelectorAll('.pass').forEach(p=>p.classList.toggle('hide',b.dataset.f!=='all'&&!p.dataset.tag.includes(b.dataset.f)));
+  });
+
+  /* ---------- flight path on scroll ---------- */
+  const sec=document.getElementById('how'),svg=document.getElementById('routeSvg'),path=document.getElementById('routePath'),plane=document.getElementById('plane');
+  let len=0;
+  function buildRoute(){
+    const W=sec.clientWidth,H=sec.clientHeight;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+    const stops=[...document.querySelectorAll('.stop')].map(s=>{const r=s.getBoundingClientRect(),o=sec.getBoundingClientRect();return [r.left-o.left+r.width/2,r.top-o.top+r.height/2]});
+    let d=`M${W*.5} 40`;let prev=[W*.5,40];
+    stops.forEach(([x,y])=>{const my=(prev[1]+y)/2;d+=` C${prev[0]} ${my} ${x} ${my} ${x} ${y}`;prev=[x,y]});
+    d+=` C${prev[0]} ${H-60} ${W*.5} ${H-120} ${W*.5} ${H-20}`;
+    path.setAttribute('d',d);len=path.getTotalLength();movePlane();
+  }
+  function movePlane(){
+    if(!len)return;const r=sec.getBoundingClientRect();
+    const t=Math.min(1,Math.max(0,(innerHeight*.6-r.top)/(r.height)));
+    const p=path.getPointAtLength(t*len),q=path.getPointAtLength(Math.min(len,t*len+2));
+    const a=Math.atan2(q.y-p.y,q.x-p.x)*180/Math.PI;
+    plane.style.transform=`translate(${p.x}px,${p.y}px) rotate(${a}deg)`;
+  }
+  addEventListener('scroll',movePlane,{passive:true});addEventListener('resize',buildRoute);
+  addEventListener('load',buildRoute);setTimeout(buildRoute,300);
+
+  /* ---------- misc ---------- */
+  const mm=document.getElementById('mm');document.getElementById('burger').onclick=()=>mm.classList.toggle('open');mm.querySelectorAll('a').forEach(a=>a.onclick=()=>mm.classList.remove('open'));
+  document.getElementById('cf').onsubmit=e=>{e.preventDefault();[...e.target.children].forEach(c=>{if(c.id!=='ok')c.style.display='none'});document.getElementById('ok').style.display='block'};
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.15});
+  document.querySelectorAll('.in-v').forEach((el,i)=>{el.style.transitionDelay=(i%3)*.1+'s';io.observe(el)});
+</script>
+<a class="hg-wa" href="https://wa.me/972526552657?text=Hi%2C%20I%20saw%20the%20Gate%207%20sample%20site%20on%20H%26G%20Productions%20and%20I%27d%20like%20a%20site%20like%20this%20for%20my%20business" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.3a9.7 9.7 0 0 0-8.4 14.6L2.3 21.7l4.9-1.3A9.7 9.7 0 1 0 12 2.3z" fill="#fff"/><path d="M8.6 7.2c.2-.4.4-.4.7-.4h.5c.2 0 .4 0 .6.5l.7 1.7c.1.2.1.4 0 .6l-.4.6c-.1.2-.2.3 0 .6.6 1 1.4 1.8 2.4 2.4.3.2.5.1.6 0l.6-.7c.2-.2.4-.2.6-.1l1.7.8c.2.1.4.2.4.4 0 .5-.1 1.2-.6 1.6-.5.4-1.2.7-2 .6-1.6-.3-3.4-1.3-4.7-2.7-1.2-1.3-2.1-2.9-2.2-4.2 0-.6.2-1.2.5-1.7z" fill="#25d366"/></svg></a>
+<script>/* H&G demo ribbon: keep pinned top menus just below the ribbon */
+(function(){var r=document.querySelector('.hg-demo');if(!r)return;var els=[];
+function find(){els=[];document.querySelectorAll('body *').forEach(function(el){if(el===r||r.contains(el)||el.classList.contains('hg-wa'))return;var cs=getComputedStyle(el);
+if(cs.position==='fixed'&&cs.top!=='auto'&&parseFloat(cs.top)<=30&&el.offsetHeight>0&&el.offsetHeight<220&&el.offsetWidth>innerWidth*0.5)els.push(el);});}
+function place(){var h=Math.max(0,r.getBoundingClientRect().bottom);els.forEach(function(el){if(el._t0===undefined)el._t0=parseFloat(getComputedStyle(el).top)||0;el.style.top=(h+el._t0)+'px';});}
+function init(){find();place();}
+if(document.readyState==='complete')init();else addEventListener('load',init);
+addEventListener('scroll',place,{passive:true});addEventListener('resize',init);setTimeout(init,1500);})();
+</script>
+</body>
+</html>

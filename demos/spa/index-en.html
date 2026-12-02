@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Neshima | Boutique Spa & Massage — Herzliya</title>
+<meta name="description" content="Neshima — a boutique spa in Herzliya. Massages, facials, hammam and couples packages. Book online.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Varela+Round&family=Alef:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --mist:#F3F0F7;
+    --lav:#B9A7DA;
+    --lav-d:#7E68AE;
+    --plum:#33284A;
+    --plum-s:#6A5E80;
+    --blush:#F3CFCB;
+    --aqua:#A9DCD8;
+    --aqua-d:#4E9D97;
+    --sand:#EFE6DC;
+    --glass:rgba(255,255,255,.46);
+    --glass-b:rgba(255,255,255,.7);
+    --disp:'Varela Round',sans-serif;
+    --sans:'Alef',sans-serif;
+    --grad:linear-gradient(120deg,#B9A7DA,#F3CFCB 50%,#A9DCD8);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;overflow-x:clip}
+  body{font-family:var(--sans);background:var(--mist);color:var(--plum);font-size:18px;line-height:1.75;overflow-x:clip}
+  a{color:inherit;text-decoration:none}
+  .wrap{width:min(1200px,90vw);margin-inline:auto}
+  h1,h2,h3{font-family:var(--disp);font-weight:400;line-height:1.2}
+  h2{font-size:clamp(34px,4.2vw,56px)}
+  .soft{color:var(--plum-s)}
+  .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:14px;letter-spacing:.2em;color:var(--lav-d)}
+  .eyebrow i{width:26px;height:26px;border-radius:50%;background:var(--grad);display:inline-block;animation:breathe 6s ease-in-out infinite}
+  @keyframes breathe{50%{transform:scale(.7);opacity:.7}}
+
+  /* orbs */
+  .orbs{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+  .orb{position:absolute;border-radius:50%;filter:blur(70px);opacity:.75;animation:drift 26s ease-in-out infinite}
+  .orb.a{width:520px;height:520px;background:#D7C8F2;top:-120px;left:-80px}
+  .orb.b{width:460px;height:460px;background:#F7D6D1;top:40%;right:-140px;animation-duration:32s;animation-delay:-8s}
+  .orb.c{width:420px;height:420px;background:#BFE6E2;bottom:-120px;left:20%;animation-duration:28s;animation-delay:-14s}
+  @keyframes drift{33%{transform:translate(-80px,60px) scale(1.1)}66%{transform:translate(60px,30px) scale(.92)}}
+
+  .glass{background:var(--glass);backdrop-filter:blur(22px) saturate(140%);-webkit-backdrop-filter:blur(22px) saturate(140%);border:1px solid var(--glass-b);box-shadow:0 20px 50px -30px rgba(51,40,74,.35)}
+
+  /* buttons: glowing gradient pill */
+  .btn{position:relative;display:inline-flex;align-items:center;gap:10px;padding:17px 34px;border-radius:999px;border:0;cursor:pointer;font-family:var(--disp);font-size:16px;color:var(--plum);background:var(--grad);background-size:200% 100%;box-shadow:0 12px 30px -12px rgba(126,104,174,.6);transition:background-position .8s,box-shadow .4s,transform .4s}
+  .btn:hover{background-position:100% 0;box-shadow:0 18px 40px -12px rgba(126,104,174,.75);transform:translateY(-2px)}
+  .btn.dark{background:var(--plum);color:#fff}
+  .btn.dark:hover{background:#4A3B66}
+  .btn.glassy{background:rgba(255,255,255,.5);backdrop-filter:blur(10px);border:1px solid var(--glass-b);box-shadow:none}
+  .btn.glassy:hover{background:#fff}
+  .btn .dot{width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 0 0 rgba(255,255,255,.8);animation:pulse 2.4s infinite}
+  @keyframes pulse{70%{box-shadow:0 0 0 10px rgba(255,255,255,0)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
+
+  /* nav */
+  header{position:fixed;inset:0 0 auto;z-index:50;transition:.5s}
+  header.s{background:rgba(243,240,247,.7);backdrop-filter:blur(18px);box-shadow:0 1px 0 rgba(51,40,74,.06)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:86px}
+  .logo{display:flex;align-items:center;gap:12px}
+  .logo b{font-family:var(--disp);font-size:28px;font-weight:400;display:block;line-height:1}
+  .logo small{font-size:11px;letter-spacing:.32em;color:var(--plum-s)}
+  .menu{display:flex;gap:34px;font-size:17px}
+  .menu a{color:var(--plum-s);transition:.3s}
+  .menu a:hover{color:var(--plum)}
+  .burger{display:none;width:46px;height:46px;border-radius:50%;border:1px solid var(--glass-b);background:var(--glass);font-size:18px;cursor:pointer;color:var(--plum)}
+
+  /* hero */
+  .hero{min-height:clamp(680px,100vh,900px);display:grid;place-items:center;position:relative;overflow:hidden;padding:120px 0 80px;cursor:crosshair}
+  .ripples{position:absolute;inset:0;pointer-events:none}
+  .rp{position:absolute;border-radius:50%;border:1.5px solid rgba(126,104,174,.45);transform:translate(-50%,-50%) scale(0);animation:rip 2.6s ease-out forwards}
+  @keyframes rip{to{transform:translate(-50%,-50%) scale(1);opacity:0}}
+  .hero-in{position:relative;text-align:center;z-index:2;cursor:auto}
+  .halo{position:absolute;width:min(560px,80vw);aspect-ratio:1;border-radius:50%;right:50%;top:50%;transform:translate(50%,-52%);background:radial-gradient(circle,rgba(255,255,255,.8),rgba(255,255,255,0) 68%);z-index:-1}
+  .halo::before,.halo::after{content:"";position:absolute;inset:-40px;border-radius:50%;border:1px solid rgba(126,104,174,.18);animation:ring 8s ease-in-out infinite}
+  .halo::after{inset:-100px;animation-delay:-4s}
+  @keyframes ring{50%{transform:scale(1.05);opacity:.4}}
+  .hero h1{font-size:clamp(54px,8.6vw,124px);letter-spacing:-.01em}
+  .hero h1 .g{background:linear-gradient(120deg,#7E68AE,#D88B84 50%,#4E9D97);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p{max-width:520px;margin:20px auto 40px;font-size:20px}
+  .hero .acts{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .avail{position:absolute;bottom:60px;left:5vw;display:flex;align-items:center;gap:14px;padding:14px 18px 14px 22px;border-radius:22px;z-index:2;cursor:auto}
+  .avail .live{width:10px;height:10px;border-radius:50%;background:#59C39A;box-shadow:0 0 0 5px rgba(89,195,154,.2)}
+  .avail b{display:block;font-family:var(--disp);font-weight:400}
+  .avail small{color:var(--plum-s);font-size:14px}
+  .hint{position:absolute;bottom:60px;right:5vw;font-size:14px;color:var(--plum-s);z-index:2;display:flex;align-items:center;gap:10px}
+  .hint span{width:34px;height:34px;border-radius:50%;border:1px solid rgba(126,104,174,.4);display:grid;place-items:center;animation:breathe 3s infinite}
+
+  section{padding:130px 0;position:relative}
+
+  /* breathe */
+  .breath{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+  .b-stage{position:relative;aspect-ratio:1;width:100%;max-width:480px;margin:0 auto;display:grid;place-items:center;border-radius:50%}
+  .b-ring{position:absolute;inset:0;border-radius:50%;border:1px dashed rgba(126,104,174,.35)}
+  .b-ring.r2{inset:12%;border-style:solid;border-color:rgba(255,255,255,.8)}
+  .b-circle{width:42%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#D7C8F2 40%,#A9DCD8 100%);box-shadow:0 0 80px rgba(185,167,218,.7),inset 0 -10px 30px rgba(78,157,151,.25);transition:transform 4s cubic-bezier(.45,0,.55,1);display:grid;place-items:center}
+  .b-txt{position:absolute;text-align:center;pointer-events:none}
+  .b-txt b{display:block;font-family:var(--disp);font-weight:400;font-size:30px}
+  .b-txt small{font-size:15px;color:var(--plum-s)}
+  .b-count{font-family:var(--disp);font-size:56px;line-height:1;color:var(--lav-d)}
+  .modes{display:flex;gap:8px;margin:26px 0 30px;flex-wrap:wrap}
+  .mode{padding:10px 18px;border-radius:999px;border:1px solid rgba(126,104,174,.3);background:transparent;font-family:var(--sans);font-size:16px;color:var(--plum);cursor:pointer;transition:.3s}
+  .mode.on{background:var(--plum);color:#fff;border-color:var(--plum)}
+  .cycles{margin-top:22px;color:var(--plum-s);font-size:15px}
+
+  /* treatments */
+  .t-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:60px;flex-wrap:wrap}
+  .t-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .tr{border-radius:34px;padding:32px;transition:transform .6s cubic-bezier(.2,.8,.2,1),box-shadow .6s;position:relative;overflow:hidden}
+  .tr::before{content:"";position:absolute;width:220px;height:220px;border-radius:50%;top:-80px;right:-60px;background:var(--c,#D7C8F2);filter:blur(40px);opacity:.55;transition:.8s}
+  .tr:hover{transform:translateY(-10px)}
+  .tr:hover::before{transform:scale(1.5);opacity:.8}
+  .tr .ic{width:88px;height:88px;position:relative;margin-bottom:22px}
+  .tr h3{font-size:28px;position:relative}
+  .tr p{color:var(--plum-s);font-size:16px;margin:8px 0 20px;position:relative;min-height:84px}
+  .tr .meta{display:flex;justify-content:space-between;align-items:center;position:relative;border-top:1px solid rgba(51,40,74,.08);padding-top:18px}
+  .tr .meta b{font-family:var(--disp);font-weight:400;font-size:24px}
+  .tr .meta small{color:var(--plum-s);font-size:14px}
+  .tr .go{width:46px;height:46px;border-radius:50%;background:#fff;display:grid;place-items:center;transition:.4s}
+  .tr:hover .go{background:var(--plum);color:#fff;transform:rotate(-45deg)}
+
+  /* designer */
+  .designer{background:linear-gradient(180deg,transparent,rgba(255,255,255,.5) 20%,rgba(255,255,255,.5) 80%,transparent)}
+  .d-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:30px;margin-top:60px}
+  .d-box{border-radius:36px;padding:40px}
+  .step{margin-bottom:36px}
+  .step:last-child{margin-bottom:0}
+  .step h4{font-family:var(--disp);font-weight:400;font-size:20px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center}
+  .step h4 span{font-family:var(--sans);font-size:15px;color:var(--lav-d)}
+  .chips{display:flex;flex-wrap:wrap;gap:10px}
+  .chip{padding:12px 20px;border-radius:999px;border:1px solid rgba(51,40,74,.12);background:rgba(255,255,255,.6);font-family:var(--sans);font-size:16px;cursor:pointer;color:var(--plum);transition:.3s}
+  .chip:hover{background:#fff}
+  .chip.on{background:var(--plum);color:#fff;border-color:var(--plum)}
+  .oils{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  .oil{border-radius:24px;padding:18px 10px 14px;border:1px solid rgba(51,40,74,.1);background:rgba(255,255,255,.6);cursor:pointer;text-align:center;transition:.3s;font-family:var(--sans);font-size:15px;color:var(--plum)}
+  .oil i{display:block;width:36px;height:46px;margin:0 auto 8px;border-radius:40% 40% 46% 46% / 30% 30% 60% 60%;background:var(--o);box-shadow:inset -5px -6px 0 rgba(0,0,0,.08),inset 5px 5px 0 rgba(255,255,255,.4);transition:.4s}
+  .oil.on{background:#fff;border-color:var(--lav-d);box-shadow:0 10px 24px -14px rgba(51,40,74,.5)}
+  .oil.on i{transform:translateY(-4px) rotate(-6deg)}
+  .durs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .dur{border-radius:22px;padding:16px;border:1px solid rgba(51,40,74,.1);background:rgba(255,255,255,.6);cursor:pointer;font-family:var(--sans);color:var(--plum);transition:.3s}
+  .dur b{display:block;font-family:var(--disp);font-weight:400;font-size:28px;line-height:1.1}
+  .dur.on{background:var(--plum);color:#fff}
+  .pressure{position:relative;height:70px;border-radius:22px;background:rgba(255,255,255,.6);overflow:hidden;border:1px solid rgba(51,40,74,.08)}
+  .pressure svg{position:absolute;inset:0;width:100%;height:100%}
+  .pressure input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize}
+  .p-lbl{display:flex;justify-content:space-between;font-size:14px;color:var(--plum-s);margin-top:8px}
+  .summary{border-radius:36px;padding:40px;background:var(--plum);color:#fff;position:sticky;top:110px;overflow:hidden}
+  .summary::before{content:"";position:absolute;width:300px;height:300px;border-radius:50%;background:var(--sum,#B9A7DA);filter:blur(80px);opacity:.45;top:-120px;right:-80px;transition:background 1s}
+  .summary>*{position:relative}
+  .summary .eyebrow{color:#D9CCF2}
+  .summary h3{font-size:36px;margin:14px 0 6px}
+  .summary p{color:#C9C0DA;font-size:16px}
+  .s-lines{margin:26px 0;display:grid;gap:12px}
+  .s-lines div{display:flex;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.12);padding-bottom:10px;font-size:16px}
+  .s-lines span:first-child{color:#C9C0DA}
+  .s-total{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:26px}
+  .s-total b{font-family:var(--disp);font-weight:400;font-size:52px}
+  .summary .btn{width:100%;justify-content:center}
+
+  /* rituals pebbles */
+  .rituals{display:flex;gap:24px;justify-content:center;flex-wrap:wrap;margin-top:60px}
+  .pebble{width:250px;padding:40px 28px;text-align:center;transition:.8s cubic-bezier(.2,.8,.2,1)}
+  .pebble:nth-child(1){border-radius:42% 58% 48% 52% / 54% 46% 54% 46%}
+  .pebble:nth-child(2){border-radius:54% 46% 58% 42% / 44% 56% 44% 56%;transform:translateY(40px)}
+  .pebble:nth-child(3){border-radius:48% 52% 42% 58% / 56% 44% 56% 44%}
+  .pebble:nth-child(4){border-radius:56% 44% 52% 48% / 48% 52% 48% 52%;transform:translateY(40px)}
+  .pebble:hover{border-radius:50%}
+  .pebble .e{font-size:40px}
+  .pebble h3{font-size:24px;margin:10px 0 6px}
+  .pebble p{font-size:15px;color:var(--plum-s)}
+
+  /* packages */
+  .pk-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:60px;align-items:stretch}
+  .pk{border-radius:36px;padding:40px 34px;display:flex;flex-direction:column}
+  .pk.feat{background:linear-gradient(160deg,rgba(215,200,242,.85),rgba(243,207,203,.85) 55%,rgba(191,230,226,.85));border:1px solid #fff;transform:scale(1.04)}
+  .pk .tag{align-self:flex-start;font-size:13px;letter-spacing:.14em;background:#fff;border-radius:999px;padding:4px 14px;margin-bottom:18px}
+  .pk h3{font-size:30px}
+  .pk .pr{font-family:var(--disp);font-size:50px;margin:12px 0 4px;line-height:1}
+  .pk .pr small{font-size:16px;color:var(--plum-s);font-family:var(--sans)}
+  .pk ul{list-style:none;margin:22px 0 30px;display:grid;gap:12px;flex:1}
+  .pk li{display:flex;gap:12px;font-size:16px}
+  .pk li::before{content:"";flex:none;width:18px;height:18px;margin-top:5px;border-radius:50%;background:var(--grad)}
+  .pk .btn{justify-content:center}
+
+  /* reviews */
+  .rev{text-align:center;max-width:900px;margin:0 auto}
+  .rev-stage{position:relative;min-height:240px;margin-top:40px}
+  .rq{position:absolute;inset:0;opacity:0;filter:blur(10px);transition:1.2s;pointer-events:none}
+  .rq.on{opacity:1;filter:none;pointer-events:auto}
+  .rq p{font-family:var(--disp);font-size:clamp(24px,2.8vw,36px);line-height:1.55}
+  .rq cite{display:block;margin-top:24px;font-style:normal;color:var(--lav-d);font-size:16px}
+  .dots{display:flex;gap:10px;justify-content:center;margin-top:20px}
+  .dots button{width:12px;height:12px;border-radius:50%;border:0;background:rgba(126,104,174,.25);cursor:pointer;transition:.4s}
+  .dots button.on{background:var(--lav-d);width:34px;border-radius:8px}
+
+  /* gift card */
+  .gift{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+  .card3d{perspective:1200px}
+  .gcard{aspect-ratio:1.6;border-radius:28px;padding:34px;position:relative;overflow:hidden;color:var(--plum);background:linear-gradient(135deg,#E5DBF6,#F7DCD7 50%,#CDEDEA);box-shadow:0 40px 70px -30px rgba(51,40,74,.5);transform-style:preserve-3d;transition:transform .15s ease-out;display:flex;flex-direction:column;justify-content:space-between}
+  .gcard .shine{position:absolute;inset:0;background:radial-gradient(circle at var(--x,30%) var(--y,20%),rgba(255,255,255,.75),transparent 45%);pointer-events:none;mix-blend-mode:soft-light}
+  .gcard .top{display:flex;justify-content:space-between;align-items:start}
+  .gcard .amt{font-family:var(--disp);font-size:clamp(46px,5vw,70px);line-height:1}
+  .gcard .to{font-size:16px;color:var(--plum-s)}
+  .gcard svg.pebbles{position:absolute;bottom:-20px;right:-10px;width:56%;opacity:.5}
+  .amts{display:flex;gap:10px;margin:28px 0;flex-wrap:wrap}
+  .gift input[type=text]{width:100%;border:0;border-bottom:1px solid rgba(51,40,74,.2);background:transparent;padding:12px 0;font-family:var(--sans);font-size:18px;color:var(--plum);outline:none;margin-bottom:28px}
+
+  /* booking */
+  .book-box{border-radius:40px;padding:56px;display:grid;grid-template-columns:.8fr 1.2fr;gap:60px}
+  .book-box>div{min-width:0}
+  .days{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
+  .day{flex:0 0 74px;border-radius:22px;padding:12px 0;text-align:center;border:1px solid rgba(51,40,74,.1);background:rgba(255,255,255,.6);cursor:pointer;font-family:var(--sans);color:var(--plum);transition:.3s}
+  .day b{display:block;font-family:var(--disp);font-weight:400;font-size:26px;line-height:1.1}
+  .day small{font-size:13px;color:var(--plum-s)}
+  .day.on{background:var(--plum);color:#fff}
+  .day.on small{color:#D9CCF2}
+  .slots{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:24px 0}
+  .slot{padding:12px 0;border-radius:16px;border:1px solid rgba(51,40,74,.1);background:rgba(255,255,255,.6);font-family:var(--disp);font-size:16px;cursor:pointer;color:var(--plum);transition:.3s}
+  .slot:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+  .slot.on{background:var(--grad);border-color:transparent}
+  .f2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:22px}
+  .f2 input{border:1px solid rgba(51,40,74,.12);background:rgba(255,255,255,.7);border-radius:16px;padding:14px 18px;font-family:var(--sans);font-size:17px;color:var(--plum);outline:none}
+  .f2 input:focus{border-color:var(--lav-d)}
+  .done{display:none;text-align:center;padding:40px 0}
+  .done h3{font-size:40px}
+
+  footer{padding:60px 0 50px;text-align:center;color:var(--plum-s);font-size:15px}
+  footer .links{display:flex;justify-content:center;gap:26px;margin:20px 0;flex-wrap:wrap}
+
+  .wa{position:fixed;bottom:24px;right:24px;z-index:60;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;transition:.4s}
+  .wa:hover{transform:scale(1.08)}
+
+  .fade{opacity:0;transform:translateY(30px);filter:blur(6px);transition:opacity 1.2s ease,transform 1.2s ease,filter 1.2s ease}
+  .fade.in{opacity:1;transform:none;filter:none}
+
+  .mm{position:fixed;inset:96px 5vw auto;z-index:49;border-radius:30px;padding:16px;display:none;flex-direction:column}
+  .mm.open{display:flex}
+  .mm a{padding:14px 18px;font-family:var(--disp);font-size:22px;border-radius:18px}
+  .mm a:hover{background:#fff}
+
+  @media (max-width:1000px){
+    .menu,.nav .btn{display:none}
+    .burger{display:block}
+    .breath,.d-grid,.gift,.book-box{grid-template-columns:1fr;gap:50px}
+    .t-grid,.pk-grid{grid-template-columns:1fr}
+    .pk.feat{transform:none}
+    .summary{position:static}
+    .pebble:nth-child(2),.pebble:nth-child(4){transform:none}
+    section{padding:100px 0}
+    .avail{left:5vw;right:5vw;bottom:26px;justify-content:center}
+    .hero{padding-bottom:140px}
+    .hint{display:none}
+  }
+  @media (max-width:560px){
+    .d-box,.summary,.book-box{padding:28px 20px}
+    .oils{grid-template-columns:repeat(2,1fr)}
+    .slots{grid-template-columns:repeat(3,1fr)}
+    .f2{grid-template-columns:1fr}
+    .pebble{width:100%}
+    .tr p{min-height:0}
+  }
+</style>
+<meta name="robots" content="noindex">
+<style>.hg-demo{background:#0b0f1f;color:#e8ecff;font:500 13.5px/1.4 'Heebo',system-ui,sans-serif;text-align:center;padding:8px 14px;position:relative;z-index:9999}
+.hg-demo b{font-weight:700}.hg-demo a{color:#5fd6ff;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.hg-wa{position:fixed;bottom:20px;left:20px;z-index:9998;width:60px;height:60px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 12px 30px -8px rgba(0,0,0,.45);animation:hgp 2.6s infinite}
+.hg-wa svg{width:32px;height:32px;display:block}
+@keyframes hgp{0%{box-shadow:0 0 0 0 rgba(37,211,102,.55)}70%{box-shadow:0 0 0 18px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}</style>
+</head>
+<body>
+<div class="hg-demo" dir="ltr">A sample site built by <b>H&amp;G Productions</b> · The business and details are fictional · <a href="https://hngproduction.com/#en">Want a site like this for your business?</a> · <a href="./">עברית</a></div>
+
+<div class="orbs"><div class="orb a"></div><div class="orb b"></div><div class="orb c"></div></div>
+
+<header id="hdr">
+  <div class="wrap nav">
+    <a href="#" class="logo" aria-label="Neshima">
+      <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+        <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#B9A7DA"/><stop offset=".5" stop-color="#F3CFCB"/><stop offset="1" stop-color="#A9DCD8"/></linearGradient></defs>
+        <circle cx="24" cy="24" r="23" stroke="url(#lg)" stroke-width="1.5"/>
+        <circle cx="24" cy="24" r="17" stroke="url(#lg)" stroke-width="1" opacity=".6"/>
+        <ellipse cx="24" cy="32" rx="10" ry="4.5" fill="#7E68AE"/>
+        <ellipse cx="24" cy="24.5" rx="7.5" ry="3.6" fill="#D88B84"/>
+        <ellipse cx="24" cy="18" rx="5" ry="2.8" fill="#4E9D97"/>
+      </svg>
+      <span><b>Neshima</b><small>SPA · MASSAGE</small></span>
+    </a>
+    <nav class="menu">
+      <a href="#breathe">Breathe</a>
+      <a href="#treatments">Treatments</a>
+      <a href="#designer">Design a treatment</a>
+      <a href="#packages">Packages</a>
+      <a href="#gift">Gift card</a>
+    </nav>
+    <a href="#book" class="btn">Book now <span class="dot"></span></a>
+    <button class="burger glass" id="burger" aria-label="Menu">☰</button>
+  </div>
+</header>
+<div class="mm glass" id="mm"><a href="#breathe">Breathe</a><a href="#treatments">Treatments</a><a href="#designer">Design a treatment</a><a href="#packages">Packages</a><a href="#gift">Gift card</a><a href="#book">Book now</a></div>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="ripples" id="ripples"></div>
+  <div class="hero-in">
+    <div class="halo"></div>
+    <span class="eyebrow fade"><i></i>Boutique spa · Herzliya Pituach</span>
+    <h1 class="fade" style="margin-top:20px">Breathe.<br><span class="g">You’re already here.</span></h1>
+    <p class="soft fade">90 minutes while the world waits outside. Massages, facials and hammam — in a quiet stone house, with therapists who listen to your body.</p>
+    <div class="acts fade"><a href="#book" class="btn dark">Book a treatment</a><a href="#breathe" class="btn glassy">Breathe with us for a minute</a></div>
+  </div>
+  <div class="avail glass fade"><span class="live"></span><div><b>Slot available today · 14:30</b><small>Swedish massage 60 min · Noa</small></div></div>
+  <div class="hint"><span>◌</span>Click the screen</div>
+</section>
+
+<!-- BREATHE -->
+<section id="breathe">
+  <div class="wrap breath">
+    <div class="b-stage fade" id="bStage">
+      <div class="b-ring"></div><div class="b-ring r2"></div>
+      <div class="b-circle" id="bCircle"></div>
+      <div class="b-txt"><b id="bPhase">Ready?</b><div class="b-count" id="bCount"></div><small id="bSub">Press "Start"</small></div>
+    </div>
+    <div>
+      <span class="eyebrow"><i></i>A minute of calm</span>
+      <h2 class="fade" style="margin:16px 0">Before you choose a treatment —<br>let’s breathe together.</h2>
+      <p class="soft">Follow the circle: it grows as you inhale and shrinks as you exhale. Three rounds are enough to feel the difference.</p>
+      <div class="modes" id="modes">
+        <button class="mode on" data-m="0">Calm · 4-7-8</button>
+        <button class="mode" data-m="1">Balance · 4-4-4-4</button>
+        <button class="mode" data-m="2">Energy · 6-2</button>
+      </div>
+      <button class="btn" id="bStart">Start breathing</button>
+      <div class="cycles" id="bCycles">0 rounds completed</div>
+    </div>
+  </div>
+</section>
+
+<!-- TREATMENTS -->
+<section id="treatments">
+  <div class="wrap">
+    <div class="t-head">
+      <div><span class="eyebrow"><i></i>Treatment menu</span><h2 class="fade" style="margin-top:16px">What is your body<br>asking for today?</h2></div>
+      <p class="soft" style="max-width:380px">All treatments include herbal tea, a robe and slippers, plus hammam and sauna access before and after.</p>
+    </div>
+    <div class="t-grid">
+      <div class="tr glass fade" style="--c:#D7C8F2">
+        <svg class="ic" viewBox="0 0 88 88"><circle cx="44" cy="44" r="40" fill="#fff" opacity=".7"/><path d="M26 54c8-4 12-14 18-14s10 10 18 14" stroke="#7E68AE" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M30 40c4-8 10-12 14-12s10 4 14 12" stroke="#B9A7DA" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+        <h3>Swedish massage</h3><p>Long, enveloping strokes that release tension and improve circulation. Best for a first visit.</p>
+        <div class="meta"><div><b>₪340</b> <small>· 60 min</small></div><a href="#designer" class="go">→</a></div>
+      </div>
+      <div class="tr glass fade" style="--c:#F3CFCB">
+        <svg class="ic" viewBox="0 0 88 88"><circle cx="44" cy="44" r="40" fill="#fff" opacity=".7"/><ellipse cx="44" cy="58" rx="20" ry="8" fill="#6A5E80"/><ellipse cx="44" cy="45" rx="15" ry="6.5" fill="#8E81A6"/><ellipse cx="44" cy="34" rx="10" ry="5" fill="#B3A8C6"/></svg>
+        <h3>Hot stones</h3><p>Warm basalt stones placed along the spine relax deep muscles. Perfect for winter.</p>
+        <div class="meta"><div><b>₪420</b> <small>· 75 min</small></div><a href="#designer" class="go">→</a></div>
+      </div>
+      <div class="tr glass fade" style="--c:#BFE6E2">
+        <svg class="ic" viewBox="0 0 88 88"><circle cx="44" cy="44" r="40" fill="#fff" opacity=".7"/><path d="M44 22v44M30 36l14 14 14-14" stroke="#4E9D97" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="44" cy="22" r="5" fill="#A9DCD8"/></svg>
+        <h3>Deep tissue</h3><p>Focused pressure on deep muscle layers. For a stiff back, athletes and anyone who sits at a screen all day.</p>
+        <div class="meta"><div><b>₪390</b> <small>· 60 min</small></div><a href="#designer" class="go">→</a></div>
+      </div>
+      <div class="tr glass fade" style="--c:#F7E3C8">
+        <svg class="ic" viewBox="0 0 88 88"><circle cx="44" cy="44" r="40" fill="#fff" opacity=".7"/><path d="M44 24c-8 10-12 18-12 24a12 12 0 0 0 24 0c0-6-4-14-12-24Z" fill="#E6B98A"/><path d="M40 50a5 5 0 0 0 5 5" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>
+        <h3>Aromatherapy</h3><p>A gentle massage with a blend of essential oils chosen to match your mood that day.</p>
+        <div class="meta"><div><b>₪360</b> <small>· 60 min</small></div><a href="#designer" class="go">→</a></div>
+      </div>
+      <div class="tr glass fade" style="--c:#F3CFCB">
+        <svg class="ic" viewBox="0 0 88 88"><circle cx="44" cy="44" r="40" fill="#fff" opacity=".7"/><circle cx="44" cy="40" r="14" fill="#F3CFCB"/><path d="M38 40h2M48 40h2M40 47c3 2 5 2 8 0" stroke="#33284A" stroke-width="2" stroke-linecap="round"/><g fill="#A9DCD8"><circle cx="26" cy="30" r="3"/><circle cx="62" cy="28" r="2.4"/><circle cx="60" cy="58" r="3"/></g></svg>
+        <h3>Glow facial</h3><p>Deep cleansing, an organic mask and a lymphatic facial massage. Your skin breathes, you relax.</p>
+        <div class="meta"><div><b>₪380</b> <small>· 70 min</small></div><a href="#designer" class="go">→</a></div>
+      </div>
+      <div class="tr glass fade" style="--c:#D7C8F2">
+        <svg class="ic" viewBox="0 0 88 88"><circle cx="44" cy="44" r="40" fill="#fff" opacity=".7"/><path d="M30 46c0-8 6-12 10-12 3 0 4 2 4 2s1-2 4-2c4 0 10 4 10 12 0 8-14 16-14 16S30 54 30 46Z" fill="#D88B84"/><path d="M24 34c4-2 6-6 6-10M64 34c-4-2-6-6-6-10" stroke="#B9A7DA" stroke-width="2.4" stroke-linecap="round"/></svg>
+        <h3>Couples massage</h3><p>Two therapists, one room, two people leaving calmer. Includes a glass of cava and a fruit basket.</p>
+        <div class="meta"><div><b>₪690</b> <small>· per couple · 60 min</small></div><a href="#designer" class="go">→</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DESIGNER -->
+<section class="designer" id="designer">
+  <div class="wrap">
+    <div style="text-align:center"><span class="eyebrow"><i></i>Your treatment</span><h2 class="fade" style="margin-top:16px">Design a treatment made exactly for you.</h2></div>
+    <div class="d-grid">
+      <div class="d-box glass">
+        <div class="step"><h4>How are you feeling today? <span id="moodTip">We’ll recommend the right treatment</span></h4>
+          <div class="chips" id="moods"><button class="chip on" data-t="0">Tense</button><button class="chip" data-t="2">My back hurts</button><button class="chip" data-t="1">Cold & tired</button><button class="chip" data-t="3">Need to disconnect</button><button class="chip" data-t="4">Want to glow</button></div>
+        </div>
+        <div class="step"><h4>Choice of oil <span id="oilName">Lavender — calming</span></h4>
+          <div class="oils" id="oils">
+            <button class="oil on" style="--o:#C3B2E6" data-c="#B9A7DA" data-n="Lavender — calming"><i></i>Lavender</button>
+            <button class="oil" style="--o:#A9DCD8" data-c="#A9DCD8" data-n="Eucalyptus — refreshing"><i></i>Eucalyptus</button>
+            <button class="oil" style="--o:#F6C98A" data-c="#F6C98A" data-n="Citrus — energizing"><i></i>Citrus</button>
+            <button class="oil" style="--o:#F3CFCB" data-c="#F3CFCB" data-n="Rose — pampering"><i></i>Rose</button>
+          </div>
+        </div>
+        <div class="step"><h4>Duration</h4>
+          <div class="durs" id="durs"><button class="dur" data-d="60"><b>60</b>minutes</button><button class="dur on" data-d="90"><b>90</b>minutes</button><button class="dur" data-d="120"><b>120</b>minutes</button></div>
+        </div>
+        <div class="step"><h4>Pressure <span id="pName">Medium</span></h4>
+          <div class="pressure"><svg viewBox="0 0 400 70" preserveAspectRatio="none"><defs><linearGradient id="pw" x1="0" x2="1"><stop stop-color="#A9DCD8"/><stop offset=".5" stop-color="#B9A7DA"/><stop offset="1" stop-color="#D88B84"/></linearGradient></defs><path id="wave" fill="url(#pw)" opacity=".75"/></svg><input type="range" id="press" min="1" max="5" value="3" aria-label="Pressure"></div>
+          <div class="p-lbl"><span>Gentle</span><span>Deep</span></div>
+        </div>
+      </div>
+      <div class="summary" id="sum">
+        <span class="eyebrow"><i></i>Our recommendation</span>
+        <h3 id="sName">Swedish massage</h3>
+        <p id="sDesc">Long, enveloping strokes to release tension.</p>
+        <div class="s-lines" id="sLines"></div>
+        <div class="s-total"><span>Total</span><b id="sTotal">₪0</b></div>
+        <a href="#book" class="btn">Reserve the slot</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RITUALS -->
+<section>
+  <div class="wrap" style="text-align:center">
+    <span class="eyebrow"><i></i>The water rituals</span>
+    <h2 class="fade" style="margin-top:16px">Before the treatment, and after.</h2>
+    <div class="rituals">
+      <div class="pebble glass fade"><div class="e">♨️</div><h3>Turkish hammam</h3><p>Hot stone, steam and black soap exfoliation</p></div>
+      <div class="pebble glass fade"><div class="e">🌿</div><h3>Dry sauna</h3><p>Cedar wood and stones, 85 degrees of quiet</p></div>
+      <div class="pebble glass fade"><div class="e">💧</div><h3>Warm water pool</h3><p>34 degrees, dim lighting and underwater music</p></div>
+      <div class="pebble glass fade"><div class="e">🍵</div><h3>Relaxation room</h3><p>Swinging beds, tea and dried fruit</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PACKAGES -->
+<section id="packages">
+  <div class="wrap">
+    <div style="text-align:center"><span class="eyebrow"><i></i>Day packages</span><h2 class="fade" style="margin-top:16px">Come for an hour. Stay for the day.</h2></div>
+    <div class="pk-grid">
+      <div class="pk glass fade"><span class="tag">For me</span><h3>A short break</h3><div class="pr">₪490 <small>/ person</small></div><ul><li>Massage of your choice, 60 min</li><li>Hammam & sauna</li><li>Tea & fruit basket</li><li>3 hours in the spa</li></ul><a href="#book" class="btn glassy">Choose</a></div>
+      <div class="pk feat fade"><span class="tag">Most loved ♥</span><h3>Couples day</h3><div class="pr">₪1,290 <small>/ couple</small></div><ul><li>Couples massage, 90 min</li><li>Private hammam for two</li><li>Light lunch</li><li>Cava & chocolate</li><li>A full day in the spa</li></ul><a href="#book" class="btn dark">Choose</a></div>
+      <div class="pk glass fade"><span class="tag">With the girls</span><h3>Girls’ retreat</h3><div class="pr">₪560 <small>/ person</small></div><ul><li>Massage or facial</li><li>Private relaxation room</li><li>Treats & bubbles platter</li><li>From 4 participants</li></ul><a href="#book" class="btn glassy">Choose</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section>
+  <div class="wrap rev">
+    <span class="eyebrow"><i></i>How it feels here</span>
+    <div class="rev-stage">
+      <div class="rq on"><p>“I came in with my shoulders up to my ears and left not remembering my own name. Shira is a magician.”</p><cite>Orit M. · Deep tissue massage</cite></div>
+      <div class="rq"><p>“The quietest thing I did all year. The hammam, the tea, the light — every detail is considered.”</p><cite>Gal & Neta · Couples day</cite></div>
+      <div class="rq"><p>“I got a voucher as a gift and have already come back three times on my own dime. That says it all.”</p><cite>Michal B. · Hot stones</cite></div>
+    </div>
+    <div class="dots" id="dots"><button class="on" aria-label="1"></button><button aria-label="2"></button><button aria-label="3"></button></div>
+  </div>
+</section>
+
+<!-- GIFT -->
+<section id="gift">
+  <div class="wrap gift">
+    <div class="card3d fade" id="c3d">
+      <div class="gcard" id="gcard">
+        <div class="shine"></div>
+        <div class="top">
+          <div style="display:flex;align-items:center;gap:10px"><svg width="34" height="34" viewBox="0 0 48 48"><ellipse cx="24" cy="32" rx="10" ry="4.5" fill="#7E68AE"/><ellipse cx="24" cy="24.5" rx="7.5" ry="3.6" fill="#D88B84"/><ellipse cx="24" cy="18" rx="5" ry="2.8" fill="#4E9D97"/></svg><span style="font-family:var(--disp);font-size:22px">Neshima</span></div>
+          <span style="font-size:13px;letter-spacing:.2em">GIFT CARD</span>
+        </div>
+        <div><div class="to" id="gTo">For: someone who deserves it</div><div class="amt" id="gAmt">₪500</div></div>
+        <svg class="pebbles" viewBox="0 0 200 120"><ellipse cx="100" cy="100" rx="80" ry="22" fill="#fff"/><ellipse cx="100" cy="72" rx="56" ry="16" fill="#fff" opacity=".8"/><ellipse cx="100" cy="50" rx="34" ry="11" fill="#fff" opacity=".6"/></svg>
+      </div>
+    </div>
+    <div>
+      <span class="eyebrow"><i></i>Gift card</span>
+      <h2 class="fade" style="margin:16px 0">The gift everyone<br>actually wants.</h2>
+      <p class="soft">A digital voucher sent instantly by WhatsApp or email, valid for a year, for any treatment or package.</p>
+      <div class="amts" id="amts"><button class="chip" data-a="350">₪350</button><button class="chip on" data-a="500">₪500</button><button class="chip" data-a="800">₪800</button><button class="chip" data-a="1290">Couples day</button></div>
+      <input type="text" id="gName" placeholder="Who is it for? (name)">
+      <a href="#book" class="btn dark">Buy the voucher</a>
+    </div>
+  </div>
+</section>
+
+<!-- BOOK -->
+<section id="book">
+  <div class="wrap">
+    <div class="book-box glass">
+      <div>
+        <span class="eyebrow"><i></i>Book now</span>
+        <h2 class="fade" style="margin:16px 0">When suits you<br>to breathe?</h2>
+        <p class="soft">Pick a day and time, and we’ll confirm by WhatsApp within minutes. Free cancellation up to 24 hours before.</p>
+        <div style="margin-top:30px;display:grid;gap:8px;font-size:16px" class="soft">
+          <span>📍 8 HaMada St., Herzliya Pituach</span>
+          <span>🕘 Sun–Thu 09:00–22:00 · Fri 08:00–16:00</span>
+          <span>📞 09-000-0000</span>
+        </div>
+      </div>
+      <div>
+        <form id="bf">
+          <div class="days" id="days"></div>
+          <div class="slots" id="slots"></div>
+          <div class="f2"><input required placeholder="Full name"><input required type="tel" placeholder="Phone"></div>
+          <button class="btn" type="submit" style="width:100%;justify-content:center" id="bBtn">Confirm booking</button>
+        </form>
+        <div class="done" id="done"><h3>See you soon ♡</h3><p class="soft" id="doneT"></p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <svg width="40" height="40" viewBox="0 0 48 48" style="margin:0 auto"><ellipse cx="24" cy="32" rx="10" ry="4.5" fill="#7E68AE"/><ellipse cx="24" cy="24.5" rx="7.5" ry="3.6" fill="#D88B84"/><ellipse cx="24" cy="18" rx="5" ry="2.8" fill="#4E9D97"/></svg>
+  <div class="links"><a href="#treatments">Treatments</a><a href="#packages">Packages</a><a href="#gift">Vouchers</a><a href="#">Instagram</a><a href="#">Accessibility statement</a></div>
+  <div>© 2026 Neshima Boutique Spa · All rights reserved</div>
+</footer>
+
+<a href="#book" class="wa glass" aria-label="WhatsApp"><svg width="26" height="26" viewBox="0 0 24 24" fill="#33284A"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2s.2-1.1.2-1.2-.2-.2-.4-.3Z"/></svg></a>
+
+<script>
+  const $=id=>document.getElementById(id);
+  // header
+  addEventListener('scroll',()=>$('hdr').classList.toggle('s',scrollY>30),{passive:true});
+  $('burger').onclick=()=>$('mm').classList.toggle('open');$('mm').querySelectorAll('a').forEach(a=>a.onclick=()=>$('mm').classList.remove('open'));
+
+  // ripples
+  const hero=$('hero'),rp=$('ripples');
+  function ripple(x,y){for(let i=0;i<3;i++){const r=document.createElement('span');r.className='rp';const s=260+i*140;r.style.cssText=`width:${s}px;height:${s}px;left:${x}px;top:${y}px;animation-delay:${i*.25}s`;rp.appendChild(r);setTimeout(()=>r.remove(),3400)}}
+  hero.addEventListener('click',e=>{if(e.target.closest('a,button'))return;const b=hero.getBoundingClientRect();ripple(e.clientX-b.left,e.clientY-b.top)});
+  setTimeout(()=>ripple(hero.clientWidth/2,hero.clientHeight/2),900);
+
+  // breathing
+  const modes=[[['Inhale',4,1.7],['Hold',7,1.7],['Exhale',8,1]],[['Inhale',4,1.7],['Hold',4,1.7],['Exhale',4,1],['Hold',4,1]],[['Inhale',6,1.7],['Exhale',2,1]]];
+  let mode=0,running=false,timer=null,cycles=0;
+  document.querySelectorAll('.mode').forEach(b=>b.onclick=()=>{document.querySelectorAll('.mode').forEach(x=>x.classList.remove('on'));b.classList.add('on');mode=+b.dataset.m;if(running){stop();start()}});
+  function stop(){running=false;clearTimeout(timer);$('bCircle').style.transitionDuration='1.5s';$('bCircle').style.transform='scale(1)';$('bPhase').textContent='Ready?';$('bCount').textContent='';$('bSub').textContent='Press "Start"';$('bStart').textContent='Start breathing'}
+  function start(){running=true;$('bStart').textContent='Stop';run(0)}
+  function run(i){
+    if(!running)return;const seq=modes[mode];const [name,sec,scale]=seq[i];
+    $('bPhase').textContent=name;$('bSub').textContent='';
+    const c=$('bCircle');c.style.transitionDuration=sec+'s';c.style.transform=`scale(${scale})`;
+    let left=sec;$('bCount').textContent=left;
+    const tick=()=>{left--;if(!running)return;if(left>0){$('bCount').textContent=left;timer=setTimeout(tick,1000)}else{const n=(i+1)%seq.length;if(n===0){cycles++;$('bCycles').textContent=cycles+(cycles===1?' round completed':' rounds completed')+(cycles>=3?' · Feel it? ♡':'')}run(n)}};
+    timer=setTimeout(tick,1000);
+  }
+  $('bStart').onclick=()=>running?stop():start();
+
+  // designer
+  const treat=[
+    {n:'Swedish massage',d:'Long, enveloping strokes for general tension relief.',p:{60:340,90:460,120:580},pr:3},
+    {n:'Hot stones',d:'Warm basalt stones that melt fatigue and cold from the body.',p:{60:380,90:520,120:650},pr:2},
+    {n:'Deep tissue',d:'Focused pressure to release a stiff back, neck and shoulders.',p:{60:390,90:520,120:660},pr:5},
+    {n:'Aromatherapy',d:'A gentle massage with oils — a complete mental disconnect.',p:{60:360,90:480,120:610},pr:1},
+    {n:'Facial + massage',d:'A glow facial followed by a back and shoulder massage.',p:{60:380,90:520,120:660},pr:2}
+  ];
+  const pNames=['','Very gentle','Gentle','Medium','Firm','Very deep'];
+  let T=0,D=90,P=3,oil=document.querySelector('.oil.on');
+  function wave(){
+    const amp=4+P*5,freq=1+P*.6;let d='M0 70 L0 '+(40);
+    for(let x=0;x<=400;x+=8){d+=` L${x} ${38-Math.sin(x/400*Math.PI*2*freq+performance.now()/700)*amp}`}
+    d+=' L400 70Z';$('wave').setAttribute('d',d);requestAnimationFrame(wave);
+  }
+  wave();
+  function upd(){
+    const t=treat[T];$('sName').textContent=t.n;$('sDesc').textContent=t.d;$('pName').textContent=pNames[P];$('oilName').textContent=oil.dataset.n;
+    const price=t.p[D]+(oil.dataset.c==='#F3CFCB'?40:0);
+    $('sLines').innerHTML=`<div><span>Duration</span><span>${D} minutes</span></div><div><span>Oil</span><span>${oil.dataset.n.split(' — ')[0]}${oil.dataset.c==='#F3CFCB'?' (+₪40)':''}</span></div><div><span>Pressure</span><span>${pNames[P]}</span></div><div><span>Includes</span><span>Hammam, sauna & tea</span></div>`;
+    $('sTotal').textContent='₪'+price;$('sum').style.setProperty('--sum',oil.dataset.c);
+  }
+  document.querySelectorAll('#moods .chip').forEach(c=>c.onclick=()=>{document.querySelectorAll('#moods .chip').forEach(x=>x.classList.remove('on'));c.classList.add('on');T=+c.dataset.t;P=treat[T].pr;$('press').value=P;upd()});
+  document.querySelectorAll('.oil').forEach(o=>o.onclick=()=>{document.querySelectorAll('.oil').forEach(x=>x.classList.remove('on'));o.classList.add('on');oil=o;upd()});
+  document.querySelectorAll('.dur').forEach(o=>o.onclick=()=>{document.querySelectorAll('.dur').forEach(x=>x.classList.remove('on'));o.classList.add('on');D=+o.dataset.d;upd()});
+  $('press').oninput=e=>{P=+e.target.value;upd()};
+  upd();
+
+  // reviews
+  const rq=document.querySelectorAll('.rq'),dots=document.querySelectorAll('#dots button');let ri=0,rt;
+  const showR=i=>{rq[ri].classList.remove('on');dots[ri].classList.remove('on');ri=i;rq[ri].classList.add('on');dots[ri].classList.add('on')};
+  const auto=()=>{clearInterval(rt);rt=setInterval(()=>showR((ri+1)%rq.length),6500)};
+  dots.forEach((d,i)=>d.onclick=()=>{showR(i);auto()});auto();
+
+  // gift card tilt
+  const c3=$('c3d'),gc=$('gcard');
+  c3.addEventListener('mousemove',e=>{const r=c3.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;gc.style.transform=`rotateY(${(x-.5)*-18}deg) rotateX(${(y-.5)*14}deg)`;gc.style.setProperty('--x',x*100+'%');gc.style.setProperty('--y',y*100+'%')});
+  c3.addEventListener('mouseleave',()=>{gc.style.transform=''});
+  document.querySelectorAll('#amts .chip').forEach(c=>c.onclick=()=>{document.querySelectorAll('#amts .chip').forEach(x=>x.classList.remove('on'));c.classList.add('on');$('gAmt').textContent=c.dataset.a==='1290'?'Couples day':'₪'+c.dataset.a});
+  $('gName').oninput=e=>$('gTo').textContent='For: '+(e.target.value||'someone who deserves it');
+
+  // booking
+  const dn=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];const mn=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];const daysEl=$('days'),slotsEl=$('slots');let selDay=null,selSlot=null;
+  const times=['09:00','10:30','12:00','13:30','14:30','16:00','17:30','19:00','20:30'];
+  function renderSlots(seed){slotsEl.innerHTML='';times.forEach((t,i)=>{const b=document.createElement('button');b.type='button';b.className='slot';b.textContent=t;if((seed*7+i*3)%5===0)b.disabled=true;b.onclick=()=>{slotsEl.querySelectorAll('.slot').forEach(x=>x.classList.remove('on'));b.classList.add('on');selSlot=t};slotsEl.appendChild(b)})}
+  for(let i=0,k=0;k<10;i++){const d=new Date();d.setDate(d.getDate()+i);if(d.getDay()===6)continue;const b=document.createElement('button');b.type='button';b.className='day'+(k===0?' on':'');b.innerHTML=`<small>${i===0?'Today':i===1?'Tomorrow':dn[d.getDay()]}</small><b>${d.getDate()}</b><small>${mn[d.getMonth()]}</small>`;b.onclick=()=>{daysEl.querySelectorAll('.day').forEach(x=>x.classList.remove('on'));b.classList.add('on');selDay=`${d.getDate()}.${d.getMonth()+1}`;renderSlots(d.getDate())};if(k===0){selDay=`${d.getDate()}.${d.getMonth()+1}`;renderSlots(d.getDate())}daysEl.appendChild(b);k++}
+  $('bf').onsubmit=e=>{e.preventDefault();e.target.style.display='none';$('done').style.display='block';$('doneT').textContent=`${treat[T].n} · ${selDay}${selSlot?' · '+selSlot:''} — confirmation will be sent by WhatsApp.`};
+
+  // reveal
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+  document.querySelectorAll('.fade').forEach((el,i)=>{el.style.transitionDelay=(i%3)*.12+'s';io.observe(el)});
+</script>
+<a class="hg-wa" href="https://wa.me/972526552657?text=Hi%2C%20I%20saw%20the%20Neshima%20sample%20site%20on%20H%26G%20Productions%20and%20I%27d%20like%20a%20site%20like%20this%20for%20my%20business" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.3a9.7 9.7 0 0 0-8.4 14.6L2.3 21.7l4.9-1.3A9.7 9.7 0 1 0 12 2.3z" fill="#fff"/><path d="M8.6 7.2c.2-.4.4-.4.7-.4h.5c.2 0 .4 0 .6.5l.7 1.7c.1.2.1.4 0 .6l-.4.6c-.1.2-.2.3 0 .6.6 1 1.4 1.8 2.4 2.4.3.2.5.1.6 0l.6-.7c.2-.2.4-.2.6-.1l1.7.8c.2.1.4.2.4.4 0 .5-.1 1.2-.6 1.6-.5.4-1.2.7-2 .6-1.6-.3-3.4-1.3-4.7-2.7-1.2-1.3-2.1-2.9-2.2-4.2 0-.6.2-1.2.5-1.7z" fill="#25d366"/></svg></a>
+<script>/* H&G demo ribbon: keep pinned top menus just below the ribbon */
+(function(){var r=document.querySelector('.hg-demo');if(!r)return;var els=[];
+function find(){els=[];document.querySelectorAll('body *').forEach(function(el){if(el===r||r.contains(el)||el.classList.contains('hg-wa'))return;var cs=getComputedStyle(el);
+if(cs.position==='fixed'&&cs.top!=='auto'&&parseFloat(cs.top)<=30&&el.offsetHeight>0&&el.offsetHeight<220&&el.offsetWidth>innerWidth*0.5)els.push(el);});}
+function place(){var h=Math.max(0,r.getBoundingClientRect().bottom);els.forEach(function(el){if(el._t0===undefined)el._t0=parseFloat(getComputedStyle(el).top)||0;el.style.top=(h+el._t0)+'px';});}
+function init(){find();place();}
+if(document.readyState==='complete')init();else addEventListener('load',init);
+addEventListener('scroll',place,{passive:true});addEventListener('resize',init);setTimeout(init,1500);})();
+</script>
+</body>
+</html>
