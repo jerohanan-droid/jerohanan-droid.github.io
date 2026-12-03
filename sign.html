@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>H&amp;G Productions · חתימה על הסכם</title>
+<meta property="og:title" content="H&amp;G Productions · חתימה על הסכם / Agreement signing">
+<meta property="og:description" content="ההסכם שלך מוכן לחתימה דיגיטלית · Your agreement is ready to sign">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap">
+<style>
+:root { --ink:#10204f; --muted:#5b6386; --line:#d8ddea; --bg:#eef1f7; --blue:#2563eb; --green:#16a34a; --red:#dc2626; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font-family:'Heebo','Segoe UI',Arial,sans-serif; }
+header { background:#0b1430; color:#fff; padding:14px 16px; display:flex; justify-content:space-between; align-items:center; }
+header b { font-size:19px; font-weight:800; letter-spacing:.5px; }
+header span { font-size:12px; opacity:.75; direction:ltr; }
+main { max-width:880px; margin:0 auto; padding:18px 16px 60px; }
+h1 { font-size:22px; margin:6px 0 4px; }
+.lead { color:var(--muted); margin:0 0 16px; font-size:15px; line-height:1.6; }
+.paper { background:#fff; border-radius:10px; box-shadow:0 6px 24px rgba(16,32,79,.12); overflow:hidden; position:relative; }
+.paper iframe { border:0; width:794px; height:1123px; transform-origin:top left; display:block; background:#fff; }
+[dir=rtl] .paper iframe { transform-origin:top right; margin-inline-start:0; }
+.card { background:#fff; border-radius:10px; padding:18px; margin-top:18px; box-shadow:0 6px 24px rgba(16,32,79,.08); }
+.card h2 { margin:0 0 12px; font-size:18px; }
+label.f { display:block; font-weight:700; margin:12px 0 6px; font-size:14px; }
+input[type=text], input[type=email] { width:100%; font:inherit; font-size:16px; padding:11px 12px; border:1px solid var(--line); border-radius:8px; color:var(--ink); }
+.padwrap { position:relative; border:2px dashed #b9c2da; border-radius:10px; background:#fbfcff; touch-action:none; }
+canvas { display:block; width:100%; height:190px; touch-action:none; cursor:crosshair; }
+.padhint { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; color:#a3abc6; pointer-events:none; font-size:15px; }
+.row { display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:6px; }
+.small { font-size:13px; color:var(--muted); }
+button { font:inherit; cursor:pointer; border-radius:9px; border:1px solid var(--line); background:#fff; padding:8px 14px; color:var(--ink); }
+.agree { display:flex; gap:10px; align-items:flex-start; margin:16px 0 4px; font-size:15px; line-height:1.5; }
+.agree input { width:20px; height:20px; margin-top:3px; flex:none; }
+.go { width:100%; margin-top:14px; background:var(--blue); color:#fff; border:0; font-size:18px; font-weight:800; padding:14px; }
+.go:disabled { opacity:.55; cursor:default; }
+.msg { margin-top:10px; font-weight:700; min-height:20px; }
+.msg.err { color:var(--red); } .msg.ok { color:var(--green); }
+.state { text-align:center; padding:40px 16px; }
+.state .big { font-size:54px; }
+.state h1 { margin-top:8px; }
+.dl { background:var(--green); color:#fff; border:0; font-weight:800; font-size:17px; padding:12px 20px; margin-top:12px; }
+.hide { display:none !important; }
+.spin { display:inline-block; width:18px; height:18px; border:3px solid #fff; border-top-color:transparent; border-radius:50%; animation:s 1s linear infinite; vertical-align:-3px; margin-inline-end:8px; }
+@keyframes s { to { transform:rotate(360deg); } }
+footer { text-align:center; color:var(--muted); font-size:12px; padding:20px; }
+</style>
+</head>
+<body>
+<header><b>H&amp;G Productions</b><span>hngproduction.com</span></header>
+<main>
+  <div id="loading" class="state"><div class="big">📄</div><h1 data-t="loading"></h1></div>
+  <div id="stateBox" class="state hide"><div class="big" id="stIcon"></div><h1 id="stTitle"></h1><p class="lead" id="stText"></p>
+    <button class="dl hide" id="dlBtn"></button></div>
+
+  <div id="doc" class="hide">
+    <h1 data-t="title"></h1>
+    <p class="lead" data-t="lead"></p>
+    <div class="paper" id="paper"><iframe id="frame" title="agreement"></iframe></div>
+
+    <div class="card" id="signCard">
+      <h2 data-t="signHead"></h2>
+      <label class="f" for="name" data-t="nameL"></label>
+      <input type="text" id="name" autocomplete="name">
+      <label class="f" data-t="sigL"></label>
+      <div class="padwrap"><canvas id="pad"></canvas><div class="padhint" id="padHint" data-t="sigHint"></div></div>
+      <div class="row"><span class="small" data-t="sigNote"></span><button type="button" id="clear" data-t="clear"></button></div>
+      <label class="f" for="email" data-t="mailL"></label>
+      <input type="email" id="email" autocomplete="email" dir="ltr">
+      <label class="agree"><input type="checkbox" id="ok"><span data-t="agree"></span></label>
+      <button class="go" id="go" data-t="go"></button>
+      <div class="msg" id="msg"></div>
+    </div>
+  </div>
+</main>
+<footer>H&amp;G Productions · hngproduction.com · contact@hngproduction.com</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+var API = 'https://script.google.com/macros/s/AKfycbwMzj05tS7UZBORwrHbDfFoYcbIB79qArbRbEHSF2yknw9lucfaLdJzFGwp_JnyjUOR/exec';
+var H2C = 'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';
+var T = {
+  he: { loading:'טוען את ההסכם…', title:'ההסכם שלך מוכן לחתימה', lead:'קרא/י את ההסכם בנחת. בסוף העמוד חותמים עם האצבע (או העכבר), וזהו – עותק חתום נשמר אצלנו ונשלח גם אלייך.',
+        signHead:'✍️ חתימה על ההסכם', nameL:'שם מלא', sigL:'חתימה', sigHint:'חתום/י כאן עם האצבע או העכבר', sigNote:'אפשר למחוק ולחתום מחדש',
+        clear:'🗑 מחיקה', mailL:'מייל לקבלת עותק חתום (לא חובה)', agree:'קראתי את ההסכם ואני מאשר/ת את כל מה שכתוב בו',
+        go:'✍️ חתימה ושליחה', needName:'נא למלא שם מלא', needSig:'נא לחתום בתיבת החתימה', needOk:'נא לסמן שקראת ומאשר/ת את ההסכם',
+        working:'שומר את ההסכם החתום…', fail:'משהו השתבש בשליחה. בדוק/י את החיבור לאינטרנט ונסה/י שוב.',
+        doneT:'תודה! ההסכם נחתם ✓', doneX:'עותק חתום נשמר אצלנו.', doneMail:' עותק נשלח גם למייל: ', dl:'⬇ הורדת העותק שלי (PDF)',
+        signedT:'ההסכם הזה כבר נחתם ✓', signedX:'נחתם ע"י {n} בתאריך {d}. אם צריך עותק נוסף, שלחו לנו הודעה.',
+        replT:'יש גרסה מעודכנת של ההסכם', replX:'ההסכם בקישור הזה הוחלף בגרסה חדשה. השתמש/י בקישור האחרון שקיבלת.',
+        badT:'הקישור לא תקין', badX:'ייתכן שהקישור נקטע. בקש/י מאיתנו לשלוח אותו שוב.', netX:'לא הצלחנו לטעון את ההסכם. נסה/י לרענן את העמוד.' },
+  en: { loading:'Loading your agreement…', title:'Your agreement is ready to sign', lead:'Read the agreement at your own pace. At the bottom you sign with your finger (or mouse) – that\'s it. A signed copy is saved and sent to you too.',
+        signHead:'✍️ Sign the agreement', nameL:'Full name', sigL:'Signature', sigHint:'Sign here with your finger or mouse', sigNote:'You can clear it and sign again',
+        clear:'🗑 Clear', mailL:'E-mail for your signed copy (optional)', agree:'I have read the agreement and I agree to everything in it',
+        go:'✍️ Sign & send', needName:'Please type your full name', needSig:'Please sign in the signature box', needOk:'Please confirm you read and agree to the agreement',
+        working:'Saving your signed agreement…', fail:'Something went wrong while sending. Check your connection and try again.',
+        doneT:'Thank you! The agreement is signed ✓', doneX:'A signed copy was saved.', doneMail:' A copy was also sent to: ', dl:'⬇ Download my copy (PDF)',
+        signedT:'This agreement is already signed ✓', signedX:'Signed by {n} on {d}. If you need another copy, just message us.',
+        replT:'There is a newer version of this agreement', replX:'This link was replaced by a newer version. Please use the latest link you received.',
+        badT:'This link isn\'t valid', badX:'The link may have been cut off. Ask us to send it again.', netX:'We couldn\'t load the agreement. Please refresh the page.' }
+};
+var L = 'he', token = (new URLSearchParams(location.search).get('a') || '').replace(/[^a-f0-9]/gi, '').toLowerCase();
+var $ = function (id) { return document.getElementById(id); };
+var pdfDoc = null, drawn = false;
+
+function setLang(l) {
+  L = l === 'en' ? 'en' : 'he';
+  document.documentElement.lang = L; document.documentElement.dir = L === 'en' ? 'ltr' : 'rtl';
+  document.querySelectorAll('[data-t]').forEach(function (el) { el.textContent = T[L][el.getAttribute('data-t')]; });
+}
+function state(icon, title, text) {
+  $('loading').classList.add('hide'); $('doc').classList.add('hide');
+  $('stIcon').textContent = icon; $('stTitle').textContent = title; $('stText').textContent = text || '';
+  $('stateBox').classList.remove('hide');
+}
+setLang(/^en/i.test(navigator.language || '') && !/[?&]he/.test(location.search) ? 'en' : 'he');
+
+if (!token || token.length < 24) { state('⚠️', T[L].badT, T[L].badX); }
+else {
+  fetch(API + '?a=' + token).then(function (r) { return r.json(); }).then(function (j) {
+    if (j.lang) setLang(j.lang);
+    if (!j.ok) return j.error === 'replaced' ? state('🔄', T[L].replT, T[L].replX) : state('⚠️', T[L].badT, T[L].badX);
+    if (j.signed) return state('✅', T[L].signedT, T[L].signedX.replace('{n}', j.name || '').replace('{d}', j.at || ''));
+    $('name').value = j.client || ''; $('email').value = j.email || '';
+    showDoc(j.html);
+  }).catch(function () { state('⚠️', T[L].badT, T[L].netX); });
+}
+
+function showDoc(html) {
+  var f = $('frame');
+  f.onload = fit;
+  f.srcdoc = html.replace('</body>', '<script src="' + H2C + '"><\/script></body>');
+  $('loading').classList.add('hide'); $('doc').classList.remove('hide');
+  window.addEventListener('resize', fit);
+  setTimeout(sizePad, 50);
+}
+function fit() {
+  var f = $('frame'), w = $('paper').clientWidth, s = Math.min(1, w / 794);
+  f.style.transform = 'scale(' + s + ')';
+  $('paper').style.height = Math.ceil(1123 * s) + 'px';
+}
+
+/* ---------- signature pad ---------- */
+var pad = $('pad'), ctx = pad.getContext('2d'), last = null;
+function sizePad() {
+  var r = pad.getBoundingClientRect(), dpr = window.devicePixelRatio || 1, keep = drawn ? pad.toDataURL() : null;
+  pad.width = Math.round(r.width * dpr); pad.height = Math.round(r.height * dpr);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = '#0b1f5c'; ctx.lineWidth = 2.6;
+  if (keep) { var im = new Image(); im.onload = function () { ctx.drawImage(im, 0, 0, r.width, r.height); }; im.src = keep; }
+}
+window.addEventListener('resize', function () { if (!$('doc').classList.contains('hide')) sizePad(); });
+function pt(e) { var r = pad.getBoundingClientRect(); return {x: e.clientX - r.left, y: e.clientY - r.top}; }
+pad.addEventListener('pointerdown', function (e) { e.preventDefault(); pad.setPointerCapture(e.pointerId); last = pt(e);
+  ctx.beginPath(); ctx.arc(last.x, last.y, 1.2, 0, 7); ctx.fillStyle = '#0b1f5c'; ctx.fill(); });
+pad.addEventListener('pointermove', function (e) { if (!last) return; e.preventDefault(); var p = pt(e);
+  ctx.beginPath(); ctx.moveTo(last.x, last.y); ctx.lineTo(p.x, p.y); ctx.stroke(); last = p;
+  if (!drawn) { drawn = true; $('padHint').classList.add('hide'); } });
+['pointerup', 'pointercancel', 'pointerleave'].forEach(function (n) { pad.addEventListener(n, function () { last = null; }); });
+$('clear').onclick = function () { ctx.clearRect(0, 0, pad.width, pad.height); drawn = false; $('padHint').classList.remove('hide'); };
+
+function trimmedSig() {                               // crop the drawing to its edges
+  var w = pad.width, h = pad.height, d = ctx.getImageData(0, 0, w, h).data, x0 = w, y0 = h, x1 = 0, y1 = 0;
+  for (var y = 0; y < h; y++) for (var x = 0; x < w; x++) if (d[(y * w + x) * 4 + 3] > 10) {
+    if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+  if (x1 <= x0) return null;
+  var m = 6, c = document.createElement('canvas'); c.width = x1 - x0 + m * 2; c.height = y1 - y0 + m * 2;
+  c.getContext('2d').drawImage(pad, x0 - m, y0 - m, c.width, c.height, 0, 0, c.width, c.height);
+  return c.toDataURL('image/png');
+}
+function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+function msg(t, cls) { $('msg').className = 'msg ' + (cls || ''); $('msg').innerHTML = t; }
+
+/* ---------- sign ---------- */
+$('go').onclick = function () {
+  var name = $('name').value.trim(), sig = drawn ? trimmedSig() : null;
+  if (name.length < 2) return msg(T[L].needName, 'err');
+  if (!sig) return msg(T[L].needSig, 'err');
+  if (!$('ok').checked) return msg(T[L].needOk, 'err');
+  $('go').disabled = true; msg('');
+  $('go').innerHTML = '<span class="spin"></span>' + T[L].working;
+  var now = new Date(), dd = ('0' + now.getDate()).slice(-2) + '/' + ('0' + (now.getMonth() + 1)).slice(-2) + '/' + now.getFullYear();
+  var win = $('frame').contentWindow, doc = win.document;
+  doc.getElementById('cs-name').innerHTML = '<span class="fill">' + esc(name) + '</span>';
+  doc.getElementById('cs-date').innerHTML = '<span class="fill">' + dd + '</span>';
+  var box = doc.getElementById('cs-box'), old = box.querySelector('img'); if (old) old.remove();
+  var img = doc.createElement('img'); img.alt = ''; box.insertBefore(img, box.firstChild);
+  img.onload = function () {
+    (doc.fonts ? doc.fonts.ready : Promise.resolve()).then(function () {
+      return win.html2canvas(doc.querySelector('.page'), {scale: 2, backgroundColor: '#ffffff', logging: false});
+    }).then(function (cv) {
+      var J = window.jspdf.jsPDF; pdfDoc = new J({orientation: 'p', unit: 'mm', format: 'a4', compress: true});
+      pdfDoc.addImage(cv.toDataURL('image/jpeg', 0.9), 'JPEG', 0, 0, 210, 297);
+      var b64 = pdfDoc.output('datauristring').split(',')[1];
+      return fetch(API, {method: 'POST', body: JSON.stringify({action: 'sign', t: token, name: name,
+                                                               email: $('email').value.trim(), pdf: b64})});
+    }).then(function (r) { return r.json(); }).then(function (j) {
+      if (!j.ok) throw new Error(j.error || 'fail');
+      state('✅', T[L].doneT, T[L].doneX + (j.mailed ? T[L].doneMail + $('email').value.trim() : ''));
+      var b = $('dlBtn'); b.textContent = T[L].dl; b.classList.remove('hide');
+      b.onclick = function () { pdfDoc.save('H&G Agreement - ' + name + '.pdf'); };
+    }).catch(function (e) {
+      console.error(e); $('go').disabled = false; $('go').textContent = T[L].go; msg(T[L].fail, 'err');
+    });
+  };
+  img.src = sig;
+};
+</script>
+</body>
+</html>
