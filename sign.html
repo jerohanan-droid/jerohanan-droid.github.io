@@ -123,6 +123,7 @@ else {
     if (j.lang) setLang(j.lang);
     if (!j.ok) return j.error === 'replaced' ? state('🔄', T[L].replT, T[L].replX) : state('⚠️', T[L].badT, T[L].badX);
     if (j.signed) return state('✅', T[L].signedT, T[L].signedX.replace('{n}', j.name || '').replace('{d}', j.at || ''));
+    if (j.kind === 'emp') { var tt = document.querySelector('#doc h1'); tt.textContent = L === 'en' ? 'Your work agreement is ready to sign' : 'הסכם העבודה שלך מוכן לחתימה'; }
     $('name').value = j.client || ''; $('email').value = j.email || '';
     showDoc(j.html);
   }).catch(function () { state('⚠️', T[L].badT, T[L].netX); });
@@ -136,10 +137,14 @@ function showDoc(html) {
   window.addEventListener('resize', fit);
   setTimeout(sizePad, 50);
 }
+function pages() {                                    // agreements can be one page or more
+  try { return Math.max(1, $('frame').contentWindow.document.querySelectorAll('.page').length); } catch (e) { return 1; }
+}
 function fit() {
-  var f = $('frame'), w = $('paper').clientWidth, s = Math.min(1, w / 794);
+  var f = $('frame'), w = $('paper').clientWidth, s = Math.min(1, w / 794), n = pages();
+  f.style.height = (1123 * n) + 'px';
   f.style.transform = 'scale(' + s + ')';
-  $('paper').style.height = Math.ceil(1123 * s) + 'px';
+  $('paper').style.height = Math.ceil(1123 * n * s) + 'px';
 }
 
 /* ---------- signature pad ---------- */
@@ -189,10 +194,18 @@ $('go').onclick = function () {
   var img = doc.createElement('img'); img.alt = ''; box.insertBefore(img, box.firstChild);
   img.onload = function () {
     (doc.fonts ? doc.fonts.ready : Promise.resolve()).then(function () {
-      return win.html2canvas(doc.querySelector('.page'), {scale: 2, backgroundColor: '#ffffff', logging: false});
-    }).then(function (cv) {
+      var list = Array.prototype.slice.call(doc.querySelectorAll('.page')), shots = [];
+      return list.reduce(function (p, el) {               // one picture per page, in order
+        return p.then(function () {
+          return win.html2canvas(el, {scale: 2, backgroundColor: '#ffffff', logging: false}).then(function (cv) { shots.push(cv); });
+        });
+      }, Promise.resolve()).then(function () { return shots; });
+    }).then(function (shots) {
       var J = window.jspdf.jsPDF; pdfDoc = new J({orientation: 'p', unit: 'mm', format: 'a4', compress: true});
-      pdfDoc.addImage(cv.toDataURL('image/jpeg', 0.9), 'JPEG', 0, 0, 210, 297);
+      shots.forEach(function (cv, i) {
+        if (i) pdfDoc.addPage();
+        pdfDoc.addImage(cv.toDataURL('image/jpeg', i ? 0.85 : 0.9), 'JPEG', 0, 0, 210, 297);
+      });
       var b64 = pdfDoc.output('datauristring').split(',')[1];
       return fetch(API, {method: 'POST', body: JSON.stringify({action: 'sign', t: token, name: name,
                                                                email: $('email').value.trim(), pdf: b64})});
