@@ -283,6 +283,31 @@ footer a{color:var(--muted)}
 #he-websites .demo-body .kind{font-family:var(--f-body);letter-spacing:0;font-weight:700;font-size:13.5px}
 @media (max-width:980px){.demos-grid{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:600px){.demos-grid{grid-template-columns:1fr}}
+
+/* Tzelio wide card */
+.sw.wide{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:26px;align-items:center;background:linear-gradient(160deg,color-mix(in srgb,var(--live) 8%,var(--bg)),var(--bg) 60%)}
+.sw.wide .shot{margin:0;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:#5b6273;box-shadow:0 18px 40px -18px rgba(0,0,0,.6)}
+.sw.wide .shot img{display:block;width:100%;height:auto}
+.sw.wide .txt{display:flex;flex-direction:column;gap:12px;min-width:0}
+.sw .status{font-family:var(--f-mono);font-size:12px;color:var(--amber)}
+@media (max-width:900px){.sw.wide{grid-template-columns:1fr}}
+/* Google Business Profile + SEO */
+.grow-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.grow-box{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.grow-box:nth-child(1){border-top:3px solid var(--live)}
+.grow-box:nth-child(2){border-top:3px solid var(--cyan)}
+.grow-box .kind{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--cyan)}
+.grow-box h3{font-size:23px}
+.grow-box > p{color:var(--muted);font-size:15.5px;margin:0}
+.grow-box h4{font-size:15px;margin:6px 0 0;color:var(--fg)}
+.grow-box ul{margin:0;padding:0;list-style:none;display:grid;gap:7px;font-size:15px}
+.grow-box li{display:flex;gap:10px}
+.grow-box li::before{content:"\2713";color:var(--live);font-weight:800}
+.grow-box .note{font-size:13.5px;color:var(--muted);border-inline-start:3px solid var(--amber);padding-inline-start:10px;margin:0}
+.grow-box .go{margin-top:auto;padding-top:10px;display:flex;justify-content:center}
+.btn-go{background:#25d366;color:#05210f;font-weight:800;font-size:16px;padding:14px 26px;box-shadow:0 8px 24px -10px #25d366}
+.btn-go:hover{transform:translateY(-1px);box-shadow:0 12px 30px -10px #25d366}
+@media (max-width:900px){.grow-grid{grid-template-columns:1fr}}
 </style>
 </head><body>
 
@@ -589,6 +614,62 @@ footer a{color:var(--muted)}
   </div>
 </section>
 
+<section id="google-seo" style="border-top:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Get found on Google</p>
+      <h2>A website is step one. Now let customers find you.</h2>
+      <p class="lede">Most customers search Google before they call. We make sure your business shows up there, as a service on its own or together with your new website.</p>
+    </div>
+    <div class="grow-grid">
+      <div class="grow-box">
+        <p class="kind">Google Business Profile</p>
+        <h3>Your business on Google Maps</h3>
+        <p>Your Business Profile is the box that shows up on Google Maps and next to Google search results, with your phone, hours, photos, reviews and buttons to call, message or get directions. Listing on Google is free, and a profile set up right is one of the strongest tools a local business has.</p>
+        <h4>What we do for you</h4>
+        <ul>
+          <li>Create a new profile or fix an existing one, and guide you through Google's verification</li>
+          <li>Pick the right categories, services and service areas</li>
+          <li>Write your business description in Hebrew and English</li>
+          <li>Add your logo and photos, hours, phone, WhatsApp and website link</li>
+          <li>Set up a simple way to ask happy customers for reviews</li>
+          <li>Show you how to answer reviews and post updates</li>
+        </ul>
+        <h4>What your business gets</h4>
+        <ul>
+          <li>You show up on Google Maps when people nearby search for what you do</li>
+          <li>Customers call, WhatsApp or navigate to you in one tap</li>
+          <li>Good reviews build trust before the first call</li>
+          <li>A strong presence on Google without paying for ads</li>
+        </ul>
+        <div class="go"><a class="btn btn-go" href="#contact">Click here to learn more</a></div>
+      </div>
+      <div class="grow-box">
+        <p class="kind">SEO · Organic search</p>
+        <h3>Rank higher on Google (SEO)</h3>
+        <p>SEO (search engine optimization) is the work that helps Google understand your website and show it higher when people search for your services, without paying for every click. It covers your site's content, its technical setup and your business's presence around the web.</p>
+        <h4>What we do for you</h4>
+        <ul>
+          <li>Keyword research: the words your customers really type, in Hebrew and English</li>
+          <li>Titles, descriptions and content for every service and every city you work in</li>
+          <li>Technical fixes: speed, mobile, sitemap and structured data</li>
+          <li>Google Search Console setup, so you see what you show up for</li>
+          <li>Local SEO: the same name, phone and address everywhere, linked to your Google Business Profile</li>
+        </ul>
+        <h4>What your business gets</h4>
+        <ul>
+          <li>A steady flow of customers who are already searching for what you offer</li>
+          <li>Visitors to your site without paying per click</li>
+          <li>Results that build over time and don't stop when an ad budget runs out</li>
+          <li>More enquiries from the website you already have</li>
+        </ul>
+        <p class="note">SEO takes time, usually a few months. No one can honestly promise first place on Google, and we won't.</p>
+        <div class="go"><a class="btn btn-go" href="#contact">Click here to learn more</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="band" id="software">
   <div class="wrap">
     <div class="sec-head">
@@ -597,6 +678,22 @@ footer a{color:var(--muted)}
       <p class="lede">Beyond games, we build trading engines, prediction models, desktop tools, browser extensions and AI assistants that plug into the systems a business already runs.</p>
     </div>
     <div class="lab">
+      <article class="sw wide">
+        <figure class="shot"><img src="img/tzelio-en.webp" alt="Tzelio warning dialog: an ID number is caught and masked before the text is sent to an AI tool" width="700" height="564" loading="lazy"></figure>
+        <div class="txt">
+          <p class="kind">AI data protection · Browser extension + dashboard</p>
+          <h3>Tzelio</h3>
+          <p>Your team uses AI, and your customers' data stays private. Tzelio is a browser extension with an owner dashboard that catches sensitive details before an employee sends them to AI tools like ChatGPT, and masks them in one click.</p>
+          <ul>
+            <li>Detects Israeli ID numbers (with check-digit validation), phone numbers, card numbers, medical and contract details, with optional US rules</li>
+            <li>Redact and send, edit, or ask a manager for an exception. Draft text is never sent to us for analysis</li>
+            <li>Owner dashboard with events, blocked and masked items, policies and reports</li>
+            <li>Hebrew and English, for Chrome, Edge and Firefox</li>
+          </ul>
+          <p class="status">In final testing before launch</p>
+          <div class="tags"><span>TypeScript</span><span>Browser extension</span><span>Next.js</span><span>Privacy</span></div>
+        </div>
+      </article>
       <article class="sw feature">
         <p class="kind">Crypto trading bot</p>
         <h3>QuantumTradeAI</h3>
@@ -691,7 +788,7 @@ footer a{color:var(--muted)}
         <div class="ico"><svg viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="16" rx="2.5"/><path d="M2.5 8.5h19M6 6.3h.01M8.5 6.3h.01"/></svg></div>
         <h3>Websites</h3>
         <p>Fast, modern websites that bring in customers, on their own or launched together with your app.</p>
-        <ul><li>Business sites and landing pages</li><li>Websites for your app or game, with privacy policy pages</li><li>Mobile-first, multi-language, contact forms that work</li></ul>
+        <ul><li>Business sites and landing pages</li><li>Websites for your app or game, with privacy policy pages</li><li>Mobile-first, multi-language, contact forms that work</li><li>Google Business Profile and SEO</li></ul>
       </div>
     </div>
   </div>
@@ -780,6 +877,8 @@ footer a{color:var(--muted)}
             <option>Mobile game</option>
             <option>Custom software / AI</option>
             <option>Website</option>
+            <option>Google Business Profile</option>
+            <option>SEO</option>
             <option>Google Play publishing help</option>
           </select>
         </label>
@@ -996,6 +1095,62 @@ footer a{color:var(--muted)}
   </div>
 </section>
 
+<section id="he-google-seo" style="border-top:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">להימצא בגוגל</p>
+      <h2>אתר זה רק ההתחלה. עכשיו צריך שלקוחות ימצאו אתכם.</h2>
+      <p class="lede">רוב הלקוחות מחפשים בגוגל לפני שהם מתקשרים. אנחנו דואגים שהעסק שלכם יופיע שם, כשירות נפרד או יחד עם האתר החדש.</p>
+    </div>
+    <div class="grow-grid">
+      <div class="grow-box">
+        <p class="kind">Google Business Profile</p>
+        <h3>פרופיל עסקי בגוגל</h3>
+        <p>הפרופיל העסקי הוא הכרטיס של העסק שמופיע בגוגל מפות וליד תוצאות החיפוש בגוגל: טלפון, שעות פעילות, תמונות, ביקורות וכפתורים לחיוג, וואטסאפ וניווט. הרישום בגוגל חינמי, ופרופיל שבנוי נכון הוא אחד הכלים החזקים ביותר שיש לעסק מקומי.</p>
+        <h4>מה אנחנו עושים בשבילכם</h4>
+        <ul>
+          <li>פותחים פרופיל חדש או מסדרים פרופיל קיים, ומלווים אתכם באימות מול גוגל</li>
+          <li>בוחרים קטגוריות, שירותים ואזורי שירות נכונים</li>
+          <li>כותבים את תיאור העסק בעברית ובאנגלית</li>
+          <li>מעלים לוגו ותמונות, ומגדירים שעות, טלפון, וואטסאפ וקישור לאתר</li>
+          <li>מכינים לכם דרך פשוטה לבקש ביקורות מלקוחות מרוצים</li>
+          <li>מלמדים אתכם להגיב לביקורות ולפרסם עדכונים</li>
+        </ul>
+        <h4>מה העסק שלכם מרוויח</h4>
+        <ul>
+          <li>מופיעים בגוגל מפות כשאנשים באזור מחפשים את מה שאתם עושים</li>
+          <li>לקוחות מתקשרים, שולחים וואטסאפ או מנווטים אליכם בלחיצה אחת</li>
+          <li>ביקורות טובות בונות אמון עוד לפני השיחה הראשונה</li>
+          <li>נוכחות חזקה בגוגל בלי לשלם על פרסום</li>
+        </ul>
+        <div class="go"><a class="btn btn-go" href="#he-contact">לחצו כאן לפרטים נוספים</a></div>
+      </div>
+      <div class="grow-box">
+        <p class="kind">SEO · קידום אורגני</p>
+        <h3>קידום אתרים בגוגל (SEO)</h3>
+        <p>SEO (קידום אורגני) הוא העבודה שעוזרת לגוגל להבין את האתר שלכם ולהציג אותו גבוה יותר כשמחפשים את השירותים שלכם, בלי לשלם על כל קליק. זה כולל את התוכן באתר, את המבנה הטכני שלו ואת הנוכחות של העסק ברשת.</p>
+        <h4>מה אנחנו עושים בשבילכם</h4>
+        <ul>
+          <li>מחקר מילות מפתח: המילים שהלקוחות שלכם באמת מקלידים, בעברית ובאנגלית</li>
+          <li>כותרות, תיאורים ותוכן לכל שירות ולכל עיר שאתם עובדים בה</li>
+          <li>שיפורים טכניים: מהירות, התאמה לנייד, מפת אתר ונתונים מובנים</li>
+          <li>חיבור ל-Google Search Console, כדי שתראו על מה אתם מופיעים</li>
+          <li>SEO מקומי: שם, טלפון וכתובת אחידים בכל מקום, מחוברים לפרופיל העסקי בגוגל</li>
+        </ul>
+        <h4>מה העסק שלכם מרוויח</h4>
+        <ul>
+          <li>זרם קבוע של לקוחות שכבר מחפשים בדיוק את מה שאתם מציעים</li>
+          <li>כניסות לאתר בלי לשלם על כל קליק</li>
+          <li>תוצאות שנבנות לאורך זמן ולא נעלמות כשתקציב הפרסום נגמר</li>
+          <li>יותר פניות מהאתר שכבר יש לכם</li>
+        </ul>
+        <p class="note">SEO לוקח זמן, בדרך כלל כמה חודשים. אף אחד לא יכול להבטיח בכנות מקום ראשון בגוגל, ואנחנו לא נבטיח.</p>
+        <div class="go"><a class="btn btn-go" href="#he-contact">לחצו כאן לפרטים נוספים</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section id="he-work" style="border-top:1px solid var(--line)">
   <div class="wrap">
     <div class="work-head">
@@ -1119,6 +1274,22 @@ footer a{color:var(--muted)}
       <p class="lede">מעבר למשחקים, אנחנו בונים מנועי מסחר, מודלי חיזוי, כלי דסקטופ, תוספים לדפדפן ועוזרי AI שמתחברים למערכות שהעסק כבר עובד איתן.</p>
     </div>
     <div class="lab">
+      <article class="sw wide">
+        <figure class="shot"><img src="img/tzelio-he.webp" alt="חלון האזהרה של Tzelio: מספר תעודת זהות מזוהה ומוסתר לפני שהטקסט נשלח לכלי AI" width="700" height="542" loading="lazy"></figure>
+        <div class="txt">
+          <p class="kind">הגנת מידע ב-AI · תוסף לדפדפן + לוח ניהול</p>
+          <h3>Tzelio</h3>
+          <p>הצוות שלכם עובד עם AI, והמידע של הלקוחות נשאר בצל. Tzelio הוא תוסף לדפדפן עם לוח ניהול לבעל העסק, שעוצר פרטים רגישים לפני שעובד שולח אותם לכלי AI כמו ChatGPT, ומסתיר אותם בלחיצה אחת.</p>
+          <ul>
+            <li>מזהה מספרי תעודת זהות (כולל ספרת ביקורת), טלפונים, כרטיסי אשראי, פרטים רפואיים וחוזים, עם כללים אמריקאיים לבחירה</li>
+            <li>הסתרה ושליחה, עריכה או בקשת אישור מהמנהל. תוכן הטיוטה לא נשלח אלינו לניתוח</li>
+            <li>לוח ניהול לבעל העסק: אירועים, חסימות והסתרות, מדיניות ודוחות</li>
+            <li>עברית ואנגלית, ל-Chrome, Edge ו-Firefox</li>
+          </ul>
+          <p class="status">בשלבי בדיקה אחרונים לפני השקה</p>
+          <div class="tags"><span>TypeScript</span><span>תוסף לדפדפן</span><span>Next.js</span><span>פרטיות</span></div>
+        </div>
+      </article>
       <article class="sw feature">
         <p class="kind">בוט מסחר בקריפטו</p>
         <h3>QuantumTradeAI</h3>
@@ -1213,7 +1384,7 @@ footer a{color:var(--muted)}
         <div class="ico"><svg viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="16" rx="2.5"/><path d="M2.5 8.5h19M6 6.3h.01M8.5 6.3h.01"/></svg></div>
         <h3>אתרים</h3>
         <p>אתרים מהירים ומודרניים שמביאים לקוחות, בנפרד או יחד עם האפליקציה שלכם.</p>
-        <ul><li>אתרי תדמית לעסקים ודפי נחיתה</li><li>אתר לאפליקציה או למשחק, כולל דפי מדיניות פרטיות</li><li>מותאמים למובייל, בכמה שפות, עם טפסי יצירת קשר שעובדים</li></ul>
+        <ul><li>אתרי תדמית לעסקים ודפי נחיתה</li><li>אתר לאפליקציה או למשחק, כולל דפי מדיניות פרטיות</li><li>מותאמים למובייל, בכמה שפות, עם טפסי יצירת קשר שעובדים</li><li>פרופיל עסקי בגוגל וקידום אתרים (SEO)</li></ul>
       </div>
     </div>
   </div>
@@ -1303,6 +1474,8 @@ footer a{color:var(--muted)}
             <option>משחק מובייל</option>
             <option>תוכנה ייעודית / AI</option>
             <option>אתר</option>
+            <option>פרופיל עסקי בגוגל</option>
+            <option>קידום אתרים (SEO)</option>
             <option>עזרה בהעלאה ל-Google Play</option>
           </select>
         </label>
