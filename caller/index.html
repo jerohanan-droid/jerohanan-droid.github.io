@@ -373,9 +373,10 @@ function start(me) {
   $("login").classList.add("hidden"); $("app").classList.remove("hidden");
   staticTexts(); renderAll(); openCard(null); renderClock(); updateRemButton();
   sync(); checkReminders();
+  api("c_hello").then(js => { if (js.ok && js.name && js.name !== ME.name) { ME.name = js.name; sessionStorage.setItem("hgc_me", JSON.stringify(ME)); staticTexts(); } });
 }
 function staticTexts() {
-  $("who").textContent = H(`👋 Welcome, ${ME.name}`, `👋 ברוכה הבאה, ${ME.name}`);
+  $("who").textContent = H(`👤 Welcome, ${ME.name}`, `👤 ברוכה הבאה, ${ME.name}`);
   const set = (id, en) => { $(id).textContent = T(en); };
   set("bRems", "⏰ Reminders"); set("bPipe", "📊 My Pipeline"); set("bSpeech", "💬 Speeches"); set("bReplies", "⚡ Quick Replies"); set("bReport", "📨 Send Daily Report");
   set("bSync", "🔄 Sync now"); set("bOut", "🚪 Log out"); set("bCall", "📞 Call"); set("bWa", "💬 WhatsApp"); set("bQr", "⚡ Quick Reply");
