@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0b1022">
+<title>H&amp;G Productions · Lead Management</title>
+<link rel="icon" href="hg_logo.png">
+<link rel="apple-touch-icon" href="hg_logo.png">
+<style>
+:root{--bg:#0b1022;--panel:#121a36;--panel2:#18224a;--line:#26306a;--fg:#e8ecff;--muted:#9aa3cf;--cyan:#27d3ff;--green:#3ee58f;--red:#ff6b81;--amber:#ffb547;--yellow:#ffd24a;--wa:#25d366}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font-family:"Segoe UI",Heebo,Arial,system-ui,sans-serif;font-size:15px;-webkit-text-size-adjust:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+button{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:8px 13px;font-weight:700;cursor:pointer;white-space:nowrap;touch-action:manipulation}
+button:hover:not(:disabled){background:var(--line)}
+button:disabled{opacity:.45;cursor:default}
+button.primary{background:linear-gradient(100deg,#27d3ff,#5b8cff 55%,#9b5cff);color:#050816;border-color:transparent}
+button.go{background:var(--green);color:#05210f;border-color:var(--green)}
+button.wa{background:var(--wa);color:#05210f;border-color:var(--wa)}
+button.on{background:var(--green);color:#0b1022;border-color:var(--green)}
+button.small{padding:5px 10px;font-size:13px}
+input,select,textarea{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:9px 10px;width:100%}
+textarea{resize:vertical;min-height:70px}
+input:focus,select:focus,textarea:focus{outline:2px solid #2b3c8a}
+a{color:var(--cyan)}
+.muted{color:var(--muted)}
+.hidden{display:none!important}
+.title{font-size:18px;font-weight:800}
+.lbl{color:var(--cyan);font-weight:800;margin:10px 0 5px}
+
+/* login */
+#login{min-height:100%;display:grid;place-items:center;padding:24px}
+#login .box{width:min(420px,100%);display:grid;gap:12px;text-align:center}
+#login img{width:96px;height:96px;margin:0 auto}
+#login .msg{min-height:22px}
+
+/* app */
+#app{height:100%;display:flex;flex-direction:column}
+.top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line);background:var(--bg)}
+.top .who{font-size:17px;font-weight:800}
+.top .sp{flex:1}
+#sync{font-size:13px}
+#goal{border:2px solid var(--amber);border-radius:12px;padding:4px 12px;background:var(--panel);font-weight:800}
+#goal.ok{border-color:var(--green)}
+.main{flex:1;min-height:0;display:grid;grid-template-columns:280px minmax(0,1fr) 400px;gap:10px;padding:10px}
+.col{min-height:0;display:flex;flex-direction:column;gap:8px}
+.list{flex:1;min-height:0;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:10px}
+.fold{padding:10px 12px;border-bottom:1px solid var(--line);cursor:pointer}
+.fold.sel{background:#2b3c8a}
+.fold.fresh{color:var(--yellow);font-weight:800}
+.qrow{display:flex;gap:6px;align-items:center}
+.qrow .lbl{margin:0;flex:1}
+.lead{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1.2fr);gap:4px 10px;padding:10px 12px;border-bottom:1px solid var(--line);cursor:pointer}
+.lead.sel{background:#2b3c8a}
+.lead .n{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lead .ph{direction:ltr;unicode-bidi:isolate}
+.lead .note{grid-column:1/-1;color:var(--muted);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lead.new .n,.lead.new .st{color:var(--yellow);font-weight:800}
+.filters{display:flex;gap:8px}
+.filters input{flex:1}
+.filters select{width:auto;max-width:48%}
+#count{font-size:13px}
+#folderSel{display:none}
+
+/* card */
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;overflow:auto;min-height:0;flex:1;display:flex;flex-direction:column;gap:6px}
+.card .name{font-size:20px;font-weight:800}
+.card .info div{margin:2px 0}
+.card .row{display:flex;flex-wrap:wrap;gap:6px}
+.outs{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.outs button{min-height:42px;white-space:normal}
+.outs .wide{grid-column:1/-1}
+.fix{display:flex;gap:6px;align-items:center}
+.fix select{flex:1}
+#cmsg{min-height:20px}
+.hist{background:var(--panel2);border-radius:8px;padding:8px 10px;font-size:14px;min-height:80px}
+.hist p{margin:0 0 7px}
+.closeCard{display:none}
+.green{color:var(--green)} .red{color:var(--red)} .amber{color:var(--amber)} .yellow{color:var(--yellow)}
+
+/* modals */
+.ov{position:fixed;inset:0;background:rgba(3,6,18,.72);display:grid;place-items:center;padding:16px;z-index:50}
+.dlg{background:var(--bg);border:1px solid var(--line);border-radius:14px;width:min(560px,100%);max-height:92vh;overflow:auto;padding:16px 18px;display:grid;gap:10px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.dlg.wide{width:min(900px,100%)}
+.dlg .btns{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.dlg pre{white-space:pre-wrap;font-family:inherit;margin:0;background:var(--panel);border-radius:8px;padding:10px}
+table.t{width:100%;border-collapse:collapse;font-size:14px}
+table.t th{color:var(--cyan);text-align:start;padding:6px;border-bottom:1px solid var(--line)}
+table.t td{padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+table.t tr.sel td{background:#2b3c8a}
+table.t tr{cursor:pointer}
+.item{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:grid;gap:6px}
+.item .h{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.item .h b{flex:1}
+.lock{color:var(--muted);font-size:13px}
+.sp-line{margin:0 0 14px}
+.sp-line .who{font-weight:800;font-size:.75em}
+.sp-line.client{color:var(--green)}
+.edrow{display:grid;grid-template-columns:auto 1fr auto;gap:6px;align-items:start;margin-bottom:6px}
+#toasts{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;gap:8px;align-items:center;z-index:60;width:max-content;max-width:92%}
+.toast{background:var(--panel2);border:1px solid var(--cyan);border-radius:10px;padding:10px 16px;box-shadow:0 8px 30px rgba(0,0,0,.5)}
+
+/* RTL */
+[dir=rtl] .lead .ph{text-align:end}
+
+/* tablets: list + card, folders as a dropdown */
+@media (max-width:1180px){
+  .main{grid-template-columns:minmax(0,1fr) 380px}
+  #folders,.foldHead{display:none}
+  #folderSel{display:block}
+  .colF{display:none}
+}
+/* narrow (iPad portrait / small): the card opens over the list */
+@media (max-width:860px){
+  .main{grid-template-columns:1fr}
+  .colC{position:fixed;top:var(--topH,0px);left:0;right:0;bottom:0;z-index:40;background:var(--bg);padding:10px;display:none}
+  .colC.open{display:flex}
+  .closeCard{display:inline-block}
+  .top{gap:6px}
+  .top button{padding:7px 10px;font-size:14px}
+}
+
+</style>
+</head>
+<body>
+<div id="login" class="hidden">
+  <div class="box">
+    <img src="hg_logo.png" alt="H&amp;G">
+    <div class="title" data-t="H&amp;G Productions · Lead Management">H&amp;G Productions · Lead Management</div>
+    <div class="muted" data-t="Caller · log in">Caller · log in</div>
+    <input id="lu" autocomplete="username" autocapitalize="none" spellcheck="false" data-ph="username">
+    <input id="lp" type="password" autocomplete="current-password" data-ph="password">
+    <button id="lgo" class="primary" data-t="Log in">Log in</button>
+    <div><button class="langBtn small"></button></div>
+    <div id="lmsg" class="msg"></div>
+  </div>
+</div>
+
+<div id="app" class="hidden">
+  <div class="top">
+    <span class="who" id="who"></span>
+    <span id="sync" class="muted"></span>
+    <span id="goal" class="hidden"></span>
+    <span class="sp"></span>
+    <button id="bClock" class="hidden">⏱ Clock in</button>
+    <button id="bRems">⏰ Reminders</button>
+    <button id="bSpeech">💬 Speeches</button>
+    <button id="bReplies">⚡ Quick Replies</button>
+    <button id="bReport" class="primary">📨 Send Daily Report</button>
+    <button id="bSync">🔄 Sync now</button>
+    <button class="langBtn"></button>
+    <button id="bOut">🚪 Log out</button>
+  </div>
+  <div class="main">
+    <div class="col colF">
+      <div class="qrow foldHead"><div class="lbl" data-t="📂 My folders">📂 My folders</div></div>
+      <div class="list" id="folders"></div>
+    </div>
+    <div class="col colL">
+      <div class="qrow">
+        <select id="folderSel"></select>
+        <button id="qInt" class="small">🔥 Interested</button>
+        <button id="qDeal" class="small">💰 Deals closed</button>
+      </div>
+      <div class="filters">
+        <input id="q" data-ph="🔎 business, phone, note…">
+        <select id="stf"></select>
+      </div>
+      <div class="list" id="leads"></div>
+      <div id="count" class="muted"></div>
+    </div>
+    <div class="col colC" id="colC">
+      <div class="card" id="card">
+        <div class="row"><button class="closeCard small" id="bBack">← Back to the list</button></div>
+        <div class="name" id="cName">Select a business</div>
+        <div class="info" id="cInfo"></div>
+        <div class="row">
+          <button id="bCall" class="go">📞 Call</button>
+          <button id="bWa" class="wa">💬 WhatsApp</button>
+          <button id="bQr">⚡ Quick Reply</button>
+          <button id="bCopy">📋 Copy phone</button>
+          <button id="bRem">⏰ Reminder</button>
+        </div>
+        <div class="lbl" data-t="Note:">Note:</div>
+        <textarea id="cNote"></textarea>
+        <div class="lbl" data-t="📞 After the call, press what happened:">📞 After the call, press what happened:</div>
+        <div class="outs" id="outs"></div>
+        <div class="fix"><span class="muted">Fix the status (no call):</span><select id="cStatus"></select><button id="bSave">💾 Save</button></div>
+        <div id="cmsg"></div>
+        <div class="lbl" data-t="History:">History:</div>
+        <div class="hist" id="cHist"></div>
+      </div>
+    </div>
+  </div>
+</div>
+<div id="ovs"></div>
+<div id="toasts"></div>
+
+<script>
+const HE = {"Not contacted yet": "עוד לא התקשרו", "Not contacted": "עוד לא התקשרו", "Called - no answer": "אין מענה", "Call back": "לחזור אליו", "Interested": "מעוניין", "Deal closed 💰": "עסקה נסגרה 💰", "Not interested": "לא מעוניין", "Client - Paid in full": "לקוח - שילם במלואו", "Wrong number / Closed": "מספר שגוי / העסק נסגר", "H&G Productions · Lead Management": "H&G Productions · ניהול לידים", "Caller · log in": "כניסת נציג/ה", "username": "שם משתמש", "password": "סיסמה", "Log in": "כניסה", "Type your username and password.": "יש להקליד שם משתמש וסיסמה.", "Logging in…": "מתחבר…", "Couldn't log in.": "הכניסה נכשלה.", "⏱ Clock in": "⏱ כניסה למשמרת", "📊 My Pipeline": "📊 הפייפליין שלי", "⏰ Reminders": "⏰ תזכורות", "💬 Speeches": "💬 תסריטי שיחה", "📨 Send Daily Report": "📨 שליחת דוח יומי", "🔄 Sync now": "🔄 סנכרון עכשיו", "🚪 Log out": "🚪 יציאה", "Start or end your working time. Closing the app also clocks you out.": "תחילת או סיום זמן העבודה. סגירת האפליקציה מסיימת גם את המשמרת.", "Your details, job, agreement, monthly salary / commission reports and work statistics (read-only).": "הפרטים שלך, התפקיד, ההסכם, דוחות שכר / עמלות חודשיים וסטטיסטיקות עבודה (לקריאה בלבד).", "All your reminders: mark them done or snooze them.": "כל התזכורות שלך: לסמן כבוצע או לדחות.", "Your call scripts: what to say to the client.": "תסריטי השיחה שלך: מה להגיד ללקוח.", "Send the office today's summary: calls, results and working time.": "שליחת סיכום היום למשרד: שיחות, תוצאות וזמן עבודה.", "Send your work to the office and get the latest leads now (it also happens every minute).": "שליחת העבודה שלך למשרד וקבלת הלידים העדכניים עכשיו (קורה גם אוטומטית כל דקה).", "Save everything, send it to the office and log out.": "שמירת הכול, שליחה למשרד ויציאה.", "📂 My folders": "📂 התיקיות שלי", "🔥 Interested": "🔥 מעוניינים", "💰 Deals closed": "💰 עסקאות שנסגרו", "Show only the clients who are interested (all folders). Press again to show all.": "הצגת הלקוחות המעוניינים בלבד (מכל התיקיות). לחיצה נוספת מציגה הכול.", "Show only the deals the office closed from your leads (all folders). Press again to show all.": "הצגת העסקאות שהמשרד סגר מהלידים שלך בלבד (מכל התיקיות). לחיצה נוספת מציגה הכול.", "🔎 business, phone, note…": "🔎 עסק, טלפון, הערה…", "All statuses": "כל הסטטוסים", "🆕 Just added": "🆕 נוספו עכשיו", "📵 Not contacted yet (incl. new)": "📵 עוד לא התקשרו (כולל חדשים)", "💰 Deals closed (incl. paid)": "💰 עסקאות שנסגרו (כולל ששולמו)", "Search by business name, phone, city or note.": "חיפוש לפי שם העסק, טלפון, עיר או הערה.", "Show only businesses with this status.": "הצגת עסקים בסטטוס הזה בלבד.", "Business": "עסק", "Phone": "טלפון", "City": "עיר", "Status": "סטטוס", "Note": "הערה", "Leads": "לידים", "🆕 New lead · Just added": "🆕 ליד חדש · נוסף עכשיו", "Select a business": "יש לבחור עסק", "💬 WhatsApp": "💬 וואטסאפ", "📋 Copy phone": "📋 העתקת טלפון", "⚡ Quick Reply": "⚡ תשובה מהירה", "✨ Website Preview": "✨ הדמיית אתר", "⏰ Reminder": "⏰ תזכורת", "Open a WhatsApp chat with this business (only after the client agreed on the call).": "פתיחת צ'אט וואטסאפ עם העסק (רק אחרי שהלקוח הסכים בשיחה).", "Copy the phone number.": "העתקת מספר הטלפון.", "Send one of the ready WhatsApp messages.": "שליחת אחת מהודעות הוואטסאפ המוכנות.", "Create a free demo website for this business to send the client.": "יצירת אתר הדגמה חינמי לעסק לשליחה ללקוח.", "Remind me to call this business again.": "תזכורת להתקשר שוב לעסק הזה.", "Note:": "הערה:", "📞 After the call, press what happened:": "📞 אחרי השיחה, לוחצים מה קרה:", "❌ Wrong number / closed": "❌ מספר שגוי / נסגר", "Wrong number / closed": "מספר שגוי / נסגר", "The number doesn't work, or the business closed: it leaves your list and the office checks it.": "המספר לא עובד או שהעסק נסגר: הוא יוצא מהרשימה שלך והמשרד יבדוק.", "🕘 Opening hours unknown": "🕘 שעות פתיחה לא ידועות", "🟢 Open now · 24 hours": "🟢 פתוח עכשיו · 24 שעות", "📵 No answer": "📵 אין מענה", "🔁 Call back": "🔁 לחזור אליו", "🚫 Not interested": "🚫 לא מעוניין", "🔥 Interested → Office": "🔥 מעוניין ← למשרד", "Nobody answered. Counts as a call.": "אף אחד לא ענה. נספר כשיחה.", "The client asked to talk later. Set a reminder too.": "הלקוח ביקש לדבר מאוחר יותר. כדאי גם לקבוע תזכורת.", "The client said no.": "הלקוח אמר לא.", "The client wants to hear more: the office gets an alert, contacts the client for the details and gives the free price estimate.": "הלקוח רוצה לשמוע עוד: המשרד מקבל התראה, חוזר ללקוח לפרטים ונותן הצעת מחיר חינם.", "Fix the status (no call):": "תיקון סטטוס (בלי שיחה):", "💾 Save": "💾 שמירה", "Fix a wrong status without logging a call.": "תיקון סטטוס שגוי בלי לרשום שיחה.", "Save the note and the status.": "שמירת ההערה והסטטוס.", "History:": "היסטוריה:", "Open in Google Maps": "פתיחה ב-Google Maps", "🆕 New lead · not contacted yet": "🆕 ליד חדש · עוד לא התקשרו", "💰 Handled by the office · you can still add notes": "💰 בטיפול המשרד · אפשר עדיין להוסיף הערות", "Nothing yet.": "עדיין אין כלום.", "📝 Note": "📝 הערה", "✨ Website preview created": "✨ נוצרה הדמיית אתר", "⏰ Reminder set": "⏰ נקבעה תזכורת", "✅ Reminder done": "✅ תזכורת בוצעה", "😴 Reminder snoozed": "😴 תזכורת נדחתה", "💬 Speech": "💬 תסריט", "quick reply": "תשובה מהירה", "update from the Office": "עדכון מהמשרד", "Nothing changed.": "לא השתנה כלום.", "✓ Removed from your list · the office has it now": "✓ הוסר מהרשימה שלך · עכשיו זה אצל המשרד", "This is a team speech from the office. Use ⧉ Duplicate to make your own copy.": "זה תסריט צוות מהמשרד. ⧉ שכפול יוצר עותק משלך לעריכה.", "This is a team reply from the office. Make your own with ➕ Add.": "זו תשובת צוות מהמשרד. אפשר ליצור תשובה משלך עם ➕ הוספה.", "From": "מאת", "Shared by the office: it can't be changed here. ⧉ Duplicate makes your own copy.": "שותף ע\"י המשרד: אי אפשר לשנות אותו כאן. ⧉ שכפול יוצר עותק משלך.", "🏢 Office": "🏢 משרד", "👤 Me": "👤 שלי", "🌐 Share with team": "🌐 שיתוף עם הצוות", "🔒 Stop sharing": "🔒 הפסקת שיתוף", "✓ Saved": "✓ נשמר", "No phone number.": "אין מספר טלפון.", "✓ Phone copied": "✓ הטלפון הועתק", "✓ Passed to the office 🔥 They'll contact the client for the details and the price estimate.": "✓ הועבר למשרד 🔥 הם יחזרו ללקוח לפרטים ולהצעת המחיר.", "One call = one press, even when the result is the same as last time (no answer twice = 2 calls).": "שיחה אחת = לחיצה אחת, גם כשהתוצאה זהה לפעם הקודמת (פעמיים אין מענה = 2 שיחות).", "Today's goal:": "היעד היומי:", "🎯 Today's goal:": "🎯 היעד היומי:", "🎯 Goal reached!": "🎯 היעד הושג!", "Goal reached!": "היעד הושג!", "Today's bonus:": "הבונוס היומי:", "🎯": "🎯", "Deals the office closes from your leads today count for your goal.": "עסקאות שהמשרד סוגר היום מהלידים שלך נספרות ליעד שלך.", "Clock in": "כניסה למשמרת", "⏱ Clocked in": "⏱ נכנסת למשמרת", "⏱ Are you still here?": "⏱ עדיין כאן?", "✅ Yes, I'm here": "✅ כן, אני כאן", "No": "לא", "⏱ Clocked out": "⏱ יצאת מהמשמרת", "📨 Daily Report": "📨 דוח יומי", "📨 Send": "📨 שליחה", "Cancel": "ביטול", "Not now": "לא עכשיו", "✓ Daily report sent to your channel": "✓ הדוח היומי נשלח לערוץ שלך", "Daily Report": "דוח יומי", "Not sent. Check the internet and try again.": "לא נשלח. כדאי לבדוק את האינטרנט ולנסות שוב.", "Log out": "יציאה", "Log out now?": "לצאת עכשיו?", "Please log in again.": "יש להתחבר מחדש.", "💬 Message from the Office": "💬 הודעה מהמשרד", "OK": "אישור", "&OK": "&אישור", "&Yes": "&כן", "&No": "&לא", "Yes": "כן", "Close": "סגירה", "&Close": "&סגירה", "&Cancel": "&ביטול", "Unexpected answer from the server.": "תשובה לא צפויה מהשרת.", "This app isn't set up yet (no server address). Please contact the office.": "האפליקציה עוד לא מוגדרת (אין כתובת שרת). יש לפנות למשרד.", "Creating preview…": "יוצר הדמיה…", "Filling the theme with the business details…": "ממלא את התבנית בפרטי העסק…", "Uploading to hngproduction.com…": "מעלה ל-hngproduction.com…", "Upload failed.": "ההעלאה נכשלה.", "Waiting for the page to go live (about a minute)…": "ממתין שהעמוד יעלה לאוויר (בערך דקה)…", "😴 Snooze": "😴 דחייה", "+1 hour": "+שעה", "+2 days": "+יומיים", "Tomorrow 10:00": "מחר 10:00", "What to do (optional)": "מה לעשות (לא חובה)", "✓ Set reminder": "✓ קביעת תזכורת", "⏰ My reminders": "⏰ התזכורות שלי", "When": "מתי", "Double-click a reminder to open the business. Done reminders stay in the list for 7 days.": "לחיצה כפולה על תזכורת פותחת את העסק. תזכורות שבוצעו נשארות ברשימה 7 ימים.", "✅ Mark as done": "✅ סימון כבוצע", "😴 Snooze…": "😴 דחייה…", "Upcoming": "בקרוב", "⚠ Past due": "⚠ באיחור", "✅ Done": "✅ בוצע", "📂 Open business": "📂 פתיחת העסק", "⏰ Reminder ·": "⏰ תזכורת ·", "My Info": "הפרטים שלי", "My Job": "התפקיד שלי", "My Agreement": "ההסכם שלי", "My Salary": "השכר שלי", "My Statistics": "הסטטיסטיקות שלי", "🔄 Refresh": "🔄 רענון", "Loading…": "טוען…", "🔒 Read only. Something looks wrong? Tell the office (💬 or ❓ on a report).": "🔒 לקריאה בלבד. משהו לא נראה נכון? ספרו למשרד (💬 או ❓ על דוח).", "The office hasn't set up your Pipeline yet.": "המשרד עוד לא הגדיר את הפייפליין שלך.", "👤 My Info": "👤 הפרטים שלי", "Your details as the office has them.": "הפרטים שלך כפי שהם אצל המשרד.", "Full name:": "שם מלא:", "ID number:": "תעודת זהות:", "Date of birth:": "תאריך לידה:", "Address:": "כתובת:", "E-mail:": "אימייל:", "Phone:": "טלפון:", "💼 My Job": "💼 התפקיד שלי", "Position:": "היקף משרה:", "Status:": "סטטוס:", "Start date:": "תאריך התחלה:", "Work area:": "אזור עבודה:", "Trial period:": "תקופת ניסיון:", "Working hours:": "שעות עבודה:", "Pay:": "תשלום:", "Pay day:": "יום תשלום:", "Travel allowance:": "החזר נסיעות:", "Ending:": "סיום העסקה:", "Monthly target:": "יעד חודשי:", "Time clock:": "שעון נוכחות:", "Active": "פעיל/ה", "None": "אין", "Flexible": "גמיש", "Your choice (no set hours)": "לבחירתך (בלי שעות קבועות)", "As the law requires": "כחוק", "Full time": "משרה מלאה", "Partly": "משרה חלקית", "Freelancer": "פרילנסר", "Israel": "ישראל", "USA": "ארה\"ב", "Israel + USA": "ישראל + ארה\"ב", "📝 My Agreement": "📝 ההסכם שלי", "📄 View my signed agreement": "📄 צפייה בהסכם החתום שלי", "✍️ Open and sign": "✍️ פתיחה וחתימה", "No job agreement yet.": "עדיין אין הסכם עבודה.", "Year:": "שנה:", "Month": "חודש", "Total": "סה\"כ", "Report": "דוח", "Paid": "שולם", "📄 Open": "📄 פתיחה", "Commission counts in the month the client's payment arrived. Open a month for every detail: hours, commissions, goal bonuses with their dates, and the document.": "עמלה נספרת בחודש שבו הגיע התשלום מהלקוח. פותחים חודש לכל הפרטים: שעות, עמלות, בונוסי יעד עם התאריכים, והמסמך.", "⏳ In progress (this month)": "⏳ בתהליך (החודש)", "⏳ Not paid yet": "⏳ עוד לא שולם", "📈 My Statistics": "📈 הסטטיסטיקות שלי", "📅 Day by day": "📅 יום אחר יום", "📈 Month by month": "📈 חודש אחר חודש", "Date": "תאריך", "Day": "יום", "First sign-in": "כניסה ראשונה", "Clocked in": "כניסה למשמרת", "First call": "שיחה ראשונה", "Clocked": "שעות", "Calls": "שיחות", "Reached": "נענו", "Deals": "עסקאות", "Days worked": "ימי עבודה", "Close rate": "יחס סגירה", "📞 Calls": "📞 שיחות", "💰 Deals": "💰 עסקאות", "🎯 Average sales": "🎯 ממוצע מכירות", "deals per calls made": "עסקאות ביחס לשיחות", "📅 Days worked": "📅 ימי עבודה", "Calls made": "שיחות שבוצעו", "No answer": "אין מענה", "Deals closed": "עסקאות שנסגרו", "Website previews generated": "הדמיות אתר שנוצרו", "WhatsApp sent": "וואטסאפ שנשלחו", "Reminders set": "תזכורות שנקבעו", "Hours clocked": "שעות במשמרת", "Not contacted yet (right now)": "עוד לא התקשרו (כרגע)", "Today": "היום", "✅ Worked": "✅ עבד/ה", "🏖 Day off": "🏖 יום חופש", "💤 No sign-in": "💤 לא נכנס/ה", "= same": "= ללא שינוי", "(day by day is kept for the last 3 months)": "(יום אחר יום נשמר ל-3 החודשים האחרונים)", "❓ Question about this report": "❓ שאלה על הדוח", "Commission statement": "דוח עמלות", "Salary report": "דוח שכר", "Write what you'd like to ask. It goes straight to the office, and they'll get back to you.": "כתבו מה תרצו לשאול. זה מגיע ישר למשרד, והם יחזרו אליכם.", "📨 Send to the office": "📨 שליחה למשרד", "Document:": "מסמך:", "📄 Open as document": "📄 פתיחה כמסמך", "Opened in your browser: press Ctrl+P to save it as PDF or print it.": "נפתח בדפדפן: Ctrl+P לשמירה כ-PDF או להדפסה.", "✓ Sent to the office. They'll get back to you.": "✓ נשלח למשרד. הם יחזרו אליך.", "⏱ Hours": "⏱ שעות", "Total to pay:": "סה\"כ לתשלום:", "✏️ Additions & deductions": "✏️ תוספות וניכויים", "This is the breakdown behind your payslip (the official payslip comes separately). Commission counts in the month the client's payment arrived.": "זה הפירוט שמאחורי תלוש השכר שלך (התלוש הרשמי מגיע בנפרד). עמלה נספרת בחודש שבו הגיע התשלום מהלקוח.", "Please send the office an invoice / receipt for this amount. Commission counts in the month the client's payment arrived.": "נא לשלוח למשרד חשבונית / קבלה על הסכום הזה. עמלה נספרת בחודש שבו הגיע התשלום מהלקוח.", "not money, not added": "לא כסף, לא נוסף לתשלום", "⬆ New version": "⬆ גרסה חדשה", "Later": "אחר כך", "Close the app": "סגירת האפליקציה", "⬆ Update now": "⬆ עדכון עכשיו", "Downloading…": "מוריד…", "It takes about a minute and your work is kept.": "זה לוקח בערך דקה, והעבודה שלך נשמרת.", "You need it to keep working. It takes about a minute and your work is kept.": "צריך אותה כדי להמשיך לעבוד. זה לוקח בערך דקה, והעבודה שלך נשמרת.", "A new version of the app is ready: about a minute, your work is kept.": "גרסה חדשה של האפליקציה מוכנה: בערך דקה, העבודה שלך נשמרת.", "✓ Installing… the app closes now and opens again in a moment.": "✓ מתקין… האפליקציה נסגרת עכשיו ונפתחת שוב עוד רגע.", "The download doesn't match the office's version (it may be damaged). Try again, or contact the office.": "ההורדה לא תואמת לגרסה של המשרד (ייתכן שהיא פגומה). כדאי לנסות שוב, או לפנות למשרד.", "📅 Monthly salary": "📅 משכורת חודשית", "🎯 Goal bonuses": "🎯 בונוסי יעד", "✏️ Your lines": "✏️ שורות נוספות", "Payment date": "תאריך תשלום", "Client": "לקוח", "Deal": "עסקה", "Payment received": "תשלום שהתקבל", "Calculation": "חישוב", "Commission": "עמלה", "No client payments for your deals arrived this month.": "החודש לא הגיעו תשלומים מלקוחות על העסקאות שלך.", "Speeches": "תסריטי שיחה", "💬 Speeches · ": "💬 תסריטי שיחה · ", "Double-click a speech to open it next to your calls.": "לחיצה כפולה על תסריט פותחת אותו ליד השיחות.", "Speech": "תסריט", "Lines": "שורות", "Last edited": "עריכה אחרונה", "📖 Open": "📖 פתיחה", "✏ Edit": "✏ עריכה", "➕ New": "➕ חדש", "⧉ Duplicate": "⧉ שכפול", "🗑 Delete": "🗑 מחיקה", "Select a speech first.": "יש לבחור תסריט קודם.", "Delete speech": "מחיקת תסריט", "Add speech": "הוספת תסריט", "Edit speech": "עריכת תסריט", "Speech name:": "שם התסריט:", "+ Add more rows": "+ עוד שורות", "+ Company line": "+ שורת חברה", "+ Client line": "+ שורת לקוח", "⇄ switches a line between Company and Client": "⇄ מחליף שורה בין חברה ללקוח", "💾 Save speech": "💾 שמירת תסריט", "Exit": "יציאה", "Give the speech a name.": "יש לתת שם לתסריט.", "Write at least one line.": "יש לכתוב לפחות שורה אחת.", "Keep on top": "תמיד למעלה", "White = you (Company)  ·  Green = the client": "לבן = את/ה (החברה)  ·  ירוק = הלקוח", "Company": "חברה", "Company:": "חברה:", "Client:": "לקוח:", "Switch Company / Client": "החלפה חברה / לקוח", "Delete this line": "מחיקת השורה", "⚡ Quick Replies": "⚡ תשובות מהירות", "Quick replies": "תשובות מהירות", "Reply": "תשובה", "Preview": "תצוגה", "➕ Add": "➕ הוספה", "WhatsApp ➤": "וואטסאפ ➤", "📋 Copy": "📋 העתקה", "Open the chat in WhatsApp with this reply typed in": "פתיחת הצ'אט בוואטסאפ עם התשובה מוקלדת", "Copy this reply to the clipboard": "העתקת התשובה", "Select a reply first.": "יש לבחור תשובה קודם.", "This contact has no phone number.": "לאיש הקשר הזה אין מספר טלפון.", "Click 📋 to copy a reply, then paste it on the post (Ctrl+V). Double-click a reply to edit it.": "לוחצים 📋 להעתקת תשובה ומדביקים בפוסט (Ctrl+V). לחיצה כפולה על תשובה לעריכה.", "   —  the reply opens in WhatsApp, you press Send": "   —  התשובה נפתחת בוואטסאפ, ואת/ה לוחצ/ת שליחה", "Send to:": "שליחה אל:", "Edit quick reply": "עריכת תשובה מהירה", "New quick reply": "תשובה מהירה חדשה", "Name:": "שם:", "Delete": "מחיקה", "Delete this quick reply?": "למחוק את התשובה המהירה?", "Write the reply text first.": "יש לכתוב קודם את טקסט התשובה.", "Emojis: press  Win + .   ·   Write {name} and it becomes the business name when sent from My contacts": "אימוג'י: Win + .   ·   כותבים {name} והוא מוחלף בשם העסק בשליחה", "✨ Website preview": "✨ הדמיית אתר", "✨ Website preview for this business": "✨ הדמיית אתר לעסק הזה", "The theme is filled with these details on your PC, then only that one page is uploaded.": "התבנית מתמלאת בפרטים האלה במחשב שלך, ורק העמוד הזה מועלה.", "📋 Copy link": "📋 העתקת קישור", "✓ Copied": "✓ הועתק", "↗ Open": "↗ פתיחה", "Name on the site:": "השם באתר:", "Link name:": "שם הקישור:", "Business type:": "סוג העסק:", "City:": "עיר:", "Opening hours:": "שעות פתיחה:", "Website Theme:": "תבנית האתר:", "Add to folder:": "הוספה לתיקייה:", "Site language:": "שפת האתר:", "👁 Look first (on my PC)": "👁 תצוגה מקדימה (במחשב שלי)", "✨ Generate Preview": "✨ יצירת הדמיה", "💾 Save details": "💾 שמירת פרטים", "Save details": "שמירת פרטים", "That e-mail doesn't look right.": "האימייל לא נראה תקין.", "Tip: edit 'Name on the site' to the short name the owner uses (Google names are often long).": "טיפ: כדאי לקצר את 'השם באתר' לשם שבעל העסק משתמש בו (השמות בגוגל לרוב ארוכים).", "choose or type the business type": "בחירה או הקלדה של סוג העסק", "the business name as the owner writes it": "שם העסק כפי שבעליו כותב אותו", "their WhatsApp number, e.g. 052-1234567": "מספר הוואטסאפ שלהם, למשל 052-1234567", "optional · owner@business.com": "לא חובה · owner@business.com", "Type the name to show on the site.": "יש להקליד את השם שיופיע באתר.", "Type their phone number (the link is sent to it on WhatsApp).": "יש להקליד את מספר הטלפון שלהם (הקישור נשלח אליו בוואטסאפ).", "Generate preview?": "ליצור הדמיה?", "💬 Send demo to client via WhatsApp": "💬 שליחת ההדמיה ללקוח בוואטסאפ", "Send demo to client via WhatsApp": "שליחת ההדמיה ללקוח בוואטסאפ", "✓ The preview is live": "✓ ההדמיה באוויר", "Business:": "עסק:", "— no phone —": "— אין טלפון —", "📋 Copy e-mail": "📋 העתקת אימייל", "Text details:": "טקסט ההודעה:", "📋 Copy text": "📋 העתקת הטקסט", "💾 Save text": "💾 שמירת הטקסט", "💬 Send via WhatsApp": "💬 שליחה בוואטסאפ", "✓ Text saved for next time": "✓ הטקסט נשמר לפעם הבאה", "✓ E-mail copied": "✓ האימייל הועתק", "✓ Text copied (with the link)": "✓ הטקסט הועתק (עם הקישור)", "✓ Link copied": "✓ הקישור הועתק", "✓ WhatsApp opened with the message. Check it and press Send.": "✓ וואטסאפ נפתח עם ההודעה. בודקים ולוחצים שליחה.", "Edit the text as you like: it's remembered for next time, only the link changes. Send only after the client agreed on the call to get it.": "אפשר לערוך את הטקסט כרצונך: הוא נשמר לפעם הבאה, רק הקישור משתנה. שולחים רק אחרי שהלקוח הסכים בשיחה לקבל אותו.", "Opens it for you. Your own opens never send an alert.": "פותח לך אותו. פתיחות שלך לא שולחות התראה.", "24 hours": "24 שעות", "All my leads": "כל הלידים שלי", "Are you still here?": "עדיין כאן?", "Clocked out": "יצאת מהמשמרת", "Closed": "סגור", "Give the reply a title.": "יש לתת כותרת לתשובה.", "Goal reached! ": "היעד הושג! ", "Handled by the office · you can still add notes": "בטיפול המשרד · אפשר עדיין להוסיף הערות", "Just added": "נוספו עכשיו", "Me": "אני", "Message from the Office": "הודעה מהמשרד", "New lead · Just added": "ליד חדש · נוסף עכשיו", "New lead · not contacted yet": "ליד חדש · עוד לא התקשרו", "Office": "משרד", "Open now": "פתוח עכשיו", "Opening hours unknown": "שעות פתיחה לא ידועות", "Remind me again": "תזכירו לי שוב", "Send on WhatsApp": "שליחה בוואטסאפ", "Speech name": "שם התסריט", "Title": "כותרת", "Today's bonus: ": "הבונוס היומי: ", "Today's goal: ": "היעד היומי: ", "shared by the office": "שותף ע״י המשרד", "synced": "מסונכרן", "syncing…": "מסנכרן…", "to call": "להתקשר", "✏️ Edit": "✏️ עריכה", "✓ Call logged:": "✓ השיחה נרשמה:", "✓ Copied:": "✓ הועתק:", "✓ Reminder set for": "✓ נקבעה תזכורת ל-", "➕ Client line": "➕ שורת לקוח", "➕ Company line": "➕ שורת חברה", "➕ New reply": "➕ תשובה חדשה", "➕ New speech": "➕ תסריט חדש", "🏷 Status fixed →": "🏷 הסטטוס תוקן ←", "👁 Open": "👁 פתיחה", "📞 Called →": "📞 התקשרו ←", "📞 Call": "📞 חיוג", "← Back to the list": "→ חזרה לרשימה", "Outside working hours.": "מחוץ לשעות העבודה.", "Wrong username or password.": "שם משתמש או סיסמה שגויים.", "Web access is off for your account. Please contact the office.": "הגישה מהדפדפן כבויה בחשבון שלך. יש לפנות למשרד.", "Your account is not active. Please contact the office.": "החשבון שלך לא פעיל. יש לפנות למשרד."};
+"use strict";
+/* H&G Productions · Lead Management — the Caller web app (Mac, iPad, tablet, another computer).
+   The same Google Script routes as the Caller EXE: what she does here shows up in the office and in her PC app. */
+const URL_ = "https://script.google.com/macros/s/AKfycbwMzj05tS7UZBORwrHbDfFoYcbIB79qArbRbEHSF2yknw9lucfaLdJzFGwp_JnyjUOR/exec";
+const WEB_VER = "5.6w";
+const WRONG = "Wrong number / Closed";
+const STATUSES = ["Not contacted yet", "Called - no answer", "Call back", "Interested", "Deal closed 💰", "Not interested", WRONG];
+const NOT_CALLED = ["", "Not contacted yet", "Not contacted"];
+const OFFICE_ONLY = ["Deal closed 💰", "Client - Paid in full"];
+const CALLER_STATUSES = STATUSES.filter(x => !OFFICE_ONLY.includes(x));
+const GONE = ["Not interested", WRONG];
+const DONE = ["Interested", ...OFFICE_ONLY];
+const SCOLOR = {[WRONG]: "#6b7399", "Interested": "var(--green)", "Deal closed 💰": "var(--green)", "Call back": "var(--amber)",
+                "Not interested": "#6b7399", "Called - no answer": "var(--muted)"};
+const US_TZ = {Eastern: "America/New_York", Central: "America/Chicago", Mountain: "America/Denver", Arizona: "America/Phoenix",
+               Pacific: "America/Los_Angeles", Alaska: "America/Anchorage", Hawaii: "Pacific/Honolulu"};
+
+/* ---------- עברית / English ---------- */
+let LANG = localStorage.getItem("hgc_lang") || "en";
+const he = () => LANG === "he";
+const T = s => (he() && HE[s]) || s;
+const H = (en, hb) => he() ? hb : en;
+function applyLang() {
+  document.documentElement.lang = LANG; document.documentElement.dir = he() ? "rtl" : "ltr";
+  document.querySelectorAll("[data-t]").forEach(el => { el.textContent = T(el.dataset.t); });
+  document.querySelectorAll("[data-ph]").forEach(el => { el.placeholder = T(el.dataset.ph); });
+  document.querySelectorAll(".langBtn").forEach(b => { b.textContent = he() ? "🌐 English" : "🌐 עברית"; });
+  document.title = T("H&G Productions · Lead Management");
+  if (ME) { staticTexts(); renderAll(true); if (CUR) openCard(CUR, true); renderClock(); renderGoal(GOAL); updateRemButton(); }
+}
+function flipLang() { LANG = he() ? "en" : "he"; localStorage.setItem("hgc_lang", LANG); applyLang(); }
+
+/* ---------- helpers ---------- */
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+const pad = n => String(n).padStart(2, "0");
+function stamp(d = new Date(), secs = true) {
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}` + (secs ? `:${pad(d.getSeconds())}` : "");
+}
+const today = () => stamp().slice(0, 10);
+const parseT = s => { const m = String(s || "").match(/^(\d{4})-(\d\d)-(\d\d)[ T](\d\d):(\d\d)(?::(\d\d))?/); return m ? new Date(+m[1], m[2] - 1, +m[3], +m[4], +m[5], +(m[6] || 0)) : null; };
+const uid = (n = 12) => Array.from(crypto.getRandomValues(new Uint8Array(n))).map(b => (b % 16).toString(16)).join("").slice(0, n);
+const RTL = t => { for (const ch of String(t || "")) { const o = ch.codePointAt(0); if ((o >= 0x590 && o <= 0x8ff) || (o >= 0xfb1d && o <= 0xfdff) || (o >= 0xfe70 && o <= 0xfeff)) return true; if (/\p{L}/u.test(ch)) return false; } return false; };
+function niceWhen(w) {
+  const d = parseT(w); if (!d) return w;
+  const days = he() ? ["א׳", "ב׳", "ג׳", "ד׳", "ה׳", "ו׳", "ש׳"] : ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+  return `${days[d.getDay()]} ${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()} ${H("at", "ב-")} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+}
+function waNumber(phone) {
+  let d = String(phone || "").replace(/\D/g, "");
+  if (d.startsWith("00")) d = d.slice(2);
+  if (d.startsWith("972")) return d;
+  if (d.startsWith("0")) return "972" + d.slice(1);
+  if (d.length === 10) return "1" + d;
+  return d;
+}
+function toast(msg, ms = 5000) {
+  const t = document.createElement("div"); t.className = "toast"; t.textContent = msg; $("toasts").appendChild(t);
+  setTimeout(() => t.remove(), ms);
+}
+function beep() {
+  try { const a = new (window.AudioContext || window.webkitAudioContext)(), o = a.createOscillator(), g = a.createGain();
+        o.frequency.value = 880; o.connect(g); g.connect(a.destination); g.gain.value = .15; o.start(); setTimeout(() => { o.stop(); a.close(); }, 350); } catch (e) {}
+}
+
+/* ---------- modals ---------- */
+function modal(html, cls = "") {
+  const ov = document.createElement("div"); ov.className = "ov";
+  ov.innerHTML = `<div class="dlg ${cls}" dir="${he() ? "rtl" : "ltr"}">${html}</div>`;
+  $("ovs").appendChild(ov);
+  const close = () => ov.remove();
+  return {ov, dlg: ov.firstChild, close, q: s => ov.querySelector(s), qa: s => ov.querySelectorAll(s)};
+}
+function ask(title, text, yes = T("Yes"), no = T("No")) {
+  return new Promise(res => {
+    const m = modal(`<div class="title">${esc(title)}</div><div style="white-space:pre-wrap">${esc(text)}</div>
+      <div class="btns"><button class="n">${esc(no)}</button><button class="y primary">${esc(yes)}</button></div>`);
+    m.q(".y").onclick = () => { m.close(); res(true); };
+    m.q(".n").onclick = () => { m.close(); res(false); };
+  });
+}
+function info(title, text) {
+  return new Promise(res => {
+    const m = modal(`<div class="title">${esc(title)}</div><div style="white-space:pre-wrap">${esc(text)}</div><div class="btns"><button class="primary">OK</button></div>`);
+    m.q("button").onclick = () => { m.close(); res(); };
+  });
+}
+
+/* ---------- this browser ---------- */
+function devId() {
+  let d = localStorage.getItem("hgc_dev");
+  if (!d) { d = "web-" + uid(24); localStorage.setItem("hgc_dev", d); }
+  return d;
+}
+function devName() {
+  const ua = navigator.userAgent;
+  const ipad = /iPad/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  const os = ipad ? "iPad" : /iPhone/.test(ua) ? "iPhone" : /Android/.test(ua) ? "Android" : /Mac OS X|Macintosh/.test(ua) ? "Mac" :
+             /Windows/.test(ua) ? "Windows" : /CrOS/.test(ua) ? "Chromebook" : /Linux/.test(ua) ? "Linux" : "a device";
+  const br = /Edg\//.test(ua) ? "Edge" : /OPR\//.test(ua) ? "Opera" : /Firefox\//.test(ua) ? "Firefox" : /CriOS|Chrome\//.test(ua) ? "Chrome" :
+             /Safari\//.test(ua) ? "Safari" : "a browser";
+  return `${br} on ${os}`;
+}
+
+/* ---------- the script ---------- */
+let TOKEN = sessionStorage.getItem("hgc_token") || "";
+async function api(action, data = {}, timeout = 40000) {
+  const body = JSON.stringify(Object.assign({}, data, {action, token: TOKEN, pc: devId(), pc_name: devName(), web: 1}));
+  const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), timeout);
+  try {
+    const r = await fetch(URL_, {method: "POST", body, signal: ctl.signal, redirect: "follow"});
+    const txt = await r.text();
+    try { return JSON.parse(txt); } catch (e) { return {ok: false, msg: T("Unexpected answer from the server.")}; }
+  } catch (e) {
+    return {ok: false, offline: true, msg: H("No connection. Check the internet.", "אין חיבור. בדקו את האינטרנט.")};
+  } finally { clearTimeout(tm); }
+}
+function beacon(action, data) {
+  try {
+    const body = JSON.stringify(Object.assign({}, data, {action, token: TOKEN, pc: devId(), pc_name: devName(), web: 1}));
+    return navigator.sendBeacon(URL_, new Blob([body], {type: "text/plain"}));
+  } catch (e) { return false; }
+}
+
+/* ---------- her data (this browser) ---------- */
+let ME = null, LEADS = [], OUTBOX = {events: [], updates: {}}, LOG = [], REMS = [], ST = {}, LIB = {speeches: [], replies: []},
+    TOMBS = {speeches: [], replies: []}, GOAL = null, CUR = null, FOLDER = null, OPENED_AT = "", LAST_INPUT = Date.now(), libT = 0,
+    libDirty = false, libSeq = 0;
+const K = k => `hgc_${ME.u}_${k}`;
+const load = (k, d) => { try { const v = JSON.parse(localStorage.getItem(K(k))); return v ?? d; } catch (e) { return d; } };
+const save = (k, v) => { try { localStorage.setItem(K(k), JSON.stringify(v)); } catch (e) { console.warn("storage", e); } };
+function saveLocal() { save("leads", LEADS); save("outbox", OUTBOX); save("log", LOG.slice(-6000)); save("rems", REMS); save("state", ST); }
+function loadLocal() {
+  LEADS = load("leads", []).filter(l => !GONE.includes(l.status || ""));
+  OUTBOX = load("outbox", {events: [], updates: {}}); LOG = load("log", []); REMS = load("rems", []); ST = load("state", {});
+  LIB = load("lib", {speeches: [], replies: []}); TOMBS = load("tombs", {speeches: [], replies: []});
+}
+const isNew = l => (l.by || "") !== ME.name && NOT_CALLED.includes(l.status || "");
+const isDone = l => [...DONE, ...GONE].includes(l.status || "");
+const lead = cid => LEADS.find(l => l.cid === cid);
+
+/* ---------- login ---------- */
+function showLogin(msg = "", red = true) {
+  ME = null; $("app").classList.add("hidden"); $("login").classList.remove("hidden");
+  $("lu").value = localStorage.getItem("hgc_user") || ""; $("lp").value = "";
+  $("lmsg").textContent = msg; $("lmsg").className = "msg " + (red ? "red" : "muted");
+  setTimeout(() => ($("lu").value ? $("lp") : $("lu")).focus(), 50);
+}
+async function doLogin() {
+  const u = $("lu").value.trim().toLowerCase(), p = $("lp").value;
+  if (!u || !p) { $("lmsg").textContent = T("Type your username and password."); $("lmsg").className = "msg red"; return; }
+  $("lgo").disabled = true; $("lmsg").textContent = T("Logging in…"); $("lmsg").className = "msg muted";
+  try { if (window.Notification && Notification.permission === "default") Notification.requestPermission(); } catch (e) {}
+  TOKEN = "";
+  const js = await api("c_login", {u, p});
+  $("lgo").disabled = false;
+  if (!js.ok) { $("lp").value = ""; $("lmsg").textContent = T(js.msg || "Couldn't log in."); $("lmsg").className = "msg red"; return; }
+  TOKEN = js.token; sessionStorage.setItem("hgc_token", TOKEN);
+  localStorage.setItem("hgc_user", u);
+  const me = {u, name: js.name || u, cc: js.cc || "IL", pos: js.pos || "Full time", clock: !!js.clock, idle: +(js.idle ?? 25) || 0, idle_ask: +(js.idle_ask ?? 10) || 0};
+  sessionStorage.setItem("hgc_me", JSON.stringify(me));
+  start(me);
+}
+
+/* ---------- the main screen ---------- */
+function start(me) {
+  ME = me; loadLocal();
+  OPENED_AT = stamp(); LAST_INPUT = Date.now(); CUR = null; FOLDER = null; libT = 0;
+  $("login").classList.add("hidden"); $("app").classList.remove("hidden");
+  staticTexts(); renderAll(); openCard(null); renderClock(); updateRemButton();
+  sync(); checkReminders();
+}
+function staticTexts() {
+  $("who").textContent = "👤 " + ME.name;
+  const set = (id, en) => { $(id).textContent = T(en); };
+  set("bRems", "⏰ Reminders"); set("bSpeech", "💬 Speeches"); set("bReplies", "⚡ Quick Replies"); set("bReport", "📨 Send Daily Report");
+  set("bSync", "🔄 Sync now"); set("bOut", "🚪 Log out"); set("bCall", "📞 Call"); set("bWa", "💬 WhatsApp"); set("bQr", "⚡ Quick Reply");
+  set("bCopy", "📋 Copy phone"); set("bRem", "⏰ Reminder"); set("bSave", "💾 Save"); set("bBack", "← Back to the list");
+  const stf = $("stf"), keep = stf.value;
+  stf.innerHTML = "";
+  const add = (v, t) => { const o = document.createElement("option"); o.value = v; o.textContent = t; stf.appendChild(o); };
+  add("", T("All statuses")); add("__new", T("🆕 Just added")); add("__notcalled", T("📵 Not contacted yet (incl. new)"));
+  STATUSES.slice(1).filter(s => !GONE.includes(s)).forEach(s => add(s, T(s))); add("Client - Paid in full", T("Client - Paid in full"));
+  stf.value = keep;
+  const outs = $("outs"); outs.innerHTML = "";
+  [["📵 No answer", "Called - no answer"], ["🔁 Call back", "Call back"], ["🚫 Not interested", "Not interested"],
+   ["🔥 Interested → Office", "Interested"], ["❌ Wrong number / closed", WRONG]].forEach(([txt, st]) => {
+    const b = document.createElement("button"); b.textContent = T(txt); b.dataset.st = st;
+    if (st === "Interested") b.className = "primary";
+    if (st === WRONG) b.classList.add("wide");
+    b.onclick = () => logCall(st); outs.appendChild(b);
+  });
+  document.querySelectorAll(".fix .muted").forEach(e => e.textContent = T("Fix the status (no call):"));
+}
+
+/* ---------- sync (every minute) ---------- */
+let syncing = false, syncTimer = null;
+async function sync() {
+  if (!ME || syncing) return;
+  syncing = true; $("sync").textContent = " · " + T("syncing…"); $("sync").className = "muted";
+  clearTimeout(syncTimer); syncTimer = setTimeout(sync, 60000);
+  const events = OUTBOX.events.slice(), updates = Object.values(OUTBOX.updates);
+  try {
+    if (events.length || updates.length) {
+      const r = await api("c_push", {events, updates});
+      if (!r.ok) return syncFail(r);
+      OUTBOX.events.splice(0, events.length);
+      updates.forEach(u => { const cur = OUTBOX.updates[u.cid]; if (cur && cur.t === u.t && cur.status === u.status && cur.note === u.note) delete OUTBOX.updates[u.cid]; });
+      saveLocal();
+    }
+    const js = await api("c_leads", {hist_since: ST.hist_row || 1, rems: 1});
+    if (!js.ok) return syncFail(js);
+    const moved = mergeHistory(js.hist);
+    if (js.hist && js.hist.more) setTimeout(sync, 3000);
+    merge(js.leads || []);
+    if ("rems" in js) mergeReminders(js.rems || []);
+    pushReminders();
+    showMessages(js.messages || []);
+    renderGoal(js.goal);
+    if (js.pos) ME.pos = js.pos;
+    if ("clock" in js && !!js.clock !== !!ME.clock) { ME.clock = !!js.clock; renderClock(); }
+    if ("idle" in js) { ME.idle = +js.idle || 0; ME.idle_ask = +js.idle_ask || 0; }
+    sessionStorage.setItem("hgc_me", JSON.stringify(ME));
+    saveLocal();
+    if (moved) { renderClock(); if (CUR) renderHistory(CUR); }
+    if (libDue()) await libSyncAll();
+    $("sync").textContent = " · ✓ " + T("synced") + " " + stamp().slice(11, 16); $("sync").className = "green";
+  } finally { syncing = false; }
+}
+function syncFail(js) {
+  syncing = false;
+  if (js.error === "login" || js.error === "hours") {
+    clearTimeout(syncTimer);
+    info(T("H&G Productions · Lead Management"), T(js.msg || "Please log in again.")).then(() => endSession(false));
+    return;
+  }
+  $("sync").textContent = " · ⚠ " + T(js.msg || "sync failed") + " " + H("(your work is kept and sent later)", "(העבודה נשמרת ותישלח אחר כך)");
+  $("sync").className = "red";
+}
+function merge(server) {
+  const mine = Object.fromEntries(LEADS.map(l => [l.cid, l])), out = [];
+  server.forEach(s => {
+    const l = mine[s.cid];
+    if (l && OUTBOX.updates[s.cid]) { l.area = s.area; l.record = s.record || l.record; out.push(l); }
+    else out.push(s);
+  });
+  const fresh = server.filter(s => !mine[s.cid]).length;
+  LEADS = out.filter(l => !GONE.includes(l.status || ""));
+  if (fresh && Object.keys(mine).length) toast(H(`🆕 ${fresh} new business(es) were added to your folders`, `🆕 נוספו ${fresh} עסקים חדשים לתיקיות שלך`), 12000);
+  renderAll(true);
+}
+const evKey = e => e.id || ["t", "type", "cid", "to", "action"].map(k => String(e[k] ?? "")).join("|");
+function mergeHistory(hist) {
+  if (!hist) return false;
+  const have = new Set(LOG.map(evKey)); let add = 0;
+  (hist.events || []).forEach(e => { e = Object.assign({}, e); delete e.caller; const k = evKey(e); if (!have.has(k)) { have.add(k); LOG.push(e); add++; } });
+  if (add) LOG.sort((a, b) => String(a.at || a.t || "").localeCompare(String(b.at || b.t || "")));
+  ST.hist_row = +(hist.last || ST.hist_row || 1);
+  return add > 0;
+}
+function logEvent(e) {
+  e = Object.assign({}, e, {t: stamp(), by: ME.name, id: uid(12)});
+  LOG.push(e); OUTBOX.events.push(e);
+  return e;
+}
+
+/* ---------- folders + list ---------- */
+function renderAll(keep = false) {
+  const groups = {};
+  const work = LEADS.filter(l => !isDone(l));
+  work.forEach(l => (groups[l.area || "Leads"] ||= []).push(l));
+  if (FOLDER !== null && !groups[FOLDER]) FOLDER = null;
+  const names = Object.keys(groups).sort((a, b) => a.localeCompare(b));
+  const fl = $("folders"); fl.innerHTML = "";
+  const sel = $("folderSel"); sel.innerHTML = "";
+  const addF = (key, label, fresh) => {
+    const d = document.createElement("div"); d.className = "fold" + (FOLDER === key ? " sel" : "") + (fresh ? " fresh" : "");
+    d.textContent = label; d.onclick = () => { FOLDER = key; renderAll(true); }; fl.appendChild(d);
+    const o = document.createElement("option"); o.value = key === null ? "\u0000" : key; o.textContent = label; sel.appendChild(o);
+  };
+  addF(null, `📂 ${T("All my leads")}   (${work.length})`, false);
+  names.forEach(n => {
+    const xs = groups[n], fresh = xs.every(isNew), todo = xs.filter(x => NOT_CALLED.includes(x.status || "")).length;
+    addF(n, `📁 ${n}   (${todo}/${xs.length} ${T("to call")})` + (fresh ? "   🆕 " + T("Just added") : ""), fresh);
+  });
+  sel.value = FOLDER === null ? "\u0000" : FOLDER;
+  renderLeads(keep ? CUR : null);
+}
+function renderLeads(select = null) {
+  const q = $("q").value.trim().toLowerCase(), stf = $("stf").value;
+  const vis = LEADS.filter(l => !GONE.includes(l.status || ""));
+  let rows;
+  if (DONE.includes(stf) || q) rows = DONE.includes(stf) ? vis.slice() : vis.filter(l => FOLDER === null || (l.area || "Leads") === FOLDER || isDone(l));
+  else rows = vis.filter(l => !isDone(l) && (FOLDER === null || (l.area || "Leads") === FOLDER));
+  if (q) rows = rows.filter(l => { const r = l.record || {}; return [r.name, r.phone, l.note, r.city, r.city_he].some(x => String(x || "").toLowerCase().includes(q)); });
+  if (stf === "__new") rows = rows.filter(isNew);
+  else if (stf === "__notcalled") rows = rows.filter(l => NOT_CALLED.includes(l.status || ""));
+  else if (stf) rows = rows.filter(l => l.status === stf);
+  rows.sort((a, b) => (isNew(b) - isNew(a)) || (NOT_CALLED.includes(b.status || "") - NOT_CALLED.includes(a.status || "")) ||
+                      String((a.record || {}).name || "").localeCompare(String((b.record || {}).name || "")));
+  const box = $("leads"); box.innerHTML = "";
+  rows.forEach(l => {
+    const r = l.record || {}, nw = isNew(l);
+    const st = nw ? "🆕 " + T("New lead · Just added") : T(l.status || "Not contacted yet");
+    const d = document.createElement("div"); d.className = "lead" + (nw ? " new" : "") + (l.cid === CUR ? " sel" : "");
+    d.innerHTML = `<div class="n" dir="auto">${esc(r.name)}</div><div class="ph">${esc(r.phone)}</div>
+      <div class="st" style="color:${nw ? "var(--yellow)" : (SCOLOR[l.status] || "var(--fg)")}">${esc(st)}</div>` +
+      (l.note ? `<div class="note" dir="auto">${esc(l.note)}</div>` : "");
+    d.onclick = () => openCard(l.cid);
+    box.appendChild(d);
+  });
+  const todo = rows.filter(l => NOT_CALLED.includes(l.status || "")).length;
+  $("count").textContent = H(`${rows.length} business(es) · ${todo} not called yet`, `${rows.length} עסקים · ${todo} עוד לא התקשרו`);
+  const cnt = s => LEADS.filter(l => l.status === s).length, ci = cnt("Interested"), cd = cnt("Deal closed 💰");
+  $("qInt").textContent = T("🔥 Interested") + (ci ? ` (${ci})` : ""); $("qDeal").textContent = T("💰 Deals closed") + (cd ? ` (${cd})` : "");
+  $("qInt").classList.toggle("on", stf === "Interested"); $("qDeal").classList.toggle("on", stf === "Deal closed 💰");
+  if (select && !rows.some(l => l.cid === select) && !lead(select)) openCard(null);
+}
+function quickFilter(key) {
+  const on = $("stf").value !== key;
+  if (on) FOLDER = null;
+  $("stf").value = on ? key : "";
+  renderAll(true);
+}
+
+/* ---------- the business card ---------- */
+function fillStatus(list, cur) {
+  const s = $("cStatus"); s.innerHTML = "";
+  list.forEach(x => { const o = document.createElement("option"); o.value = x; o.textContent = T(x); s.appendChild(o); });
+  s.value = cur;
+}
+function enableCard(on) {
+  ["bCall", "bWa", "bQr", "bCopy", "bRem", "cNote", "cStatus", "bSave"].forEach(id => $(id).disabled = !on);
+  $("outs").querySelectorAll("button").forEach(b => b.disabled = !on);
+}
+function openCard(cid, keepNote = false) {
+  const prevNote = $("cNote").value;
+  CUR = cid; $("cmsg").textContent = "";
+  document.querySelectorAll(".lead").forEach(d => d.classList.remove("sel"));
+  const l = cid ? lead(cid) : null;
+  if (!l) {
+    $("cName").textContent = T("Select a business"); $("cInfo").innerHTML = ""; $("cHist").innerHTML = ""; $("cNote").value = "";
+    enableCard(false); $("colC").classList.remove("open"); return;
+  }
+  renderLeads(cid);
+  const r = l.record || {};
+  enableCard(true);
+  $("cName").textContent = r.name || ""; $("cName").dir = "auto";
+  const rows = [["📞", r.phone ? `<a href="tel:${esc(String(r.phone).replace(/[^\d+]/g, ""))}" dir="ltr">${esc(r.phone)}</a>` : ""],
+                ["🏷", esc(r.category_he || r.category)], ["📍", esc(r.address || r.city_he || r.city)], ["✉️", esc(r.email)]];
+  let html = rows.filter(x => x[1]).map(([ic, v]) => `<div>${ic} ${v}</div>`).join("");
+  if (r.maps_url) html += `<div>🗺 <a href="${esc(r.maps_url)}" target="_blank" rel="noopener">${T("Open in Google Maps")}</a></div>`;
+  html += openLine(r);
+  html += `<div class="muted">📁 ${esc(l.area || "")}</div>`;
+  if (isNew(l)) html += `<div class="yellow" style="font-weight:800">🆕 ${T("New lead · not contacted yet")}</div>`;
+  const st = l.status || "Not contacted yet", office = OFFICE_ONLY.includes(st);
+  if (office) html += `<div class="green" style="font-weight:800">💰 ${T("Handled by the office · you can still add notes")}</div>`;
+  $("cInfo").innerHTML = html;
+  fillStatus(CALLER_STATUSES.includes(st) ? CALLER_STATUSES : [st, ...CALLER_STATUSES], st);
+  $("cStatus").disabled = office; $("outs").querySelectorAll("button").forEach(b => b.disabled = office);
+  $("cNote").value = keepNote ? prevNote : (l.note || "");
+  renderHistory(cid);
+  $("colC").classList.add("open");
+}
+function openLine(r) {
+  const p = r.hours || [];
+  if (!p.length) return `<div class="muted">🕘 ${T("Opening hours unknown")}</div>`;
+  let now = new Date();
+  if (r.cc === "US" && US_TZ[r.tz]) {
+    const parts = Object.fromEntries(new Intl.DateTimeFormat("en-US", {timeZone: US_TZ[r.tz], hour12: false, weekday: "short", hour: "2-digit", minute: "2-digit"})
+      .formatToParts(now).map(x => [x.type, x.value]));
+    const wd = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(parts.weekday);
+    now = {getDay: () => wd, getHours: () => +parts.hour % 24, getMinutes: () => +parts.minute};
+  }
+  const W = 7 * 1440, m = now.getDay() * 1440 + now.getHours() * 60 + now.getMinutes();
+  const spans = [], opens = [];
+  for (const x of p) {
+    const o = x.open || {}, c = x.close;
+    const om = (o.day || 0) * 1440 + (o.hour || 0) * 60 + (o.minute || 0);
+    if (!c) return `<div class="green" style="font-weight:800">🟢 ${T("Open now")} · ${T("24 hours")}</div>`;
+    let cm = (c.day || 0) * 1440 + (c.hour || 0) * 60 + (c.minute || 0);
+    if (cm <= om) cm += W;
+    spans.push([om, cm]); opens.push(om);
+  }
+  const hm = v => `${pad(Math.floor((v % 1440) / 60))}:${pad(v % 60)}`;
+  for (const [om, cm] of spans) for (const x of [m, m + W]) if (om <= x && x < cm) return `<div class="green" style="font-weight:800">🟢 ${T("Open now")} · ${H("until", "עד")} ${hm(cm)}</div>`;
+  const nxt = opens.reduce((a, b) => ((b - m + W) % W < (a - m + W) % W ? b : a));
+  return `<div class="red" style="font-weight:800">🔴 ${T("Closed")} · ${H("opens", "נפתח ב-")} ${hm(nxt)}</div>`;
+}
+function renderHistory(cid) {
+  const items = LOG.filter(e => e.cid === cid).slice(-40).reverse(), l = lead(cid) || {};
+  let html = items.map(e => {
+    let what = ({call: T("📞 Called →") + " " + T(e.to || ""), status: T("🏷 Status fixed →") + " " + T(e.to || ""), note: T("📝 Note"),
+                 whatsapp: T("💬 WhatsApp"), preview: T("✨ Website preview created"), speech: T("💬 Speech"),
+                 reminder: ({done: T("✅ Reminder done"), snooze: T("😴 Reminder snoozed")}[e.action] || T("⏰ Reminder set")) + (e.when ? " · " + niceWhen(e.when) : "")
+                })[e.type] || e.type || "";
+    if (e.type === "preview" && e.url) what += `<br><a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.url)}</a>`;
+    else what = esc(what);
+    if (e.type === "whatsapp" && e.what) what += " · " + esc(e.what);
+    return `<p><span class="muted">${esc(String(e.t || "").slice(0, 16))}</span> · ${what}` + (e.note ? `<br><span dir="auto">${esc(e.note)}</span>` : "") +
+           (e.text ? `<br><span dir="auto">${esc(e.text)}</span>` : "") + "</p>";
+  }).join("");
+  if (l.by && l.by !== ME.name && l.updated) html = `<p class="amber">${esc(String(l.updated).slice(0, 16))} · ${T("update from the Office")}</p>` + html;
+  $("cHist").innerHTML = html || `<p class="muted">${T("Nothing yet.")}</p>`;
+}
+async function logCall(outcome) {
+  if (!lead(CUR)) return;
+  if (ME.clock && !clockSince()) {
+    const s = lateStart();
+    if (await ask(T("Clock in"), H(`You're not clocked in.\n\nClock in now? Your time will count from ${s.slice(11, 16)}, when you opened the app.`,
+                                    `לא נכנסת למשמרת.\n\nלהיכנס עכשיו? הזמן ייספר מ-${s.slice(11, 16)}, כשפתחת את האפליקציה.`))) clockToggle({at: s, backdated: true});
+  }
+  $("cStatus").value = outcome;
+  const ok = await saveCard(true);
+  if (!ok) return;
+  if (outcome === "Call back" && (lead(CUR) || {}).status === "Call back") newReminder();
+  if (outcome === "Interested") { $("cmsg").textContent = T("✓ Passed to the office 🔥 They'll contact the client for the details and the price estimate."); $("cmsg").className = "green"; }
+}
+async function saveCard(call = false) {
+  const l = lead(CUR); if (!l) return false;
+  const r = l.record || {}, oldSt = l.status || "Not contacted yet", oldNote = l.note || "";
+  const st = $("cStatus").value || "Not contacted yet", note = $("cNote").value.trim();
+  if (!call && st === oldSt && note === oldNote) { $("cmsg").textContent = T("Nothing changed."); $("cmsg").className = "muted"; return false; }
+  if (GONE.includes(st) && !GONE.includes(oldSt)) {
+    const notInt = st === "Not interested";
+    const yes = await ask(notInt ? T("Not interested") : T("Wrong number / closed"),
+      notInt ? H(`${r.name || ""} said no?\n\nThe business leaves your list for good (the office keeps it).`, `${r.name || ""} אמר/ה לא?\n\nהעסק יוצא מהרשימה שלך לתמיד (המשרד שומר אותו).`)
+             : H(`${r.name || ""}: wrong number or closed business?\n\nThe business leaves your list (the office checks it).`, `${r.name || ""}: מספר שגוי או עסק שנסגר?\n\nהעסק יוצא מהרשימה שלך (המשרד בודק אותו).`));
+    if (!yes) { $("cStatus").value = oldSt; return false; }
+  }
+  const base = {cid: l.cid, name: r.name || "", phone: r.phone || "", category: r.category || "", city: r.city || "", cc: (r.cc || "IL") === "IL" ? "" : r.cc};
+  if (call) logEvent(Object.assign({}, base, {type: "call", from: oldSt, to: st, note: note !== oldNote ? note : ""}));
+  else if (st !== oldSt) logEvent(Object.assign({}, base, {type: "status", from: oldSt, to: st, note: note !== oldNote ? note : ""}));
+  else if (note !== oldNote) logEvent(Object.assign({}, base, {type: "note", text: note}));
+  const now = stamp(new Date(), false);
+  Object.assign(l, {status: st, note, updated: now, by: ME.name});
+  OUTBOX.updates[l.cid] = {cid: l.cid, status: st, note, t: now, folder: ({"Interested": "Interested", "Call back": "Call back"})[st] || ""};
+  saveLocal();
+  $("cmsg").textContent = call ? T("✓ Call logged:") + " " + T(st) : T("✓ Saved"); $("cmsg").className = "green";
+  if (GONE.includes(st)) {
+    LEADS = LEADS.filter(x => x.cid !== l.cid);
+    renderAll(true); enableCard(false);
+    $("cmsg").textContent = T("✓ Removed from your list · the office has it now");
+  } else { renderAll(true); renderHistory(l.cid); }
+  sync();
+  return true;
+}
+function whatsapp(text = "", what = "") {
+  const l = lead(CUR); if (!l) return;
+  const r = l.record || {}, num = waNumber(r.phone);
+  if (!num) { $("cmsg").textContent = T("No phone number."); return; }
+  window.open("https://wa.me/" + num + (text ? "?text=" + encodeURIComponent(text) : ""), "_blank", "noopener");
+  logEvent(Object.assign({cid: l.cid, type: "whatsapp", name: r.name || "", phone: r.phone || ""}, what ? {what} : {}));
+  saveLocal(); renderHistory(l.cid); setTimeout(sync, 1500);
+}
+async function copyText(t, msg) {
+  try { await navigator.clipboard.writeText(t); } catch (e) {
+    const a = document.createElement("textarea"); a.value = t; document.body.appendChild(a); a.select(); document.execCommand("copy"); a.remove();
+  }
+  if (msg) { $("cmsg").textContent = msg; $("cmsg").className = "green"; }
+}
+
+/* ---------- reminders ---------- */
+function reminderDialog(name, snooze = false) {
+  return new Promise(res => {
+    const d = new Date(Date.now() + 3600e3), v = x => `${stamp(x, false).replace(" ", "T")}`;
+    const m = modal(`<div class="title" style="color:var(--cyan)">${snooze ? "😴 " + T("Remind me again") + " · " : "⏰ "}${esc(name)}</div>
+      <div class="row" style="display:flex;gap:6px;flex-wrap:wrap"><button data-m="60">${T("+1 hour")}</button><button data-m="-1">${T("Tomorrow 10:00")}</button><button data-m="2880">${T("+2 days")}</button></div>
+      <input type="datetime-local" class="dt" value="${v(d)}">
+      ${snooze ? "" : `<textarea class="nt" placeholder="${esc(T("What to do (optional)"))}"></textarea>`}
+      <div class="btns"><button class="c">${T("Cancel")}</button><button class="primary ok">${snooze ? T("😴 Snooze") : T("✓ Set reminder")}</button></div>`);
+    m.qa("[data-m]").forEach(b => b.onclick = () => {
+      const mins = +b.dataset.m; let x = new Date();
+      if (mins === -1) { x.setDate(x.getDate() + 1); x.setHours(10, 0, 0, 0); } else x = new Date(Date.now() + mins * 60e3);
+      m.q(".dt").value = v(x);
+    });
+    m.q(".c").onclick = () => { m.close(); res(null); };
+    m.q(".ok").onclick = () => {
+      const w = m.q(".dt").value; if (!w) return;
+      m.close(); res({when: w.replace("T", " ").slice(0, 16), note: snooze ? "" : m.q(".nt").value.trim()});
+    };
+  });
+}
+async function newReminder(opt = {}) {
+  const l = opt.l || lead(CUR); if (!l) return null;
+  const r = l.record || {};
+  let when = opt.when, note = opt.note || "";
+  if (!when) { const d = await reminderDialog(r.name || ""); if (!d) return null; when = d.when; note = d.note; }
+  const rem = {id: uid(10), cid: l.cid, name: r.name || "", phone: r.phone || "", when, note, kind: opt.kind || "", done: false, fired: false, synced: false, m: Date.now()};
+  REMS.push(rem);
+  logEvent({cid: l.cid, type: "reminder", action: "add", name: rem.name, phone: rem.phone, when, when_text: niceWhenEn(when), text: note});
+  saveLocal(); pushReminders();
+  if (CUR === l.cid) { $("cmsg").textContent = T("✓ Reminder set for") + " " + niceWhen(when); $("cmsg").className = "green"; renderHistory(l.cid); }
+  updateRemButton();
+  return when;
+}
+function niceWhenEn(w) { const s = LANG; LANG = "en"; const r = niceWhen(w); LANG = s; return r; }
+function remText(r) {
+  const L = [`⏰ Reminder · ${ME.name}`, "", `Business: ${r.name || ""}`];
+  if (r.phone) L.push(`Phone: ${r.phone}`);
+  if (r.note) L.push("", r.note);
+  return L.join("\n");
+}
+let remBusy = false;
+async function pushReminders() {
+  if (remBusy) return;
+  const ups = REMS.filter(r => !r.synced).map(r => {
+    const d = parseT(r.when); if (!d) return null;
+    const rec = Object.assign({}, r); delete rec.synced; delete rec.del_synced; delete rec.fired;
+    return {id: r.id, when_ms: d.getTime(), text: remText(r), rec, m: r.m || Date.now()};
+  }).filter(Boolean);
+  if (!ups.length) return;
+  remBusy = true;
+  const js = await api("c_reminders", {upsert: ups, delete: []});
+  remBusy = false;
+  if (js.ok) { const ids = new Set(ups.map(u => u.id)); REMS.forEach(r => { if (ids.has(r.id)) r.synced = true; }); saveLocal(); }
+}
+function mergeReminders(server) {
+  const srv = Object.fromEntries(server.filter(r => r && r.id).map(r => [r.id, r]));
+  const out = [], now = stamp(new Date(), false);
+  let changed = false;
+  REMS.forEach(r => {
+    const s = srv[r.id]; delete srv[r.id];
+    if (!s) { if (r.synced) { changed = true; return; } out.push(r); return; }
+    if ((+s.m || 0) > (+r.m || 0) && r.synced !== false) {
+      const fired = r.fired && r.when === s.when;
+      r = Object.assign({}, s, {synced: true, fired: !!(fired || s.done)}); changed = true;
+    }
+    out.push(r);
+  });
+  Object.values(srv).forEach(s => { out.push(Object.assign({}, s, {synced: true, fired: !!s.done || (s.when || "9") <= now})); changed = true; });
+  if (changed) { REMS = out; saveLocal(); updateRemButton(); }
+}
+function markDone(rem) {
+  Object.assign(rem, {done: true, done_at: stamp(new Date(), false), synced: false, m: Date.now()});
+  logEvent({cid: rem.cid, type: "reminder", action: "done", name: rem.name || "", phone: rem.phone || "", when: rem.when, when_text: niceWhenEn(rem.when)});
+  saveLocal(); pushReminders(); updateRemButton(); if (CUR === rem.cid) renderHistory(rem.cid);
+}
+function snooze(rem, when) {
+  Object.assign(rem, {when, fired: false, synced: false, m: Date.now()});
+  logEvent({cid: rem.cid, type: "reminder", action: "snooze", name: rem.name || "", phone: rem.phone || "", when, when_text: niceWhenEn(when)});
+  saveLocal(); pushReminders(); updateRemButton(); if (CUR === rem.cid) renderHistory(rem.cid);
+}
+function checkReminders() {
+  if (!ME) return;
+  const now = stamp(new Date(), false);
+  const due = REMS.filter(r => !r.done && !r.fired && (r.when || "9") <= now);
+  due.forEach(r => { r.fired = true; reminderPopup(r); });
+  if (due.length) saveLocal();
+  updateRemButton();
+}
+function updateRemButton() {
+  if (!ME) return;
+  const n = REMS.filter(r => !r.done && (r.when || "").slice(0, 10) <= today()).length;
+  $("bRems").textContent = T("⏰ Reminders") + (n ? H(` (${n} today)`, ` (${n} היום)`) : "");
+}
+function openBusiness(cid) {
+  $("q").value = ""; $("stf").value = ""; FOLDER = null; renderAll(); if (lead(cid)) openCard(cid);
+}
+function reminderPopup(rem) {
+  beep();
+  try { if (document.hidden && window.Notification && Notification.permission === "granted") new Notification("⏰ " + (rem.name || ""), {body: rem.note || rem.phone || ""}); } catch (e) {}
+  const m = modal(`<div class="title" style="color:var(--cyan)">⏰ ${esc(rem.name || "")}</div>
+    <div>📞 <span dir="ltr">${esc(rem.phone || "")}</span><br>🕒 ${esc(niceWhen(rem.when))}${rem.note ? `<br><br><span dir="auto" style="white-space:pre-wrap">${esc(rem.note)}</span>` : ""}</div>
+    <div class="btns"><button class="o">${T("📂 Open business")}</button><button class="z">${T("😴 Snooze…")}</button><button class="primary d">${T("✅ Done")}</button></div>`);
+  m.q(".o").onclick = () => openBusiness(rem.cid);
+  m.q(".d").onclick = () => { markDone(rem); m.close(); };
+  m.q(".z").onclick = async () => { const d = await reminderDialog(rem.name || "", true); if (d) { snooze(rem, d.when); m.close(); } };
+}
+function remindersList() {
+  const m = modal(`<div class="title">${T("⏰ My reminders")}</div><div style="overflow:auto"><table class="t"><thead><tr>
+    <th>${T("When")}</th><th>${T("Business")}</th><th>${T("Note")}</th><th>${T("Status")}</th></tr></thead><tbody></tbody></table></div>
+    <div class="muted">${H("Tap a reminder to select it, double-tap to open the business. Done reminders stay in the list for 7 days.",
+                          "הקישו על תזכורת כדי לבחור אותה, הקשה כפולה פותחת את העסק. תזכורות שבוצעו נשארות ברשימה 7 ימים.")}</div>
+    <div class="btns"><button class="d">${T("✅ Mark as done")}</button><button class="z">${T("😴 Snooze…")}</button><span style="flex:1"></span><button class="primary c">${T("Close")}</button></div>`, "wide");
+  const sel = new Set();
+  const fill = () => {
+    const now = stamp(new Date(), false), week = stamp(new Date(Date.now() - 7 * 864e5), false);
+    const rows = REMS.filter(r => !r.done || (r.done_at || now) >= week).sort((a, b) => (!!a.done - !!b.done) || String(a.when).localeCompare(String(b.when)));
+    m.q("tbody").innerHTML = rows.map(r => {
+      const st = r.done ? T("✅ Done") : (r.when <= now ? T("⚠ Past due") : T("Upcoming"));
+      const col = r.done ? "var(--green)" : (r.when <= now ? "var(--amber)" : "var(--fg)");
+      return `<tr data-id="${esc(r.id)}" class="${sel.has(r.id) ? "sel" : ""}" style="color:${col}"><td>${esc(niceWhen(r.when))}</td><td dir="auto">${esc(r.name || "")}</td>
+              <td dir="auto">${esc(String(r.note || "").split("\n")[0])}</td><td>${esc(st)}</td></tr>`;
+    }).join("");
+    m.qa("tbody tr").forEach(tr => {
+      tr.onclick = () => { const id = tr.dataset.id; sel.has(id) ? sel.delete(id) : sel.add(id); fill(); };
+      tr.ondblclick = () => { const r = REMS.find(x => x.id === tr.dataset.id); if (r) { m.close(); openBusiness(r.cid); } };
+    });
+  };
+  const picked = () => REMS.filter(r => sel.has(r.id) && !r.done);
+  m.q(".d").onclick = () => { picked().forEach(markDone); sel.clear(); fill(); };
+  m.q(".z").onclick = async () => {
+    const p = picked(); if (!p.length) return;
+    const d = await reminderDialog(p.length === 1 ? p[0].name : H(`${p.length} reminders`, `${p.length} תזכורות`), true);
+    if (d) p.forEach(r => snooze(r, d.when)); sel.clear(); fill();
+  };
+  m.q(".c").onclick = () => { m.close(); updateRemButton(); };
+  fill();
+}
+
+/* ---------- messages from the office ---------- */
+const DM_SHOWN = new Set();
+function showMessages(msgs) {
+  msgs.forEach(msg => {
+    if (DM_SHOWN.has(msg.id)) return;
+    DM_SHOWN.add(msg.id); beep();
+    const m = modal(`<div class="title">💬 ${T("Message from the Office")} · ${esc(String(msg.t || "").slice(11, 16))}</div>
+      <div style="background:var(--panel2);border-radius:8px;padding:12px;font-size:17px" dir="auto">${msg.html ? sanitize(msg.html) : esc(msg.text || "")}</div>
+      <div class="btns"><button class="primary">OK</button></div>`);
+    m.q("button").onclick = () => {
+      logEvent({cid: "", type: "dm_read", text: String(msg.text || "").slice(0, 120)}); saveLocal();
+      api("c_dm_ack", {ids: [msg.id]}); m.close();
+    };
+  });
+}
+function sanitize(html) {          // the office's message: keep the formatting, drop anything active
+  const d = new DOMParser().parseFromString(String(html), "text/html");
+  d.querySelectorAll("script,style,iframe,object,embed,link,meta,form,input,button").forEach(n => n.remove());
+  d.querySelectorAll("*").forEach(n => [...n.attributes].forEach(a => {
+    if (/^on/i.test(a.name) || (/^(href|src)$/i.test(a.name) && /^\s*javascript:/i.test(a.value))) n.removeAttribute(a.name);
+  }));
+  return d.body.innerHTML;
+}
+
+/* ---------- today's goal ---------- */
+function renderGoal(g) {
+  GOAL = g;
+  const el = $("goal");
+  if (!g || !g.goal) { el.classList.add("hidden"); return; }
+  const done = +g.done || 0, goal = +g.goal, ok = done >= goal, bonus = g.bonus || "";
+  el.classList.remove("hidden"); el.classList.toggle("ok", ok);
+  el.innerHTML = `<span style="color:${ok ? "var(--green)" : "var(--yellow)"}">🎯 ${ok ? T("Goal reached! ") : T("Today's goal: ")}</span><span style="color:${ok ? "var(--green)" : "var(--cyan)"}">${done} / ${goal}</span>` +
+    (bonus ? `<span class="muted">  |  </span><span style="color:${ok ? "var(--green)" : "var(--yellow)"}">${T("Today's bonus: ")}</span><span style="color:${ok ? "var(--green)" : "var(--cyan)"}">${esc(bonus)}</span>` : "");
+  if (ok && done && ST.goal_seen !== today()) {
+    ST.goal_seen = today(); saveLocal();
+    info("🎯 " + T("Goal reached!"), H(`You reached today's goal: ${done} / ${goal}! 👏`, `הגעת ליעד של היום: ${done} / ${goal}! 👏`) + (bonus ? "\n\n" + T("Today's bonus: ") + bonus : ""));
+  }
+}
+
+/* ---------- time clock ---------- */
+function clockSince() {
+  let since = "";
+  LOG.forEach(e => { if (e.type === "clock" && String(e.at || e.t || "").slice(0, 10) === today()) since = e.action === "in" ? (e.at || e.t) : ""; });
+  return since;
+}
+function lateStart() {
+  let lastOut = "";
+  LOG.forEach(e => { if (e.type === "clock" && e.action === "out" && String(e.t || "").slice(0, 10) === today()) { const a = e.at || e.t; if (a > lastOut) lastOut = a; } });
+  return OPENED_AT > lastOut ? OPENED_AT : lastOut;
+}
+function clockToggle(o = {}) {
+  const since = clockSince();
+  if (since) {
+    const end = o.at || stamp();
+    const mins = Math.max(0, Math.floor((parseT(end) - parseT(since)) / 60000));
+    logEvent(Object.assign({type: "clock", action: "out", since, mins}, o.auto ? {auto: 1} : {}, o.at ? {at: end} : {}, o.reason ? {reason: o.reason} : {}));
+    toast(H(`⏱ Clocked out · ${Math.floor(mins / 60)}h ${pad(mins % 60)}m`, `⏱ יצאת מהמשמרת · ${Math.floor(mins / 60)} ש׳ ${pad(mins % 60)} ד׳`));
+  } else {
+    const s = o.at || stamp();
+    logEvent(Object.assign({type: "clock", action: "in"}, o.at ? {at: s} : {}, o.backdated ? {backdated: 1} : {}));
+    toast(H("⏱ Clocked in" + (o.at ? ` from ${s.slice(11, 16)}` : "") + " · have a good shift!", "⏱ נכנסת למשמרת" + (o.at ? ` מ-${s.slice(11, 16)}` : "") + " · משמרת טובה!"));
+  }
+  saveLocal(); renderClock();
+  if (!o.auto && !o.noSync) sync();
+}
+function renderClock() {
+  if (!ME) return;
+  const b = $("bClock"); b.classList.toggle("hidden", !ME.clock);
+  const since = ME.clock ? clockSince() : "";
+  b.textContent = since ? H(`⏱ Clock out (in since ${since.slice(11, 16)})`, `⏱ יציאה מהמשמרת (בפנים מ-${since.slice(11, 16)})`) : T("⏱ Clock in");
+  b.classList.toggle("on", !!since);
+}
+function clockToday() {
+  let total = 0, startT = null;
+  LOG.forEach(e => {
+    if (e.type !== "clock" || String(e.t || "").slice(0, 10) !== today()) return;
+    const ts = parseT(e.at || e.t); if (!ts) return;
+    if (e.action === "in") startT = ts; else if (startT) { total += ts - startT; startT = null; }
+  });
+  if (startT) total += Date.now() - startT;
+  return Math.floor(total / 60000);
+}
+let stillBox = null, yesAt = 0;
+function touched() {
+  if (stillBox) return;
+  LAST_INPUT = Date.now();
+  if (yesAt && Date.now() - yesAt > 60000) yesAt = 0;
+}
+function checkIdle() {
+  if (!ME) return;
+  const out = +ME.idle || 0, askM = +ME.idle_ask || 0;
+  if (!(ME.clock && out > 0 && clockSince())) { closeStill(); return; }
+  const idle = Date.now() - LAST_INPUT;
+  if (yesAt) { if (idle >= Math.max(1, out - askM) * 60000) autoOut(out); return; }
+  if (askM > 0 && askM < out && idle >= askM * 60000 && !stillBox && idle < out * 60000) {
+    beep();
+    stillBox = modal(`<div class="title">⏱ ${T("Are you still here?")}</div>
+      <div>${H(`No activity in the app for ${askM} minutes.\n\nAre you still here? If there's no answer, you'll be clocked out at ${out} minutes.`,
+               `אין פעילות באפליקציה ${askM} דקות.\n\nעדיין כאן? אם אין תשובה, תצא/י מהמשמרת אחרי ${out} דקות.`).replace(/\n/g, "<br>")}</div>
+      <div class="btns"><button class="n">${T("No")}</button><button class="primary y">${T("✅ Yes, I'm here")}</button></div>`);
+    stillBox.q(".y").onclick = () => { closeStill(); LAST_INPUT = yesAt = Date.now(); };
+    stillBox.q(".n").onclick = () => { closeStill(); autoOut(out, true); };
+  }
+  if (idle >= out * 60000) autoOut(out);
+}
+function closeStill() { if (stillBox) { stillBox.close(); stillBox = null; } }
+function autoOut(out, saidNo = false) {
+  closeStill(); yesAt = 0;
+  const since = clockSince(); if (!since) return;
+  let at = stamp(new Date(LAST_INPUT)); if (at < since) at = since;
+  clockToggle({auto: true, at, reason: saidNo ? "no" : "idle"}); sync();
+  info("⏱ " + T("Clocked out"), (saidNo ? H("You were clocked out", "יצאת מהמשמרת") : H(`You were clocked out due to no activity in the app for more than ${out} minutes`, `יצאת מהמשמרת כי לא הייתה פעילות באפליקציה יותר מ-${out} דקות`)) +
+    H(` (your time counts until ${at.slice(11, 16)}).\n\nPlease remember to clock in again to continue working.`, ` (הזמן נספר עד ${at.slice(11, 16)}).\n\nאל תשכח/י להיכנס שוב למשמרת כדי להמשיך לעבוד.`));
+}
+
+/* ---------- daily report ---------- */
+function reportText() {
+  const day = today(), ev = LOG.filter(e => String(e.t || "").slice(0, 10) === day), calls = ev.filter(e => e.type === "call");
+  const to = s => calls.filter(e => e.to === s).length, noans = to("Called - no answer");
+  const pos = new Set(calls.filter(e => ["Interested", "Deal closed 💰"].includes(e.to)).map(e => e.cid));
+  const left = LEADS.filter(l => NOT_CALLED.includes(l.status || "")).length;
+  const d = new Date(), dn = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][d.getDay()];
+  const L = [`📨 DAILY REPORT · ${ME.name} · ${dn} ${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()} · ${stamp().slice(11, 16)}`, ""];
+  if (ME.clock) { const m = clockToday(); L.push(`⏱ Clocked today: ${Math.floor(m / 60)}h ${pad(m % 60)}m`, ""); }
+  L.push(`📞 Calls made: ${calls.length}`, `🗣 Reached: ${calls.length - noans}`, `📵 No answer: ${noans}`, `🔁 Call back: ${to("Call back")}`,
+         `🔥 Interested: ${pos.size}`, `🚫 Not interested: ${to("Not interested")}`, "",
+         `✨ Website previews: ${ev.filter(e => e.type === "preview").length}`, `💬 WhatsApp: ${ev.filter(e => e.type === "whatsapp").length}`,
+         `⏰ Reminders set: ${ev.filter(e => e.type === "reminder").length}`, `📝 Notes updated: ${ev.filter(e => e.type === "note").length}`, "",
+         `📇 Not called yet in my folders: ${left} of ${LEADS.length}`, `🌐 Sent from the web app (${devName()})`);
+  const hot = calls.filter(e => ["Interested", "Deal closed 💰"].includes(e.to));
+  if (hot.length) L.push("", "🔥 Today's hot leads:", ...hot.slice(0, 10).map(e => `     • ${e.name || ""}` + (e.note ? ` · ${e.note}` : "")));
+  return [L.join("\n"), ev.length];
+}
+function reportNeeded() { const [, n] = reportText(); return n > 0 && !(ST.report_day === today() && (ST.report_n || 0) >= n); }
+function dailyReport(closing = false) {
+  return new Promise(res => {
+    const [text, n] = reportText();
+    const m = modal(`<div class="title">📨 ${T("Daily Report")}</div>${closing ? `<div>${H("Before you log out, send today's report to the Office?", "לפני היציאה, לשלוח למשרד את הדוח של היום?")}</div>` : ""}
+      <pre dir="ltr">${esc(text)}</pre><div class="msg"></div>
+      <div class="btns"><button class="c">${closing ? T("Not now") : T("Cancel")}</button><button class="primary s">${T("📨 Send")}</button></div>`);
+    m.q(".c").onclick = () => { m.close(); res(false); };
+    m.q(".s").onclick = async () => {
+      m.q(".s").disabled = true;
+      const js = await api("c_report", {text});
+      if (js.ok) { ST.report_day = today(); ST.report_n = n; saveLocal(); m.close(); toast(T("✓ Daily report sent to your channel")); res(true); }
+      else { m.q(".s").disabled = false; m.q(".msg").textContent = T(js.msg || "Not sent. Check the internet and try again."); m.q(".msg").className = "msg red"; }
+    };
+  });
+}
+
+/* ---------- Speeches / Quick Replies (the same shared library as the PC app) ---------- */
+const KIND = {speeches: {key: "name"}, replies: {key: "title"}};
+const shareOf = it => { const s = it.share; if (s === undefined || s === null) return (!it.by || it.shared) ? "team" : ""; if (Array.isArray(s)) return s.filter(Boolean); return s === "team" ? "team" : ""; };
+const isShared = it => { const s = shareOf(it); return s === "team" || (Array.isArray(s) && s.length > 0); };
+const canEdit = it => (it.by || "") === ME.u && !isShared(it);
+function whoText(it) {
+  if ((it.by || "") === ME.u) return "👤 " + T("Me") + (isShared(it) ? "  ·  🔒 " + T("shared by the office") : "");
+  return !it.by ? "🏢 " + T("Office") : "👤 " + (it.bn || it.by) + "  ·  🏢 " + T("shared by the office");
+}
+function callerOrder(items, cur) {
+  const ord = Object.fromEntries(cur.map((x, i) => [x.id, i]));
+  return items.slice().sort((a, b) => {
+    const ka = canEdit(a) ? [1, ord[a.id] ?? 1e6, a.t || 0] : [0, a.o ?? 1e6, 0], kb = canEdit(b) ? [1, ord[b.id] ?? 1e6, b.t || 0] : [0, b.o ?? 1e6, 0];
+    return ka[0] - kb[0] || ka[1] - kb[1] || ka[2] - kb[2];
+  });
+}
+function libDue() { return libDirty || Date.now() - libT > 180000; }
+async function libSyncAll() {
+  for (const kind of Object.keys(KIND)) {
+    const seq = libSeq, items = LIB[kind].map(x => Object.assign({}, x)), tombs = TOMBS[kind].slice();
+    const js = await api("c_lib_sync", {kind, items, tombs});
+    if (!js.ok || !Array.isArray(js.items)) return;
+    if (seq !== libSeq) return;                       // she changed something meanwhile: the next sync sends it
+    LIB[kind] = callerOrder(js.items.filter(x => !x.del), LIB[kind]);
+    TOMBS[kind] = [];
+  }
+  libT = Date.now(); libDirty = false;
+  save("lib", LIB); save("tombs", TOMBS);
+  if (LIBWIN) LIBWIN.refresh();
+}
+function libSave(kind, list, before) {             // stamp: ids, times, deletes (like HG_Library.stamp)
+  const now = Date.now(), old = Object.fromEntries(before.map(x => [x.id, x])), seen = new Set();
+  const content = it => JSON.stringify([shareOf(it), it[KIND[kind].key], kind === "speeches" ? it.lines : it.text]);
+  list.forEach(it => {
+    if (!it.id || seen.has(it.id)) { Object.assign(it, {id: uid(12), by: ME.u, share: "", t: now}); delete it.o; delete it.bn; }
+    else if (old[it.id] && content(old[it.id]) !== content(it)) it.t = now;
+    seen.add(it.id);
+  });
+  Object.values(old).forEach(x => { if (!seen.has(x.id) && canEdit(x)) TOMBS[kind].push({id: x.id, t: now, by: x.by || ""}); });
+  LIB[kind] = list; libSeq++; libDirty = true;
+  save("lib", LIB); save("tombs", TOMBS);
+  sync();
+}
+let LIBWIN = null;
+function libWindow(kind, forLead = null) {
+  const isSp = kind === "speeches", key = KIND[kind].key;
+  const m = modal(`<div class="h" style="display:flex;gap:8px;align-items:center"><div class="title" style="flex:1">${isSp ? T("💬 Speeches") : T("⚡ Quick Replies")}${forLead ? " · " + esc((forLead.record || {}).name || "") : ""}</div>
+     <button class="primary add">${isSp ? T("➕ New speech") : T("➕ New reply")}</button><button class="cl">${T("Close")}</button></div>
+     ${!isSp ? `<div class="muted">${H("Write {name} in a reply and it becomes the business name when sent.", "כתבו {name} בתשובה והוא יהפוך לשם העסק בשליחה.")}</div>` : ""}
+     <div class="items" style="display:grid;gap:8px"></div>`, "wide");
+  const fill = () => {
+    const list = LIB[kind];
+    m.q(".items").innerHTML = list.length ? list.map((it, i) => `<div class="item" data-i="${i}"><div class="h"><b dir="auto">${esc(it[key] || "")}</b><span class="lock">${esc(whoText(it))}</span></div>
+      ${isSp ? `<div class="muted">${(it.lines || []).length} ${H("lines", "שורות")}</div>` : `<div dir="auto" style="white-space:pre-wrap;color:var(--muted)">${esc(String(it.text || "").slice(0, 260))}</div>`}
+      <div class="row" style="display:flex;gap:6px;flex-wrap:wrap">
+        ${isSp ? `<button class="small v">${T("👁 Open")}</button>` : `<button class="small cp">${T("📋 Copy")}</button>${forLead ? `<button class="small wa">💬 ${T("Send on WhatsApp")}</button>` : ""}`}
+        ${canEdit(it) ? `<button class="small e">${T("✏️ Edit")}</button><button class="small del">${T("🗑 Delete")}</button>` : `<button class="small dup">${T("⧉ Duplicate")}</button>`}
+      </div></div>`).join("") : `<div class="muted">${H("Nothing here yet. The office's items arrive with the next sync.", "אין כאן עדיין כלום. מה שהמשרד שיתף יגיע בסנכרון הבא.")}</div>`;
+    m.qa(".item").forEach(el => {
+      const i = +el.dataset.i, it = LIB[kind][i];
+      const on = (s, f) => { const b = el.querySelector(s); if (b) b.onclick = f; };
+      on(".v", () => viewSpeech(it));
+      on(".cp", () => { copyText(finalText(it, forLead)); toast(T("✓ Copied:") + " " + (it.title || "")); });
+      on(".wa", () => { whatsapp(finalText(it, forLead), it.title || ""); toast(H("✓ WhatsApp opened. Check the message and press Send.", "✓ וואטסאפ נפתח. בדקו את ההודעה ולחצו שליחה.")); });
+      on(".e", () => editItem(kind, i));
+      on(".dup", () => { const c = JSON.parse(JSON.stringify(it)); delete c.id; c[key] = (c[key] || "") + " " + H("(copy)", "(עותק)"); logSpeech(kind, "add", c[key]); const before = LIB[kind].slice(); libSave(kind, [...LIB[kind], c], before); fill(); });
+      on(".del", async () => {
+        if (!(await ask(T("🗑 Delete"), H(`Delete "${it[key]}"?`, `למחוק את "${it[key]}"?`)))) return;
+        logSpeech(kind, "delete", it[key]); const before = LIB[kind].slice(); libSave(kind, LIB[kind].filter((_, j) => j !== i), before); fill();
+      });
+    });
+  };
+  m.q(".add").onclick = () => editItem(kind, -1);
+  m.q(".cl").onclick = () => { m.close(); LIBWIN = null; };
+  LIBWIN = {refresh: fill}; fill();
+  function editItem(kind, i) {
+    const it = i >= 0 ? JSON.parse(JSON.stringify(LIB[kind][i])) : (isSp ? {name: "", lines: [{who: "company", text: ""}, {who: "client", text: ""}]} : {title: "", text: ""});
+    const e = modal(isSp ? `<div class="title">${i >= 0 ? T("✏️ Edit") : T("➕ New speech")}</div>
+        <input class="nm" dir="auto" placeholder="${esc(T("Speech name"))}" value="${esc(it.name)}"><div class="lines"></div>
+        <div class="row" style="display:flex;gap:6px"><button class="small ac">${T("➕ Company line")}</button><button class="small al">${T("➕ Client line")}</button></div>
+        <div class="msg"></div><div class="btns"><button class="c">${T("Cancel")}</button><button class="primary s">${T("💾 Save")}</button></div>`
+      : `<div class="title">${i >= 0 ? T("✏️ Edit") : T("➕ New reply")}</div>
+        <input class="nm" dir="auto" placeholder="${esc(T("Title"))}" value="${esc(it.title)}">
+        <textarea class="tx" dir="auto" style="min-height:220px">${esc(it.text)}</textarea>
+        <div class="msg"></div><div class="btns"><button class="c">${T("Cancel")}</button><button class="primary s">${T("💾 Save")}</button></div>`, "wide");
+    const lines = isSp ? it.lines.slice() : null;
+    const drawLines = () => {
+      e.q(".lines").innerHTML = lines.map((ln, j) => `<div class="edrow"><select data-j="${j}"><option value="company"${ln.who === "company" ? " selected" : ""}>${T("Company")}</option><option value="client"${ln.who === "client" ? " selected" : ""}>${T("Client")}</option></select>
+        <textarea data-j="${j}" dir="auto">${esc(ln.text)}</textarea><button class="small rm" data-j="${j}">✕</button></div>`).join("");
+      e.qa(".lines select").forEach(s => s.onchange = () => { lines[+s.dataset.j].who = s.value; });
+      e.qa(".lines textarea").forEach(t => t.oninput = () => { lines[+t.dataset.j].text = t.value; });
+      e.qa(".lines .rm").forEach(b => b.onclick = () => { lines.splice(+b.dataset.j, 1); drawLines(); });
+    };
+    if (isSp) { drawLines(); e.q(".ac").onclick = () => { lines.push({who: "company", text: ""}); drawLines(); }; e.q(".al").onclick = () => { lines.push({who: "client", text: ""}); drawLines(); }; }
+    e.q(".c").onclick = () => e.close();
+    e.q(".s").onclick = () => {
+      const nm = e.q(".nm").value.trim();
+      if (!nm) { e.q(".msg").textContent = isSp ? T("Give the speech a name.") : T("Give the reply a title."); e.q(".msg").className = "msg red"; return; }
+      const nx = Object.assign({}, it, isSp ? {name: nm, lines: lines.filter(l => l.text.trim())} : {title: nm, text: e.q(".tx").value});
+      if (isSp && !nx.lines.length) { e.q(".msg").textContent = T("Write at least one line."); e.q(".msg").className = "msg red"; return; }
+      nx.updated = stamp(new Date(), false);
+      const before = LIB[kind].slice(), list = LIB[kind].slice();
+      const oldName = i >= 0 ? list[i][key] : "";
+      if (i >= 0) list[i] = nx; else list.push(nx);
+      logSpeech(kind, i >= 0 ? "edit" : "add", i >= 0 && oldName !== nm ? `${oldName} → ${nm}` : nm);
+      libSave(kind, list, before);
+      e.close(); fill();
+    };
+  }
+}
+function logSpeech(kind, action, title) {
+  if (kind !== "speeches") return;                  // the office is told about her speeches (like the PC app)
+  logEvent({cid: "", type: "speech", action, title}); saveLocal();
+}
+function finalText(it, l) { return String(it.text || "").replace(/\{name\}/g, ((l || {}).record || {}).name || "").replace(/  /g, " "); }
+function viewSpeech(sp) {
+  let size = 19;
+  const m = modal(`<div style="display:flex;gap:8px;align-items:center"><div class="title" style="flex:1" dir="auto">${esc(sp.name)}</div>
+    <button class="small zm">A−</button><button class="small zp">A+</button><button class="small cl">${T("Close")}</button></div><div class="body"></div>`, "wide");
+  const draw = () => {
+    m.q(".body").innerHTML = (sp.lines || []).map(ln => {
+      const comp = ln.who === "company", d = RTL(ln.text) ? "rtl" : "ltr";
+      return `<div class="sp-line ${comp ? "" : "client"}" dir="${d}" style="font-size:${size}px"><div class="who ${comp ? "muted" : ""}">${comp ? T("Company") : T("Client")}</div>${esc(ln.text).replace(/\n/g, "<br>")}</div>`;
+    }).join("");
+  };
+  m.q(".zm").onclick = () => { size = Math.max(13, size - 2); draw(); };
+  m.q(".zp").onclick = () => { size = Math.min(40, size + 2); draw(); };
+  m.q(".cl").onclick = () => m.close();
+  draw();
+}
+
+/* ---------- logging out ---------- */
+async function logout() {
+  if (!(await ask(T("Log out"), T("Log out now?")))) return;
+  if (clockSince()) clockToggle({auto: true, noSync: true});
+  if (ME.pos !== "Freelancer" && reportNeeded()) await dailyReport(true);
+  if (OUTBOX.events.length || Object.keys(OUTBOX.updates).length) {
+    const js = await api("c_push", {events: OUTBOX.events, updates: Object.values(OUTBOX.updates)}, 20000);
+    if (js.ok) OUTBOX = {events: [], updates: {}};
+  }
+  saveLocal();
+  await api("c_logout", {}, 10000);
+  endSession(true);
+}
+function endSession(clean) {
+  clearTimeout(syncTimer); TOKEN = ""; sessionStorage.removeItem("hgc_token"); sessionStorage.removeItem("hgc_me");
+  $("ovs").innerHTML = ""; showLogin(clean ? "" : "", false);
+}
+
+/* ---------- wiring ---------- */
+window.addEventListener("DOMContentLoaded", () => {
+  document.querySelectorAll(".langBtn").forEach(b => b.onclick = flipLang);
+  $("lgo").onclick = doLogin; $("lp").onkeydown = e => { if (e.key === "Enter") doLogin(); }; $("lu").onkeydown = e => { if (e.key === "Enter") $("lp").focus(); };
+  $("bSync").onclick = sync; $("bOut").onclick = logout; $("bRems").onclick = remindersList; $("bReport").onclick = () => dailyReport(false);
+  $("bClock").onclick = () => clockToggle(); $("bSpeech").onclick = () => libWindow("speeches"); $("bReplies").onclick = () => libWindow("replies", lead(CUR) || null);
+  $("qInt").onclick = () => quickFilter("Interested"); $("qDeal").onclick = () => quickFilter("Deal closed 💰");
+  $("q").oninput = () => renderLeads(CUR); $("stf").onchange = () => renderAll(true);
+  $("folderSel").onchange = () => { const v = $("folderSel").value; FOLDER = v === "\u0000" ? null : v; renderAll(true); };
+  $("bCall").onclick = () => { const r = (lead(CUR) || {}).record || {}; if (r.phone) location.href = "tel:" + String(r.phone).replace(/[^\d+]/g, ""); };
+  $("bWa").onclick = () => whatsapp(); $("bCopy").onclick = () => copyText(((lead(CUR) || {}).record || {}).phone || "", T("✓ Phone copied"));
+  $("bQr").onclick = () => libWindow("replies", lead(CUR)); $("bRem").onclick = () => newReminder(); $("bSave").onclick = () => saveCard(false);
+  $("bBack").onclick = () => $("colC").classList.remove("open");
+  ["pointerdown", "keydown", "wheel", "touchstart"].forEach(ev => document.addEventListener(ev, touched, {passive: true, capture: true}));
+  document.addEventListener("visibilitychange", () => { if (!document.hidden && ME) { checkIdle(); checkReminders(); sync(); } });
+  setInterval(checkIdle, 30000); setInterval(checkReminders, 20000);
+  const topH = () => document.documentElement.style.setProperty("--topH", ($("app").querySelector(".top").offsetHeight || 0) + "px");
+  window.addEventListener("resize", topH); new ResizeObserver(topH).observe($("app").querySelector(".top"));
+  window.addEventListener("beforeunload", e => { if (ME && clockSince()) { e.preventDefault(); e.returnValue = ""; } });
+  window.addEventListener("pagehide", () => {          // closing the tab ends the working time, like closing the PC app
+    if (!ME) return;
+    if (clockSince()) clockToggle({auto: true, noSync: true});
+    if (OUTBOX.events.length || Object.keys(OUTBOX.updates).length) {
+      if (beacon("c_push", {events: OUTBOX.events, updates: Object.values(OUTBOX.updates)})) OUTBOX = {events: [], updates: {}};   // sent: not again
+    }
+    saveLocal();
+  });
+  applyLang();
+  const me = sessionStorage.getItem("hgc_me");
+  if (TOKEN && me) { try { start(JSON.parse(me)); return; } catch (e) {} }
+  showLogin("", false);
+});
+
+</script>
+</body>
+</html>
