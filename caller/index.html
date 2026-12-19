@@ -375,7 +375,7 @@ function start(me) {
   sync(); checkReminders();
 }
 function staticTexts() {
-  $("who").textContent = "👤 " + ME.name;
+  $("who").textContent = H(`👋 Welcome, ${ME.name}`, `👋 ברוכה הבאה, ${ME.name}`);
   const set = (id, en) => { $(id).textContent = T(en); };
   set("bRems", "⏰ Reminders"); set("bPipe", "📊 My Pipeline"); set("bSpeech", "💬 Speeches"); set("bReplies", "⚡ Quick Replies"); set("bReport", "📨 Send Daily Report");
   set("bSync", "🔄 Sync now"); set("bOut", "🚪 Log out"); set("bCall", "📞 Call"); set("bWa", "💬 WhatsApp"); set("bQr", "⚡ Quick Reply");
