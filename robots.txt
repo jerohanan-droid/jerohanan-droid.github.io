@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /caller/
+Disallow: /preview/
+
+Sitemap: https://hngproduction.com/sitemap.xml
