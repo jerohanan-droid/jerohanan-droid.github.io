@@ -171,3 +171,8 @@ header .logo{width:60px}header.solid .logo{width:50px}header .btn{padding:8px 13
 header a:has(.logo){perspective:420px}@media(hover:hover) and (prefers-reduced-motion:no-preference){html:not(.still) header a:hover .logo{animation:flip 1.15s cubic-bezier(.3,.7,.2,1)}}
 @keyframes flip{from{transform:rotateY(0)}to{transform:rotateY(360deg)}}
 .intro:not(.go) .hero .copy{visibility:hidden}
+/* contact: exactly one screen under the header, content in view as soon as a button lands here */
+.contact{--hd:74px;--ft:0px;min-height:calc(100svh - var(--hd) - var(--ft));scroll-margin-top:calc(var(--hd) - 84px);align-items:center}
+.contact .copy{padding-block:clamp(40px,7svh,90px);align-items:center}
+.contact:after{mix-blend-mode:multiply;background:linear-gradient(#c08a52,#966038 30%,#744526 62%,#22120a)}
+@media(max-width:760px){.contact{--hd:66px;--ft:60px}.contact:after{background:linear-gradient(#a97443,#7f4f2b 28%,#643b20 60%,#22120a)}}
