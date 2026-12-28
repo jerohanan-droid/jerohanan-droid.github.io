@@ -47,9 +47,9 @@ function frame(now){const raw=now-last,dt=Math.min(.05,raw/1000);last=now
   dirty=false
   if(moving&&visible&&raw<250){slow=slow*.95+raw*.05;if(slow>30&&t>3){slow=0;st.q=Math.max(.5,st.q*.82)}}}
  requestAnimationFrame(frame)}
-function start(){try{st=new FaceStage(cv,MODEL,{dpr:coarse?1.4:1.5});scroll();cur=pos;requestAnimationFrame(n=>{last=n;frame(n);cv.classList.add('on')});cv.addEventListener('webglcontextlost',()=>{cv.classList.remove('on');st=null})}catch(e){console.warn('Showing the still picture:',e.message)}}
+function start(){try{st=new FaceStage(cv,0,{dpr:coarse?1.4:1.5});scroll();cur=pos;requestAnimationFrame(n=>{last=n;frame(n);cv.classList.add('on')});cv.addEventListener('webglcontextlost',()=>{cv.classList.remove('on');st=null})}catch(e){console.warn('Showing the still picture:',e.message)}}
 /* the 3D face file is big, so it loads on its own */
-const model=()=>new Promise((y,n)=>{if(window.MODEL)return y();const s=document.createElement('script');s.src='js/model.js';s.onload=y;s.onerror=n;document.head.append(s)}).then(start,()=>console.warn('Showing the still picture'))
+const model=()=>new Promise((y,n)=>{if(window.FACE)return y();const s=document.createElement('script');s.src='js/face.js';s.onload=y;s.onerror=n;document.head.append(s)}).then(()=>FaceStage.prepare()).then(start,()=>console.warn('Showing the still picture'))
 /* opening: the flame grows, the name writes itself, then the logo glides into the header. Any tap, key or scroll skips it. */
 const mark=$('header .logo img');let shown=false
 const reveal=()=>{if(shown)return;shown=true;root.classList.add('go');all('.rv,.lines,.wipe').forEach(e=>ob.observe(e))}
