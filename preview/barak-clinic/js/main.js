@@ -1,7 +1,6 @@
 (()=>{
 const $=(s,r=document)=>r.querySelector(s),all=(s,r=document)=>[...r.querySelectorAll(s)],root=document.documentElement,S=window.SITE
 all('[data-link]').forEach(a=>{a.href=a.dataset.link==='call'?'tel:'+S.phone:S[a.dataset.link];if(/^http/.test(a.href)){a.target='_blank';a.rel='noopener'}})
-if(S.logo)all('.logo').forEach(a=>{const i=new Image();i.src=S.logo;i.alt='Barak clinic';a.replaceChildren(i)})
 ;['photo1','photo2'].forEach(k=>{const i=$('#'+k);if(i&&S[k])i.src=S[k]})
 if(!$('.hero'))return
 root.classList.add('js')
@@ -12,17 +11,17 @@ const header=$('header'),toggle=$('#toggle')
 const menu=o=>{header.classList.toggle('open',o);toggle.setAttribute('aria-expanded',o);all('main,footer,.dock').forEach(e=>e.inert=o);if(o)$('#nav a').focus({preventScroll:true})}
 toggle.onclick=()=>menu(!header.classList.contains('open'));header.addEventListener('click',e=>{if(e.target.closest('a'))menu(false)})
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&header.classList.contains('open')){menu(false);toggle.focus()}});matchMedia('(min-width:960px)').addEventListener('change',()=>menu(false))
-/* camera keyframes. x,y: fractions of half the screen. s: face size. c: glow, edge */
+/* camera keyframes. x,y: fractions of half the screen. s: face size. c: base and three soft color clouds */
 const wide=()=>innerWidth>=960
 const K=[
- {x:-.42,y:-.15,s:.83,ry:.40,rx:.05,w:[0,0,0,0,0],c:[[196,112,88],[52,24,20]]},
- {x:-.44,y:-.06,s:.92,ry:.06,rx:0,w:[1,0,0,0,0],c:[[168,96,74],[44,20,17]]},
- {x:-.44,y:-.08,s:1.02,ry:.52,rx:.03,w:[0,1,0,0,0],c:[[206,140,118],[84,42,34]]},
- {x:-.44,y:-.06,s:.96,ry:.22,rx:-.02,w:[0,0,1,0,0],c:[[74,136,122],[14,44,41]]},
- {x:-.44,y:-.08,s:1.04,ry:-.30,rx:-.06,w:[0,0,0,1,0],c:[[166,92,104],[52,20,32]]},
- {x:-.44,y:-.06,s:.96,ry:.66,rx:0,w:[0,0,0,0,1],c:[[128,42,44],[28,9,12]]},
- {x:-.40,y:-.02,s:.94,ry:.98,rx:.02,w:[0,0,0,0,0],c:[[200,118,90],[46,20,16]]}]
-const cv=$('#face'),bg=$('#stage'),tr=$('#treatments'),steps=all('.t'),tabs=all('.tabs button'),end=$('#contact'),hero=$('.hero');let st=null,pos=0,cur=0,visible=true,active=-1
+ {x:-.42,y:-.15,s:.83,ry:.40,rx:.05,w:[0,0,0,0,0],c:[[246,240,247],[251,205,190],[214,200,243],[200,234,229]]},
+ {x:-.44,y:-.06,s:.92,ry:.06,rx:0,w:[1,0,0,0,0],c:[[245,240,250],[218,203,247],[251,214,203],[222,220,250]]},
+ {x:-.44,y:-.08,s:1.02,ry:.52,rx:.03,w:[0,1,0,0,0],c:[[250,241,240],[252,203,178],[251,224,198],[236,206,230]]},
+ {x:-.44,y:-.06,s:.96,ry:.22,rx:-.02,w:[0,0,1,0,0],c:[[240,247,246],[178,226,212],[211,240,222],[204,218,246]]},
+ {x:-.44,y:-.08,s:1.04,ry:-.30,rx:-.06,w:[0,0,0,1,0],c:[[249,240,247],[240,190,217],[215,200,247],[252,216,204]]},
+ {x:-.44,y:-.06,s:.96,ry:.66,rx:0,w:[0,0,0,0,1],c:[[251,240,240],[250,176,170],[252,208,188],[226,204,242]]},
+ {x:-.40,y:-.02,s:.94,ry:.98,rx:.02,w:[0,0,0,0,0],c:[[247,240,247],[250,200,186],[212,198,243],[200,232,228]]}]
+const cv=$('#face'),tr=$('#treatments'),steps=all('.t'),tabs=all('.tabs button'),end=$('#contact'),hero=$('.hero');let st=null,pos=0,cur=0,visible=true,active=-1
 function where(){ // timeline position from scroll
  const v=innerHeight,y=scrollY,top=tr.offsetTop,n=5,h=(tr.offsetHeight-v)/n;visible=true
  if(y<top)return clamp((y-(hero.offsetHeight-v)*.2)/(top-(hero.offsetHeight-v)*.2))
@@ -44,7 +43,7 @@ function frame(now){const raw=now-last,dt=Math.min(.05,raw/1000);last=now
   if(visible||dirty){const i=Math.min(K.length-2,Math.floor(cur)),f=ease(cur-i),a=K[i],b=K[i+1],q={};for(const k in a)q[k]=A(a[k],b[k],f)
    const e=1-ease(intro),W=wide(),br=moving?Math.sin(t*.7)*.006:0
    const o={w:q.w,s:(W?q.s:Math.min(q.s*.60,.56*innerWidth/innerHeight*1.75))*(1+br*.5),x:W?q.x*sg:0,y:W?q.y:(cur>5.5?.44:.30),ry:sg*(q.ry+e*.7)+mx*.13+(moving?Math.sin(t*.33)*.035:0),rx:q.rx+my*.06+br,rz:0}
-   const tt=moving?t:({0:1,1:5,2:4.2,3:3,4:3,5:.6}[Math.round(cur)]??1);st.draw(tt,o);bg.style.setProperty('--a',`rgb(${q.c[0].map(Math.round)})`);root.style.setProperty('--b',`rgb(${q.c[1].map(Math.round)})`)}
+   const tt=moving?t:({0:1,1:5,2:4.2,3:3,4:3,5:.6}[Math.round(cur)]??1);st.draw(tt,o);q.c.forEach((v,j)=>root.style.setProperty('--'+'bpqr'[j],`rgb(${v.map(Math.round)})`))}
   dirty=false
   if(moving&&visible&&raw<250){slow=slow*.95+raw*.05;if(slow>30&&t>3){slow=0;st.q=Math.max(.5,st.q*.82)}}}
  requestAnimationFrame(frame)}
