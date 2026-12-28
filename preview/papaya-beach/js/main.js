@@ -92,22 +92,22 @@ pause.onclick=()=>motion(!moving);reduce.addEventListener('change',e=>motion(!e.
 const ob=new IntersectionObserver(x=>x.forEach(i=>{if(i.isIntersecting){i.target.classList.add('in');ob.unobserve(i.target)}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'})
 const reveal=()=>{all('.rv,.lines,.wipe').forEach(e=>ob.observe(e));requestAnimationFrame(()=>root.classList.add('go'))}
 /* opening: the 3D logo builds over the sunset, then flies into the header. Any tap, key or scroll skips it. */
-const mark=$('header .logo')
+const mark=$('header .logo'),glide=x=>x*x*x*(x*(x*6-15)+10)
 function intro(first){
  if($('#intro'))return
- const box=document.createElement('div'),cv=document.createElement('canvas'),FLY=3.15,LEN=.95;box.id='intro';box.setAttribute('aria-hidden','true');cv.setAttribute('aria-hidden','true');box.append(cv);document.body.append(box);root.classList.add('intro')
+ const box=document.createElement('div'),cv=document.createElement('canvas'),FLY=3.15,LEN=1.65,flat=mark.cloneNode();flat.removeAttribute('class');flat.alt='';box.id='intro';box.setAttribute('aria-hidden','true');cv.setAttribute('aria-hidden','true');box.append(cv,flat);document.body.append(box);root.classList.add('intro')
  let st=null,b=0,prev=0,done=false,shown=!first;const t0=performance.now()
  const show=()=>{if(!shown){shown=true;reveal()}}
- const end=()=>{if(done)return;done=true;root.classList.remove('intro');show();box.classList.add('gone');setTimeout(()=>{box.remove();st?.free()},260);['wheel','touchmove','keydown'].forEach(n=>removeEventListener(n,skip))}
+ const end=()=>{if(done)return;done=true;root.classList.remove('intro');show();box.remove();st?.free();['wheel','touchmove','keydown'].forEach(n=>removeEventListener(n,skip))}
  const skip=()=>{if(!st)end();else if(b<FLY)b=FLY};box.onclick=skip;['wheel','touchmove','keydown'].forEach(n=>addEventListener(n,skip,{passive:true}))
  function tick(now){if(done)return
   if(!st){if(window.PapayaLogo3D){try{st=new PapayaLogo3D(cv,0,{dpr:phone?1.6:1.75,dust:1,hold:1});st.draw();cv.classList.add('on');prev=performance.now()}catch(e){console.warn('No 3D intro:',e.message);return end()}}else if(now-t0>2500)return end();return requestAnimationFrame(tick)}
   if(st.dead)return end()
   b+=Math.min(.07,(now-prev)/1000);prev=now
-  const vh=2*8*Math.tan(13*Math.PI/180),px=vh/innerHeight,R=Math.min(innerHeight*.33,innerWidth*.40)*px,f=clamp((b-FLY)/LEN),e=f<.5?4*f*f*f:1-Math.pow(-2*f+2,3)/2,m=mark.getBoundingClientRect(),s=st.s
-  const X=(m.left+m.width/2-innerWidth/2)*px,Y=(innerHeight/2-m.top-m.height/2)*px,r1=m.width/2*px/1.02
-  s.b=b;s.k=R+(r1-R)*e;s.x=X*e;s.y=Y*e+Math.sin(Math.PI*e)*-.12;s.yaw=(rtl?1:-1)*e*Math.PI*2+Math.sin(b*1.1)*.10*(1-e)+mx*.12*(1-e);s.pitch=(.06+my*.1)*(1-e);s.glint=(b-2.45)/.75
-  st.draw();box.style.setProperty('--v',1-clamp((b-FLY)/(LEN*.8)));if(b>FLY+.25)show();if(f>=1)return end();requestAnimationFrame(tick)}
+  const vh=2*8*Math.tan(13*Math.PI/180),px=vh/innerHeight,R=Math.min(innerHeight*.33,innerWidth*.40)*px,f=clamp((b-FLY)/LEN),e=glide(f),m=mark.getBoundingClientRect(),s=st.s
+  const X=(m.left+m.width/2-innerWidth/2)*px,Y=(innerHeight/2-m.top-m.height/2)*px,r1=m.width/2*px,turn=glide(clamp(f/.74)),melt=ease(clamp((f-.56)/.32))
+  s.b=b;s.k=R+(r1-R)*e;s.x=X*e;s.y=Y*e+Math.sin(Math.PI*e)*-.12;s.yaw=(rtl?1:-1)*turn*Math.PI*2+(Math.sin(b*1.1)*.10+mx*.12)*(1-turn);s.pitch=(.06+my*.1)*(1-turn);s.flat=ease(clamp((f-.42)/.42));s.glint=(b-2.45)/.75
+  st.draw();{const w=s.k/px*2;flat.style.cssText=`width:${w}px;opacity:${melt};transform:translate(${innerWidth/2+s.x/px-w/2}px,${innerHeight/2-s.y/px-w*m.height/m.width/2}px)`;if(f>0){cv.style.transition='none';cv.style.opacity=1-ease(clamp((f-.80)/.17))}}box.style.setProperty('--v',1-ease(clamp((b-FLY)/(LEN*.72))));if(b>FLY+.45)show();if(f>=1)return end();requestAnimationFrame(tick)}
  requestAnimationFrame(tick)}
 const inside=document.referrer.startsWith(location.href.replace(/[^/]*([?#].*)?$/,'')),reloaded=performance.getEntriesByType('navigation')[0]?.type==='reload'
 if(moving&&!location.hash&&scrollY<10&&(!inside||reloaded))intro(true);else reveal()
