@@ -1306,7 +1306,13 @@ function payAck(item, p, done) {                     // ✍ she signs that she r
     if (!d.q(".ag").checked) { d.q(".msg").textContent = H("Tick “I confirm I received this payment”.", "נא לסמן “אני מאשר/ת שקיבלתי”."); d.q(".msg").className = "msg red"; return; }
     d.q(".s").disabled = true;
     const js = await api("c_pay_ack", {key: item.key, pid: p.id, amount: p.amount, cur: p.cur || "ILS", name, text: stmt(name)});
-    if (!js.ok) { d.q(".s").disabled = false; d.q(".msg").textContent = H("Not signed: ", "לא נחתם: ") + T(js.msg || "check the internet"); d.q(".msg").className = "msg red"; return; }
+    if (!js.ok) {
+      d.q(".s").disabled = false;
+      d.q(".msg").textContent = js.error === "unknown" ? H("Signing isn't active yet on the office's system. The office will update it shortly; please try again later.", "אישור תשלום עדיין לא פעיל במערכת של המשרד. המשרד יעדכן בקרוב, נא לנסות שוב מאוחר יותר.")
+        : js.offline ? H("No connection. Check the internet and try again.", "אין חיבור לאינטרנט. בדקו את החיבור ונסו שוב.")
+        : H("Not signed: ", "לא נחתם: ") + T(js.msg || "please try again in a minute");
+      d.q(".msg").className = "msg red"; return;
+    }
     p.ack = js.ack || {name}; d.close(); toast(H("✓ Signed. The office has your confirmation.", "✓ נחתם. המשרד קיבל את האישור שלך."));
     done && done();
   };
