@@ -104,3 +104,11 @@ body{padding-bottom:calc(60px + env(safe-area-inset-bottom))}header{gap:12px;pad
 .dock{display:flex;position:fixed;inset:auto 0 0;z-index:18;background:rgba(252,247,253,.985);color:var(--cream);padding-bottom:env(safe-area-inset-bottom);padding-inline-end:58px;border-top:1px solid rgba(51,38,74,.14)}.dock a{flex:1;text-align:center;line-height:59px;font-weight:600;font-size:17px}.dock a:first-child{color:var(--gold)}
 #motion{inset-block-end:calc(8px + env(safe-area-inset-bottom));inset-inline:auto 6px;background:none}}
 @media(max-width:480px){header>.btn{display:none}}
+
+/* opening logo */
+#opening{position:fixed;inset:0;z-index:40;cursor:pointer;touch-action:pan-y}
+.opening:not(:has(#opening)) body:before,#opening:before{content:"";position:fixed;inset:0;z-index:40;background:radial-gradient(circle at 50% 46%,#fffbfa,#f9e9ea 42%,#ecdff5 100%);opacity:var(--v,1)}
+#opening:before{z-index:0}#opening canvas{position:absolute;inset:0;width:100%;height:100%;transition:opacity .28s}#opening.gone{pointer-events:none}#opening.gone canvas{opacity:0}
+.opening header .logo{visibility:hidden}.opening:not(.go) .hero>div{visibility:hidden}
+.cols .logo{position:relative;width:fit-content}#foot-logo{max-width:none;position:absolute;left:50%;top:50%;width:156%;height:154%;translate:-50% -50%;opacity:0;transition:opacity .5s;pointer-events:none}#foot-logo.on{opacity:1}.cols .logo:has(#foot-logo.on) img{opacity:0}
+header .logo{position:relative;overflow:hidden}@media(hover:hover) and (prefers-reduced-motion:no-preference){html:not(.still) header .logo:after{content:"";position:absolute;inset:-20% auto -20% 0;width:38%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.85),transparent);transform:translateX(-130%) skewX(-14deg);pointer-events:none}html:not(.still) header .logo:hover:after{transform:translateX(330%) skewX(-14deg);transition:transform .95s cubic-bezier(.3,.6,.3,1)}}
