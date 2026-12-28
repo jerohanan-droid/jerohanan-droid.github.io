@@ -597,7 +597,11 @@ function renderHistory(cid) {
   let html = items.map(e => {
     let what = ({call: T("📞 Called →") + " " + T(e.to || ""), status: T("🏷 Status fixed →") + " " + T(e.to || ""), note: T("📝 Note"),
                  whatsapp: T("💬 WhatsApp"), preview: T("✨ Website preview created"), speech: T("💬 Speech"),
-                 reminder: ({done: T("✅ Reminder done"), snooze: T("😴 Reminder snoozed")}[e.action] || T("⏰ Reminder set")) + (e.when ? " · " + niceWhen(e.when) : "")
+                 reminder: ({done: T("✅ Reminder done"), snooze: T("😴 Reminder snoozed")}[e.action] || T("⏰ Reminder set")) + (e.when ? " · " + niceWhen(e.when) : ""),
+                 credit: H("🏅 Credited to you by the office → ", "🏅 נזקף לזכותך ע״י המשרד ← ") + T(e.to || ""),
+                 credit_undo: H("↩ Credit taken back by the office", "↩ הזקיפה בוטלה ע״י המשרד"),
+                 deal: H("💰 Deal credited to you by the office", "💰 עסקה נזקפה לזכותך ע״י המשרד"),
+                 deal_undo: H("↩ Deal credit taken back by the office", "↩ זקיפת העסקה בוטלה ע״י המשרד")
                 })[e.type] || e.type || "";
     if (e.type === "preview" && e.url) what += `<br><a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.url)}</a>`;
     else what = esc(what);
@@ -1252,6 +1256,7 @@ async function myPipeline() {
   tabs(); draw(); load();
 }
 
+const paySum = ps => { const o = {}; (ps || []).forEach(x => { const c = x.cur || "ILS"; o[c] = (o[c] || 0) + (+x.amount || 0); }); return o; };
 function drawSalary(pg, v, free) {
   const items = v.salary || [];
   const years = [...new Set(items.map(x => +x.key.slice(0, 4)))].sort((a, b) => b - a);
@@ -1260,13 +1265,14 @@ function drawSalary(pg, v, free) {
   const fill = () => {
     const rows = items.filter(x => x.key.startsWith(String(y))).sort((a, b) => b.key.localeCompare(a.key));
     const tot = {}, paid = {};
-    rows.forEach(x => Object.entries(x.rep.totals || {}).forEach(([k, val]) => { tot[k] = (tot[k] || 0) + val; if (x.paid) paid[k] = (paid[k] || 0) + val; }));
+    rows.forEach(x => { Object.entries(x.rep.totals || {}).forEach(([k, val]) => { tot[k] = (tot[k] || 0) + val; if (x.paid && !(x.payments || []).length) paid[k] = (paid[k] || 0) + val; });
+      Object.entries(paySum(x.payments)).forEach(([k, val]) => { paid[k] = (paid[k] || 0) + val; }); });
     const now = new Date();
     pg.querySelector(".sal").innerHTML = `<div style="display:flex;gap:10px;flex-wrap:wrap">${statCard(H(`Total ${y}`, `סה״כ ${y}`), moneyMulti(tot))}${statCard(T("Paid"), moneyMulti(paid), "var(--green)")}</div>
       <table class="t"><thead><tr><th>${T("Month")}</th><th>${T("Total")}</th><th>${T("Status")}</th><th>${T("Report")}</th></tr></thead><tbody>` +
       rows.map((x, i) => {
-        const rep = x.rep, st = x.paid ? "✅ " + H("Paid", "שולם") + " " + ddmm(x.paid.date) : (rep.y === now.getFullYear() && rep.m === now.getMonth() + 1 ? T("⏳ In progress (this month)") : T("⏳ Not paid yet"));
-        return `<tr><td>${monthName(rep.m)} ${rep.y}</td><td class="green">${esc(totalText(rep))}</td><td style="color:${x.paid ? "var(--green)" : "var(--amber)"}">${esc(st)}</td>
+        const rep = x.rep, st = x.paid ? "✅ " + H("Paid", "שולם") + " " + ddmm(x.paid.date) : (x.payments || []).length ? "💸 " + H("Partly paid ", "שולם חלקית ") + moneyMulti(paySum(x.payments)) : (rep.y === now.getFullYear() && rep.m === now.getMonth() + 1 ? T("⏳ In progress (this month)") : T("⏳ Not paid yet"));
+        return `<tr><td>${monthName(rep.m)} ${rep.y}</td><td class="green">${esc(totalText(rep))}</td><td style="color:${x.paid ? "var(--green)" : (x.payments || []).length ? "var(--cyan)" : "var(--amber)"}">${esc(st)}${(x.payments || []).some(p => p.need_ack && !p.ack) ? ` <b style="color:var(--amber)">✍ ${H("to confirm", "לאישור")}</b>` : ""}</td>
                 <td><button class="small op" data-k="${esc(x.key)}">📄 ${H("Open", "פתיחה")}</button></td></tr>`;
       }).join("") + `</tbody></table>`;
     pg.querySelectorAll(".op").forEach(b => b.onclick = () => monthReport(items.find(x => x.key === b.dataset.k), v));
@@ -1281,6 +1287,30 @@ function drawSalary(pg, v, free) {
 const statCard = (t, val, col = "var(--cyan)", sub = "") =>
   `<div style="background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 14px;min-width:150px"><div class="muted">${esc(t)}</div>
    <div style="color:${col};font-size:22px;font-weight:800" dir="auto">${esc(val)}</div>${sub ? `<div class="muted" style="font-size:12px">${esc(sub)}</div>` : ""}</div>`;
+
+function payAck(item, p, done) {                     // ✍ she signs that she received a payment from the office
+  if (!p) return;
+  const stmt = name => he() ? `אני, ${name || "…"}, מאשר/ת שקיבלתי ${money(+p.amount || 0, p.cur || "ILS")} מ-H&G Productions בתאריך ${ddmm(p.date)} (${T(p.method || "")})${p.note ? " · " + p.note : ""}.`
+                            : `I, ${name || "…"}, confirm that I received ${money(+p.amount || 0, p.cur || "ILS")} from H&G Productions on ${ddmm(p.date)} (${p.method || ""})${p.note ? " · " + p.note : ""}.`;
+  const d = modal(`<div class="title">✍ ${H("Confirm payment received", "אישור קבלת תשלום")}</div>
+    <div class="st" dir="auto" style="background:var(--panel2);border-radius:8px;padding:10px;font-size:15px"></div>
+    <label>${H("Your full name (your signature):", "שם מלא (החתימה שלך):")}</label><input class="nm" dir="auto" value="${esc(ME.name || "")}">
+    <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" class="ag" style="width:auto"> ${H("I confirm I received this payment", "אני מאשר/ת שקיבלתי את התשלום הזה")}</label>
+    <div class="msg"></div><div class="btns"><button class="c">${T("Cancel")}</button><button class="primary s">✍ ${H("Sign", "חתימה")}</button></div>`);
+  const fill = () => { d.q(".st").textContent = stmt(d.q(".nm").value.trim()); };
+  d.q(".nm").oninput = fill; fill();
+  d.q(".c").onclick = () => d.close();
+  d.q(".s").onclick = async () => {
+    const name = d.q(".nm").value.trim();
+    if (name.length < 2) { d.q(".msg").textContent = H("Type your full name.", "נא להקליד שם מלא."); d.q(".msg").className = "msg red"; return; }
+    if (!d.q(".ag").checked) { d.q(".msg").textContent = H("Tick “I confirm I received this payment”.", "נא לסמן “אני מאשר/ת שקיבלתי”."); d.q(".msg").className = "msg red"; return; }
+    d.q(".s").disabled = true;
+    const js = await api("c_pay_ack", {key: item.key, pid: p.id, amount: p.amount, cur: p.cur || "ILS", name, text: stmt(name)});
+    if (!js.ok) { d.q(".s").disabled = false; d.q(".msg").textContent = H("Not signed: ", "לא נחתם: ") + T(js.msg || "check the internet"); d.q(".msg").className = "msg red"; return; }
+    p.ack = js.ack || {name}; d.close(); toast(H("✓ Signed. The office has your confirmation.", "✓ נחתם. המשרד קיבל את האישור שלך."));
+    done && done();
+  };
+}
 
 function monthReport(item, v) {
   const rep = item.rep, free = !!rep.free, month = `${monthName(rep.m)} ${rep.y}`;
@@ -1305,6 +1335,16 @@ function monthReport(item, v) {
   }
   if ((rep.lines || []).length) h += sec("✏️ " + H("Additions & deductions", "תוספות וניכויים")) + rep.lines.map(ln => `<p dir="auto">${esc(ln.text)}: <b class="${+ln.amount >= 0 ? "green" : "red"}">${money(ln.amount, ln.cur || "ILS")}</b></p>`).join("");
   h += `<h2 style="margin-top:16px">${T("Total to pay:")} <span class="green" dir="ltr">${esc(totalText(rep))}</span></h2>`;
+  if ((item.payments || []).length) {
+    const ps = paySum(item.payments), bal = {};
+    new Set([...Object.keys(rep.totals || {}), ...Object.keys(ps)]).forEach(k => { const d = Math.round(((rep.totals || {})[k] || 0) * 100 - (ps[k] || 0) * 100) / 100; if (Math.abs(d) >= .01) bal[k] = d; });
+    const adv = Object.keys(bal).length && Object.values(bal).every(v => v < 0);
+    h += sec("💸 " + H("Payments you received", "תשלומים שקיבלת")) + `<div style="overflow:auto"><table class="t"><thead><tr><th>${H("Date", "תאריך")}</th><th>${H("How", "אופן")}</th><th>${H("Note", "הערה")}</th><th>${H("Amount", "סכום")}</th><th>${H("Receipt", "אישור קבלה")}</th></tr></thead><tbody>` +
+         item.payments.map(x => `<tr><td>${ddmm(x.date)}</td><td dir="auto">${esc(T(x.method || ""))}</td><td dir="auto">${esc(x.note || "")}</td><td dir="ltr"><b class="green">${money(+x.amount || 0, x.cur || "ILS")}</b></td>
+           <td>${x.ack ? `<span class="green">✍ ${H("Signed", "נחתם")} · ${esc(x.ack.name || "")} · ${ddmm(x.ack.t || "")} ${esc(String(x.ack.t || "").slice(11, 16))}</span>`
+                : x.need_ack && x.id ? `<button class="small primary ack" data-pid="${esc(x.id)}">✍ ${H("Confirm I received it", "אישור קבלה")}</button>` : "—"}</td></tr>`).join("") + `</tbody></table></div>` +
+         `<p><b>${H("Paid:", "שולם:")} <span class="green" dir="ltr">${esc(moneyMulti(ps))}</span></b> · <b>${adv ? H("Paid in advance:", "שולם מראש (מקדמה):") : H("Left to pay:", "נותר לתשלום:")} <span dir="ltr" style="color:${Object.values(bal).some(v => v > 0) ? "var(--red)" : "var(--green)"}">${esc(adv ? moneyMulti(Object.fromEntries(Object.entries(bal).map(([k, v]) => [k, -v]))) : Object.keys(bal).length ? moneyMulti(bal) : money(0, "ILS"))}</span></b></p>`;
+  }
   if (item.paid) h += `<p class="green" style="font-weight:800">✅ ${H("Paid on", "שולם ב-")} ${ddmm(item.paid.date)} · ${esc(item.paid.method || "")}${item.paid.invoice ? H(" · invoice received", " · התקבלה חשבונית") : ""}</p>`;
   h += `<p class="muted">${free ? H("Please send the office an invoice / receipt for this amount.", "יש לשלוח למשרד חשבונית / קבלה על הסכום הזה.") : H("This is the breakdown behind your payslip (the official payslip comes separately).", "זה הפירוט מאחורי תלוש השכר שלך (התלוש הרשמי מגיע בנפרד).")}
         ${H("Commission counts in the month the client's payment arrived.", "עמלה נספרת בחודש שבו הגיע התשלום מהלקוח.")}</p>`;
@@ -1315,8 +1355,9 @@ function monthReport(item, v) {
     <div class="btns"><span>${T("Document:")}</span><select class="lg" style="width:auto"><option value="he"${he() ? " selected" : ""}>עברית</option><option value="en"${he() ? "" : " selected"}>English</option></select>
       <button class="doc">📄 ${H("Open as document", "פתיחה כמסמך")}</button><button class="primary q">${T("❓ Question about this report")}</button></div>`, "wide");
   m.q(".cl").onclick = () => m.close();
+  m.qa(".ack").forEach(b => b.onclick = () => payAck(item, item.payments.find(x => x.id === b.dataset.pid), () => { m.close(); monthReport(item, v); }));
   m.q(".doc").onclick = () => {
-    const html = reportDoc(rep, Object.assign({}, v.info || {}, {name: v.name || ""}), m.q(".lg").value, item.paid);
+    const html = reportDoc(rep, Object.assign({}, v.info || {}, {name: v.name || ""}), m.q(".lg").value, item.paid, item.payments);
     const url = URL.createObjectURL(new Blob([html], {type: "text/html"}));
     window.open(url, "_blank");
     m.q(".msg").textContent = H("Opened in a new tab: print it or save it as PDF from there.", "נפתח בלשונית חדשה: משם אפשר להדפיס או לשמור כ-PDF."); m.q(".msg").className = "msg muted";
@@ -1338,7 +1379,7 @@ function monthReport(item, v) {
   };
 }
 
-function reportDoc(rep, info, lang, paid) {           // the same printable document as the PC app (HG_Salary.build_html)
+function reportDoc(rep, info, lang, paid, payments) {           // the same printable document as the PC app (HG_Salary.build_html)
   const L = lang === "en" ? {title_emp: "Monthly Salary Report", title_free: "Monthly Commission Statement", period: "Period", name: "Name", id: "ID", pos: "Position",
       pos_v: {"Full time": "Full time", "Partly": "Part time", "Freelancer": "Freelancer"}, hours: "Hours worked", hours_l: "{h} hours × {r} per hour", monthly: "Monthly salary",
       comm: "Commissions", c_date: "Payment date", c_client: "Client", c_pay: "Payment received", c_how: "Calculation", c_com: "Commission", own: "own client",
@@ -1370,6 +1411,14 @@ function reportDoc(rep, info, lang, paid) {           // the same printable docu
     (b.cash ? "" : ` <span class='muted'>${L.not_cash}</span>`) + "</span>" + (b.cash ? `<span class='n'>${money(b.amount, b.cur)}</span>` : "<span></span>") + "</div>").join(""));
   if ((rep.lines || []).length) P.push(`<h2>${L.lines}</h2>` + rep.lines.map(ln => `<div class='row'><span>${esc(ln.text)}</span><span class='n'>${money(ln.amount, ln.cur || "ILS")}</span></div>`).join(""));
   P.push(`<div class='total'><span>${L.total}</span><span class='n'>${esc(totalText(rep))}</span></div>`);
+  if ((payments || []).length) {
+    const he = lang !== "en", ps = paySum(payments), bal = {};
+    new Set([...Object.keys(rep.totals || {}), ...Object.keys(ps)]).forEach(k => { const d = Math.round(((rep.totals || {})[k] || 0) * 100 - (ps[k] || 0) * 100) / 100; if (Math.abs(d) >= .01) bal[k] = d; });
+    P.push(`<h2>${he ? "תשלומים ששולמו" : "Payments made"}</h2>` + payments.map(x => `<div class='row'><span>${ddmm(x.date)} · ${esc(x.method || "")}${x.note ? " · " + esc(x.note) : ""}${x.ack ? `<br><span style='font-size:11px;color:#15803d'>✍ ${he ? "נחתם ע״י" : "Signed by"} ${esc(x.ack.name || "")} · ${ddmm(x.ack.t || "")} ${esc(String(x.ack.t || "").slice(11, 16))}</span>` : ""}</span><span class='n'>${money(+x.amount || 0, x.cur || "ILS")}</span></div>`).join("") +
+           (Object.keys(bal).length && Object.values(bal).every(v => v < 0)
+             ? `<div class='row'><b>${he ? "שולם מראש (מקדמה)" : "Paid in advance"}</b><b class='n'>${esc(moneyMulti(Object.fromEntries(Object.entries(bal).map(([k, v]) => [k, -v]))))}</b></div>`
+             : `<div class='row'><b>${he ? "נותר לתשלום" : "Left to pay"}</b><b class='n'>${esc(Object.keys(bal).length ? moneyMulti(bal) : money(0))}</b></div>`));
+  }
   if (paid) P.push(`<div class='paid'>✅ ${esc(f(L.paid, {d: ddmm(paid.date), h: "", o: ""}).replace("{how}", paid.method || ""))}</div>`);
   P.push(`<div class='note'>${rep.free ? L.note_free : L.note_emp}</div><footer>H&amp;G Productions · ${L.made} ${esc(rep.made || "")}</footer>`);
   const css = `*{box-sizing:border-box}body{margin:0;background:#fff;font-family:'Heebo','Segoe UI',Arial,sans-serif;color:#1a1f36}.doc{max-width:190mm;margin:0 auto;padding:10mm 4mm}
