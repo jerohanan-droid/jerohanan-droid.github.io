@@ -170,3 +170,4 @@ header .logo{width:60px}header.solid .logo{width:50px}header .btn{padding:8px 13
 .intro header .logo{visibility:hidden}
 header a:has(.logo){perspective:420px}@media(hover:hover) and (prefers-reduced-motion:no-preference){html:not(.still) header a:hover .logo{animation:flip 1.15s cubic-bezier(.3,.7,.2,1)}}
 @keyframes flip{from{transform:rotateY(0)}to{transform:rotateY(360deg)}}
+.intro:not(.go) .hero .copy{visibility:hidden}
