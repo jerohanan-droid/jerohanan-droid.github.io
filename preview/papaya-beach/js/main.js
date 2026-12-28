@@ -15,15 +15,17 @@ header.addEventListener('click',e=>{if(e.target.closest('a'))menu(false)})
 matchMedia('(min-width:960px)').addEventListener('change',()=>menu(false))
 /* 3D stages */
 const heroC=[.545,.60],stages=[]
-function stage(sel,tex,o){const cv=$(sel);if(!cv||!window.PapayaStage)return null
+function stage(sel,tex,o,C=()=>window.PapayaStage){const cv=$(sel);if(!cv||!C())return null
  const e={cv,box:cv.closest('[data-stage]')||cv,vis:false,st:null,dirty:true};stages.push(e)
- const go=()=>{if(e.st)return;e.st=new PapayaStage(cv,tex,o);e.st.ready.then(scenes).catch(err=>{e.fail=1;console.warn('3D fallback to photo:',err.message)})}
+ const go=()=>{if(e.st)return;e.st=new(C())(cv,tex,o);e.st.ready.then(scenes).catch(err=>{e.fail=1;console.warn('3D fallback to photo:',err.message)})}
  new IntersectionObserver(([x])=>{e.vis=x.isIntersecting;if(e.vis)go()},{rootMargin:'35% 0px'}).observe(e.box);return e}
 const hero=phone?stage('#hero-gl','herom',{amp:.045,centre:[.764,.69],focus:[.5,.5],water:[.535,.74],sun:[.25,.442],dpr:1.4}):stage('#hero-gl','hero',{amp:.034,centre:heroC,focus:[.5,.55],water:[.47,.78],sun:[.363,.34],dpr:1.3})
 const lounge=stage('#lounge-gl','lounge',{amp:.05,water:[.395,.47]})
 const lamps=stage('#lamps-gl','lanterns',{amp:.05,lamp:.01})
 const arch=stage('#arch-gl','arch',{amp:.04,focus:[.5,.55],water:[.38,.72],sun:[.52,.2]})
-const coin=stage('#coin-gl','logo',{dpr:2})
+/* the big logo builds itself when it scrolls into view; a tap plays it again */
+const L3=()=>window.PapayaLogo3D||window.PapayaStage,coin=stage('#coin-gl','logo',{dpr:2,fit:.86},L3);let coinT=99,coinSeen=false
+if(coin)new IntersectionObserver(([x])=>{if(x.isIntersecting&&!coinSeen&&!$('#intro')){coinSeen=true;coinT=0}},{threshold:.45}).observe($('.coin'))
 const moon=stage('#moon-gl','logo',{dpr:2}),foot=$('footer')
 stage('#sea-gl','sea',{dpr:1.1,horizon:()=>{const m=$('.moon'),b=foot.getBoundingClientRect(),r=m.getBoundingClientRect();return (r.bottom-b.top+r.height*.06)/b.height}})
 /* pointer and phone tilt */
@@ -31,7 +33,7 @@ let mx=0,my=0,tx=0,ty=0
 if(!coarse)addEventListener('pointermove',e=>{tx=e.clientX/innerWidth*2-1;ty=e.clientY/innerHeight*2-1},{passive:true})
 /* medallion drag */
 let spin=0,vel=0,drag=null
-const cc=$('#coin-gl');if(cc){cc.onpointerdown=e=>{drag=e.clientX;cc.setPointerCapture(e.pointerId)};cc.onpointermove=e=>{if(drag!==null){vel=(e.clientX-drag)*.011;spin+=vel;drag=e.clientX;if(coin)coin.dirty=true}};cc.onpointerup=cc.onpointercancel=()=>drag=null}
+const cc=$('#coin-gl');if(cc){let dx0=0;cc.onpointerdown=e=>{dx0=e.clientX;drag=e.clientX;cc.setPointerCapture(e.pointerId)};cc.onpointermove=e=>{if(drag!==null){vel=(e.clientX-drag)*.011;spin+=vel;drag=e.clientX;if(coin)coin.dirty=true}};cc.onpointercancel=()=>drag=null;cc.onpointerup=e=>{drag=null;if(Math.abs(e.clientX-dx0)<5&&moving&&coinT>3){coinT=0;spin=vel=0}}}
 /* dish ring */
 const ring=$('.ring'),cards=all('.ring figure'),cap=$('#dish'),N=cards.length,A=360/N;let ang=0,goal=null,rv=0,rd=null,front=-1,ringVis=false,hold=0
 const wrap=x=>((x+180)%360+360)%360-180
@@ -76,11 +78,11 @@ function frame(now){
   if(drag===null){vel*=Math.exp(-dt*2.2);spin+=vel}
   let busy=false
   for(const e of stages){if(!e.vis||!e.st?.ok||!(moving||e.dirty))continue;const s=e.st.s;busy=true
-   if(e===coin){const r=e.box.getBoundingClientRect(),c=(r.top+r.height/2)/innerHeight-.5;s.yaw=spin+(moving?Math.sin(t*.55)*.42+mx*.35+c*1.7:-.25);s.pitch=moving?.10+my*.18+Math.sin(t*.4)*.05:.08}
+   if(e===coin){if(moving)coinT+=dt;s.b=moving?(coinSeen?coinT:0):99;s.glint=moving?(coinT<3.6?(coinT-2.6)/.9:((coinT-3.6)%7-5.6)/1.1):-1;const r=e.box.getBoundingClientRect(),c=(r.top+r.height/2)/innerHeight-.5;s.yaw=spin+(moving?Math.sin(t*.55)*.42+mx*.35+c*1.7:-.25);s.pitch=moving?.10+my*.18+Math.sin(t*.4)*.05:.08}
    else if(e===moon){s.yaw=moving?Math.sin(t*.38)*.75+mx*.25:-.2;s.pitch=moving?Math.sin(t*.5)*.06:.05}
    else{s.mx=moving?mx:0;s.my=moving?my:0}
    e.st.draw(t);e.dirty=false}
-  if(busy&&moving&&raw<250){slow=slow*.95+raw*.05;if(slow>30&&t>3){slow=0;stages.forEach(e=>{if(e.st)e.st.q=Math.max(.5,e.st.q*.8)})}}
+  if(busy&&moving&&raw<250){slow=slow*.95+raw*.05;if(slow>30&&t>3){slow=0;stages.forEach(e=>{if(e.st)e.st.q=Math.max(e===coin?.8:.5,e.st.q*.8)})}}
  }
  requestAnimationFrame(frame)}
 requestAnimationFrame(frame)
@@ -88,7 +90,28 @@ const pause=$('#motion');function motion(on){moving=on;root.classList.toggle('st
 pause.onclick=()=>motion(!moving);reduce.addEventListener('change',e=>motion(!e.matches));motion(moving)
 /* reveals */
 const ob=new IntersectionObserver(x=>x.forEach(i=>{if(i.isIntersecting){i.target.classList.add('in');ob.unobserve(i.target)}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'})
-all('.rv,.lines,.wipe').forEach(e=>ob.observe(e));requestAnimationFrame(()=>root.classList.add('go'))
+const reveal=()=>{all('.rv,.lines,.wipe').forEach(e=>ob.observe(e));requestAnimationFrame(()=>root.classList.add('go'))}
+/* opening: the 3D logo builds over the sunset, then flies into the header. Any tap, key or scroll skips it. */
+const mark=$('header .logo')
+function intro(first){
+ if($('#intro'))return
+ const box=document.createElement('div'),cv=document.createElement('canvas'),FLY=3.15,LEN=.95;box.id='intro';box.setAttribute('aria-hidden','true');cv.setAttribute('aria-hidden','true');box.append(cv);document.body.append(box);root.classList.add('intro')
+ let st=null,b=0,prev=0,done=false,shown=!first;const t0=performance.now()
+ const show=()=>{if(!shown){shown=true;reveal()}}
+ const end=()=>{if(done)return;done=true;root.classList.remove('intro');show();box.classList.add('gone');setTimeout(()=>{box.remove();st?.free()},260);['wheel','touchmove','keydown'].forEach(n=>removeEventListener(n,skip))}
+ const skip=()=>{if(!st)end();else if(b<FLY)b=FLY};box.onclick=skip;['wheel','touchmove','keydown'].forEach(n=>addEventListener(n,skip,{passive:true}))
+ function tick(now){if(done)return
+  if(!st){if(window.PapayaLogo3D){try{st=new PapayaLogo3D(cv,0,{dpr:phone?1.6:1.75,dust:1,hold:1});st.draw();cv.classList.add('on');prev=performance.now()}catch(e){console.warn('No 3D intro:',e.message);return end()}}else if(now-t0>2500)return end();return requestAnimationFrame(tick)}
+  if(st.dead)return end()
+  b+=Math.min(.07,(now-prev)/1000);prev=now
+  const vh=2*8*Math.tan(13*Math.PI/180),px=vh/innerHeight,R=Math.min(innerHeight*.33,innerWidth*.40)*px,f=clamp((b-FLY)/LEN),e=f<.5?4*f*f*f:1-Math.pow(-2*f+2,3)/2,m=mark.getBoundingClientRect(),s=st.s
+  const X=(m.left+m.width/2-innerWidth/2)*px,Y=(innerHeight/2-m.top-m.height/2)*px,r1=m.width/2*px/1.02
+  s.b=b;s.k=R+(r1-R)*e;s.x=X*e;s.y=Y*e+Math.sin(Math.PI*e)*-.12;s.yaw=(rtl?1:-1)*e*Math.PI*2+Math.sin(b*1.1)*.10*(1-e)+mx*.12*(1-e);s.pitch=(.06+my*.1)*(1-e);s.glint=(b-2.45)/.75
+  st.draw();box.style.setProperty('--v',1-clamp((b-FLY)/(LEN*.8)));if(b>FLY+.25)show();if(f>=1)return end();requestAnimationFrame(tick)}
+ requestAnimationFrame(tick)}
+const inside=document.referrer.startsWith(location.href.replace(/[^/]*([?#].*)?$/,'')),reloaded=performance.getEntriesByType('navigation')[0]?.type==='reload'
+if(moving&&!location.hash&&scrollY<10&&(!inside||reloaded))intro(true);else reveal()
+mark.parentElement.addEventListener('click',e=>{if(moving&&scrollY<10){e.preventDefault();intro(false)}})
 /* gallery and viewer */
 const photos=all('[data-cat]'),more=$('#more'),viewer=$('dialog'),view=$('.stage');let group=photos,limit=16,index=null,scale=1,start=null
 function render(){photos.forEach(a=>a.hidden=true);group.slice(0,limit).forEach(a=>a.hidden=false);more.hidden=limit>=group.length}
