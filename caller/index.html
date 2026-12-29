@@ -1028,7 +1028,7 @@ function dailyReport(closing = false) {
     m.q(".s").onclick = async () => {
       m.q(".s").disabled = true;
       const js = await api("c_report", {text});
-      if (js.ok) { ST.report_day = today(); ST.report_n = n; saveLocal(); m.close(); toast(T("✓ Daily report sent to your channel")); res(true); }
+      if (js.ok) { ST.report_day = today(); ST.report_n = n; saveLocal(); m.close(); toast(js.channel ? H("✓ Daily report sent to the office and to your channel", "✓ הדוח היומי נשלח למשרד ולערוץ שלך") : H("✓ Daily report sent to the office", "✓ הדוח היומי נשלח למשרד")); res(true); }
       else { m.q(".s").disabled = false; m.q(".msg").textContent = T(js.msg || "Not sent. Check the internet and try again."); m.q(".msg").className = "msg red"; }
     };
   });
