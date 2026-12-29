@@ -9,12 +9,15 @@
 <title>H&amp;G Productions · Lead Management</title>
 <link rel="icon" href="hg_logo.png">
 <link rel="apple-touch-icon" href="hg_logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0b1022;--panel:#121a36;--panel2:#18224a;--line:#26306a;--fg:#e8ecff;--muted:#9aa3cf;--cyan:#27d3ff;--green:#3ee58f;--red:#ff6b81;--amber:#ffb547;--yellow:#ffd24a;--wa:#25d366}
 *{box-sizing:border-box}
-html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font-family:"Segoe UI",Heebo,Arial,system-ui,sans-serif;font-size:15px;-webkit-text-size-adjust:100%}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font-family:Heebo,"Segoe UI",Arial,system-ui,sans-serif;font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;-webkit-text-size-adjust:100%}
 button,input,select,textarea{font:inherit;color:inherit}
-button{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:8px 13px;font-weight:700;cursor:pointer;white-space:nowrap;touch-action:manipulation}
+button{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:8px 13px;font-weight:600;cursor:pointer;white-space:nowrap;touch-action:manipulation}
 button:hover:not(:disabled){background:var(--line)}
 button:disabled{opacity:.45;cursor:default}
 button.primary{background:linear-gradient(100deg,#27d3ff,#5b8cff 55%,#9b5cff);color:#050816;border-color:transparent}
@@ -28,8 +31,8 @@ input:focus,select:focus,textarea:focus{outline:2px solid #2b3c8a}
 a{color:var(--cyan)}
 .muted{color:var(--muted)}
 .hidden{display:none!important}
-.title{font-size:18px;font-weight:800}
-.lbl{color:var(--cyan);font-weight:800;margin:10px 0 5px}
+.title{font-size:18px;font-weight:700}
+.lbl{color:var(--cyan);font-weight:700;margin:10px 0 5px}
 
 /* login */
 #login{min-height:100%;display:grid;place-items:center;padding:24px}
@@ -40,17 +43,17 @@ a{color:var(--cyan)}
 /* app */
 #app{height:100%;display:flex;flex-direction:column}
 .top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line);background:var(--bg)}
-.top .who{font-size:17px;font-weight:800}
+.top .who{font-size:17px;font-weight:700}
 .top .sp{flex:1}
 #sync{font-size:13px}
-#goal{border:2px solid var(--amber);border-radius:12px;padding:4px 12px;background:var(--panel);font-weight:800}
+#goal{border:2px solid var(--amber);border-radius:12px;padding:4px 12px;background:var(--panel);font-weight:700}
 #goal.ok{border-color:var(--green)}
 .main{flex:1;min-height:0;display:grid;grid-template-columns:280px minmax(0,1fr) 400px;gap:10px;padding:10px}
 .col{min-height:0;display:flex;flex-direction:column;gap:8px}
 .list{flex:1;min-height:0;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:10px}
 .fold{padding:10px 12px;border-bottom:1px solid var(--line);cursor:pointer}
 .fold.sel{background:#2b3c8a}
-.fold.fresh{color:var(--yellow);font-weight:800}
+.fold.fresh{color:var(--yellow);font-weight:700}
 .qrow{display:flex;gap:6px;align-items:center}
 .qrow .lbl{margin:0;flex:1}
 .lead{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1.2fr);gap:4px 10px;padding:10px 12px;border-bottom:1px solid var(--line);cursor:pointer}
@@ -58,7 +61,7 @@ a{color:var(--cyan)}
 .lead .n{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .lead .ph{direction:ltr;unicode-bidi:isolate}
 .lead .note{grid-column:1/-1;color:var(--muted);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.lead.new .n,.lead.new .st{color:var(--yellow);font-weight:800}
+.lead.new .n,.lead.new .st{color:var(--yellow);font-weight:700}
 .filters{display:flex;gap:8px}
 .filters input{flex:1}
 .filters select{width:auto;max-width:48%}
@@ -67,7 +70,7 @@ a{color:var(--cyan)}
 
 /* card */
 .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;overflow:auto;min-height:0;flex:1;display:flex;flex-direction:column;gap:6px}
-.card .name{font-size:20px;font-weight:800}
+.card .name{font-size:20px;font-weight:700}
 .card .info div{margin:2px 0}
 .card .row{display:flex;flex-wrap:wrap;gap:6px}
 .outs{display:grid;grid-template-columns:1fr 1fr;gap:6px}
@@ -97,7 +100,7 @@ table.t tr{cursor:pointer}
 .item .h b{flex:1}
 .lock{color:var(--muted);font-size:13px}
 .sp-line{margin:0 0 14px}
-.sp-line .who{font-weight:800;font-size:.75em}
+.sp-line .who{font-weight:700;font-size:.75em}
 .sp-line.client{color:var(--green)}
 .edrow{display:grid;grid-template-columns:auto 1fr auto;gap:6px;align-items:start;margin-bottom:6px}
 #toasts{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;gap:8px;align-items:center;z-index:60;width:max-content;max-width:92%}
@@ -557,9 +560,9 @@ function openCard(cid, keepNote = false) {
   if (r.maps_url) html += `<div>🗺 <a href="${esc(r.maps_url)}" target="_blank" rel="noopener">${T("Open in Google Maps")}</a></div>`;
   html += openLine(r);
   html += `<div class="muted">📁 ${esc(l.area || "")}</div>`;
-  if (isNew(l)) html += `<div class="yellow" style="font-weight:800">🆕 ${T("New lead · not contacted yet")}</div>`;
+  if (isNew(l)) html += `<div class="yellow" style="font-weight:700">🆕 ${T("New lead · not contacted yet")}</div>`;
   const st = l.status || "Not contacted yet", office = OFFICE_ONLY.includes(st);
-  if (office) html += `<div class="green" style="font-weight:800">💰 ${T("Handled by the office · you can still add notes")}</div>`;
+  if (office) html += `<div class="green" style="font-weight:700">💰 ${T("Handled by the office · you can still add notes")}</div>`;
   $("cInfo").innerHTML = html;
   fillStatus(CALLER_STATUSES.includes(st) ? CALLER_STATUSES : [st, ...CALLER_STATUSES], st);
   $("cStatus").disabled = office; $("outs").querySelectorAll("button").forEach(b => b.disabled = office);
@@ -582,15 +585,15 @@ function openLine(r) {
   for (const x of p) {
     const o = x.open || {}, c = x.close;
     const om = (o.day || 0) * 1440 + (o.hour || 0) * 60 + (o.minute || 0);
-    if (!c) return `<div class="green" style="font-weight:800">🟢 ${T("Open now")} · ${T("24 hours")}</div>`;
+    if (!c) return `<div class="green" style="font-weight:700">🟢 ${T("Open now")} · ${T("24 hours")}</div>`;
     let cm = (c.day || 0) * 1440 + (c.hour || 0) * 60 + (c.minute || 0);
     if (cm <= om) cm += W;
     spans.push([om, cm]); opens.push(om);
   }
   const hm = v => `${pad(Math.floor((v % 1440) / 60))}:${pad(v % 60)}`;
-  for (const [om, cm] of spans) for (const x of [m, m + W]) if (om <= x && x < cm) return `<div class="green" style="font-weight:800">🟢 ${T("Open now")} · ${H("until", "עד")} ${hm(cm)}</div>`;
+  for (const [om, cm] of spans) for (const x of [m, m + W]) if (om <= x && x < cm) return `<div class="green" style="font-weight:700">🟢 ${T("Open now")} · ${H("until", "עד")} ${hm(cm)}</div>`;
   const nxt = opens.reduce((a, b) => ((b - m + W) % W < (a - m + W) % W ? b : a));
-  return `<div class="red" style="font-weight:800">🔴 ${T("Closed")} · ${H("opens", "נפתח ב-")} ${hm(nxt)}</div>`;
+  return `<div class="red" style="font-weight:700">🔴 ${T("Closed")} · ${H("opens", "נפתח ב-")} ${hm(nxt)}</div>`;
 }
 function renderHistory(cid) {
   const items = LOG.filter(e => e.cid === cid).slice(-40).reverse(), l = lead(cid) || {};
@@ -1286,7 +1289,7 @@ function drawSalary(pg, v, free) {
 }
 const statCard = (t, val, col = "var(--cyan)", sub = "") =>
   `<div style="background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 14px;min-width:150px"><div class="muted">${esc(t)}</div>
-   <div style="color:${col};font-size:22px;font-weight:800" dir="auto">${esc(val)}</div>${sub ? `<div class="muted" style="font-size:12px">${esc(sub)}</div>` : ""}</div>`;
+   <div style="color:${col};font-size:22px;font-weight:700" dir="auto">${esc(val)}</div>${sub ? `<div class="muted" style="font-size:12px">${esc(sub)}</div>` : ""}</div>`;
 
 function payAck(item, p, done) {                     // ✍ she signs that she received a payment from the office
   if (!p) return;
@@ -1351,7 +1354,7 @@ function monthReport(item, v) {
                 : x.need_ack && x.id ? `<button class="small primary ack" data-pid="${esc(x.id)}">✍ ${H("Confirm I received it", "אישור קבלה")}</button>` : "—"}</td></tr>`).join("") + `</tbody></table></div>` +
          `<p><b>${H("Paid:", "שולם:")} <span class="green" dir="ltr">${esc(moneyMulti(ps))}</span></b> · <b>${adv ? H("Paid in advance:", "שולם מראש (מקדמה):") : H("Left to pay:", "נותר לתשלום:")} <span dir="ltr" style="color:${Object.values(bal).some(v => v > 0) ? "var(--red)" : "var(--green)"}">${esc(adv ? moneyMulti(Object.fromEntries(Object.entries(bal).map(([k, v]) => [k, -v]))) : Object.keys(bal).length ? moneyMulti(bal) : money(0, "ILS"))}</span></b></p>`;
   }
-  if (item.paid) h += `<p class="green" style="font-weight:800">✅ ${H("Paid on", "שולם ב-")} ${ddmm(item.paid.date)} · ${esc(item.paid.method || "")}${item.paid.invoice ? H(" · invoice received", " · התקבלה חשבונית") : ""}</p>`;
+  if (item.paid) h += `<p class="green" style="font-weight:700">✅ ${H("Paid on", "שולם ב-")} ${ddmm(item.paid.date)} · ${esc(item.paid.method || "")}${item.paid.invoice ? H(" · invoice received", " · התקבלה חשבונית") : ""}</p>`;
   h += `<p class="muted">${free ? H("Please send the office an invoice / receipt for this amount.", "יש לשלוח למשרד חשבונית / קבלה על הסכום הזה.") : H("This is the breakdown behind your payslip (the official payslip comes separately).", "זה הפירוט מאחורי תלוש השכר שלך (התלוש הרשמי מגיע בנפרד).")}
         ${H("Commission counts in the month the client's payment arrived.", "עמלה נספרת בחודש שבו הגיע התשלום מהלקוח.")}</p>`;
   const m = modal(`<div style="display:flex;gap:8px;align-items:center"><div class="title" style="flex:1">${free ? "🧾 " + H("My commission statement", "דוח העמלות שלי") : "💰 " + H("My salary report", "דוח השכר שלי")} · ${month}</div>
@@ -1431,7 +1434,7 @@ function reportDoc(rep, info, lang, paid, payments) {           // the same prin
 header{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2.5px solid #1a1f36;padding-bottom:6px}h1{font-size:21px;margin:0}.brand b{font-size:19px}.brand span{display:block;font-size:9px;color:#555c7a;direction:ltr}
 .info{display:grid;grid-template-columns:1fr 1fr;gap:4px 20px;margin:10px 0;font-size:12.5px}.info b{color:#10204f}h2{font-size:14px;margin:14px 0 5px;color:#10204f;border-bottom:1px solid #dfe3ee;padding-bottom:3px}
 table{width:100%;border-collapse:collapse;font-size:11.5px}th{background:#eef1f7;text-align:start;padding:5px}td{padding:4px 5px;border-bottom:1px solid #eef1f7}td.n,th.n{text-align:end;white-space:nowrap;direction:ltr}
-.row{display:flex;justify-content:space-between;font-size:12.5px;padding:3px 0}.row .n{direction:ltr;font-weight:700}.total{margin-top:14px;background:#10204f;color:#fff;border-radius:8px;padding:10px 14px;display:flex;justify-content:space-between;font-size:16px;font-weight:800}.total .n{direction:ltr}
+.row{display:flex;justify-content:space-between;font-size:12.5px;padding:3px 0}.row .n{direction:ltr;font-weight:700}.total{margin-top:14px;background:#10204f;color:#fff;border-radius:8px;padding:10px 14px;display:flex;justify-content:space-between;font-size:16px;font-weight:700}.total .n{direction:ltr}
 .note{margin-top:10px;font-size:11px;color:#555c7a}.paid{color:#15803d;font-weight:700;margin-top:6px;font-size:12.5px}.muted{color:#8a91ad}footer{margin-top:18px;font-size:9px;color:#8a91ad;text-align:center;border-top:1px solid #dfe3ee;padding-top:4px}`;
   return `<!doctype html><html lang="${lang}" dir="${lang === "en" ? "ltr" : "rtl"}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(title)} · ${esc(month)} ${rep.y}</title><style>${css}</style></head><body><div class="doc">${P.join("")}</div></body></html>`;
 }
